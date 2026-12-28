@@ -7,8 +7,11 @@ About 10 minutes, once.
 2. Pick a region close to Kenya (e.g. *Frankfurt* or *South Africa* if offered), and save the database password somewhere safe.
 
 ## 2. Create the tables
-Easiest: open **SQL Editor -> New query**, paste all of
-`supabase/migrations/20261222000000_init.sql`, and click **Run**.
+Easiest: open **SQL Editor -> New query** and run each file in `supabase/migrations/`,
+oldest first, in a fresh query each time:
+1. `20261222000000_init.sql`: tables, security rules and functions.
+2. `20261228000000_table_grants.sql`: table permissions. Newer Supabase projects do not
+   grant them automatically; without this even staff get "permission denied for table".
 
 (Or with the CLI: `npx supabase login`, `npx supabase link --project-ref <ref>`, `npx supabase db push`.)
 
