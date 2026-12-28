@@ -4,4 +4,4 @@ export { balanceOf, clientsRemote, exportClientsCsv, filterClients, printMeasure
 export { ClientsManager } from './components/ClientsManager';
 export { ClientFormModal } from './components/ClientFormModal';
 export { ExportClientsCsvButton } from './components/ExportClientsCsvButton';
-export { ActiveClientsStat, SuitsReadyStat } from './components/ClientStats';
+export { ActiveClientsStat, OrderPipeline, SuitsReadyStat } from './components/ClientStats';

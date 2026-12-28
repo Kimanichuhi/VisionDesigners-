@@ -49,14 +49,14 @@ export function AlterationsManager() {
         </select>
         <input value={form.due} onChange={set('due')} type="date" aria-label="Due date" className={field} />
         <input value={form.fee} onChange={set('fee')} type="number" min="0" required placeholder="Fee (KES)" aria-label="Fee in KES" className={field} />
-        <button type="submit" disabled={saving} className="px-4 py-2 rounded-xl bg-orangebrand text-white text-xs font-bold uppercase disabled:opacity-60">
+        <button type="submit" disabled={saving} className="px-4 py-2 rounded-xl bg-orangebrand text-white text-xs font-semibold lowercase disabled:opacity-60">
           {saving ? 'Adding…' : 'Add Ticket'}
         </button>
       </form>
       <RemoteGate state={remote} name="Alterations">
-      <div className="bg-white border border-slate-200 rounded-3xl overflow-x-auto soft-card-shadow">
+      <div className="bg-white border border-slate-200 rounded-2xl overflow-x-auto soft-card-shadow">
         <table className="w-full text-left border-collapse min-w-[650px]">
-          <thead className="bg-mist text-[11px] uppercase tracking-wider text-slateink">
+          <thead className="bg-alabaster border-b border-slate-200 text-[11px] font-semibold lowercase text-slateink">
             <tr>
               <th className="px-5 py-3">Client / ID</th>
               <th className="px-5 py-3">Garment / Task</th>
@@ -67,7 +67,7 @@ export function AlterationsManager() {
           </thead>
           <tbody className="divide-y divide-slate-100 text-xs">
             {tickets.map((a) => (
-              <tr key={a.id}>
+              <tr className="hover:bg-alabaster/70 transition-colors" key={a.id}>
                 <td className="px-5 py-3">
                   <div className="font-bold">{a.client}</div>
                   <div className="text-[10px] text-slateink">{a.id}</div>
@@ -78,7 +78,7 @@ export function AlterationsManager() {
                 <td className="px-5 py-3">{a.due || 'TBD'}</td>
                 <td className="px-5 py-3 text-right font-bold">{fmtKES(a.fee)}</td>
                 <td className="px-5 py-3 text-right">
-                  <button type="button" onClick={() => void cycle(a)} className="px-3 py-1 rounded-full bg-jungle-soft text-jungle text-[10px] font-bold uppercase">
+                  <button type="button" onClick={() => void cycle(a)} className="px-3 py-1 rounded-full bg-jungle-soft text-jungle text-[10px] font-semibold lowercase">
                     {a.status}
                   </button>
                 </td>

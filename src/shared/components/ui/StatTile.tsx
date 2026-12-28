@@ -1,32 +1,44 @@
 import type { ReactNode } from 'react';
+import type { LucideIcon } from 'lucide-react';
 
 const TONES = {
-  jungle: 'text-jungle',
-  orange: 'text-orangebrand',
-  ink: 'text-ink',
+  jungle: { icon: 'bg-jungle-soft text-jungle', bar: 'bg-jungle' },
+  orange: { icon: 'bg-orangebrand-soft text-orangebrand', bar: 'bg-orangebrand' },
+  ink: { icon: 'bg-mist text-ink', bar: 'bg-ink' },
 } as const;
 
 interface StatTileProps {
   label: string;
   value: ReactNode;
+  /** One short line under the number, e.g. "3 ready for pickup". */
+  hint?: ReactNode;
+  icon?: LucideIcon;
   tone?: keyof typeof TONES;
+  loading?: boolean;
+  /** Data failed to load: shows a dash instead of a misleading zero. */
+  failed?: boolean;
 }
 
-/** Large KPI tile for the dashboard overview. */
-export function StatTile({ label, value, tone = 'jungle' }: StatTileProps) {
+/** KPI card for the dashboard overview. The number stays in text ink; colour only marks the icon. */
+export function StatTile({ label, value, hint, icon: Icon, tone = 'jungle', loading = false, failed = false }: StatTileProps) {
+  const t = TONES[tone];
   return (
-    <div className="bg-white border border-slate-200 rounded-2xl p-5">
-      <div className="text-[11px] uppercase text-slateink">{label}</div>
-      <div className={`text-2xl font-bold ${TONES[tone]}`}>{value}</div>
-    </div>
-  );
-}
-
-/** Small one-line summary tile ("Fabric Rolls: 3 tracked"). */
-export function InfoTile({ label, children }: { label: string; children: ReactNode }) {
-  return (
-    <div className="p-4 rounded-2xl bg-alabaster border border-slate-200 text-xs">
-      <strong>{label}:</strong> {children}
+    <div className="relative overflow-hidden bg-white border border-slate-200 rounded-2xl p-5 soft-card-shadow">
+      <span className={`absolute inset-x-0 top-0 h-0.5 ${t.bar} opacity-70`} aria-hidden />
+      <div className="flex items-start justify-between gap-3">
+        <div className="text-xs font-medium text-slateink">{label}</div>
+        {Icon && (
+          <span className={`w-9 h-9 rounded-xl flex items-center justify-center ${t.icon}`} aria-hidden>
+            <Icon className="w-4.5 h-4.5" />
+          </span>
+        )}
+      </div>
+      {loading ? (
+        <div className="mt-2 h-8 w-24 rounded-lg bg-mist animate-pulse" role="status" aria-label={`Loading ${label}`} />
+      ) : (
+        <div className="mt-1 text-2xl sm:text-[1.7rem] font-bold text-ink tabular-nums tracking-tight">{failed ? '—' : value}</div>
+      )}
+      {!loading && (failed || hint) && <div className="mt-1 text-[11px] text-slateink">{failed ? 'could not load' : hint}</div>}
     </div>
   );
 }

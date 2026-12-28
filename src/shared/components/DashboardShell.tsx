@@ -3,73 +3,161 @@
 import type { ReactNode } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { Cloud } from 'lucide-react';
+import {
+  CalendarDays,
+  LayoutDashboard,
+  Layers,
+  Ruler,
+  Scissors,
+  Wallet,
+  type LucideIcon,
+} from 'lucide-react';
 import { isSupabaseConfigured } from '../lib/supabase/config';
 import { VdLogo } from './VdLogo';
 
+/** Icon names the server layout can pass (components cannot cross the server/client boundary). */
+const ICONS = {
+  overview: LayoutDashboard,
+  clients: Ruler,
+  appointments: CalendarDays,
+  inventory: Layers,
+  alterations: Scissors,
+  payments: Wallet,
+} satisfies Record<string, LucideIcon>;
+
 export interface DashboardNavItem {
   href: string;
+  /** Shown as written: the dashboard uses lowercase tab names. */
   label: string;
+  icon: keyof typeof ICONS;
+  /** One line under the page title. */
+  description: string;
 }
 
 interface DashboardShellProps {
   nav: DashboardNavItem[];
-  /** Header buttons (export, sign out...), supplied by the modules that own them. */
+  user: { name: string; email: string };
+  /** Top-bar buttons (export, sign out...), supplied by the modules that own them. */
   actions?: ReactNode;
   children: ReactNode;
 }
 
-/** Dashboard chrome: header, sidebar (top tab bar on small screens) and the cloud status banner. */
-export function DashboardShell({ nav, actions, children }: DashboardShellProps) {
+/** Dashboard chrome: dark sidebar on desktop, scrolling tabs on mobile, page title bar. */
+export function DashboardShell({ nav, user, actions, children }: DashboardShellProps) {
   const pathname = usePathname();
   const isActive = (href: string) => (href === '/dashboard' ? pathname === href : pathname.startsWith(href));
+  const current = nav.find((n) => isActive(n.href)) ?? nav[0];
+  const connected = isSupabaseConfigured();
+  const initial = (user.name || user.email).trim().charAt(0).toUpperCase() || '?';
 
   return (
-    <div className="min-h-screen bg-alabaster flex flex-col">
-      <header className="bg-jungle text-white px-4 sm:px-6 h-16 flex items-center justify-between sticky top-0 z-30">
-        <Link href="/dashboard" className="flex items-center gap-2.5">
+    <div className="min-h-screen bg-alabaster lg:flex">
+      {/* ---------- desktop sidebar */}
+      <aside className="hidden lg:flex lg:flex-col w-64 shrink-0 bg-jungle-dark text-white sticky top-0 h-screen">
+        <Link href="/dashboard" className="flex items-center gap-3 px-6 h-20 border-b border-white/10">
           <VdLogo variant="light" className="w-9 h-9" />
-          <div>
-            <div className="text-sm font-bold uppercase tracking-wider">Operations Dashboard</div>
-            <div className="text-[10px] text-white/75 uppercase tracking-widest">Vision Designers • Ol Kalou Admin</div>
+          <div className="leading-tight">
+            <div className="text-sm font-bold">Vision Designers</div>
+            <div className="text-[11px] text-white/60">studio admin · ol kalou</div>
           </div>
         </Link>
-        <div className="flex items-center gap-2">{actions}</div>
-      </header>
 
-      <div className="flex-1 flex flex-col lg:flex-row">
-        <nav aria-label="Dashboard sections" className="bg-white border-b lg:border-b-0 lg:border-r border-slate-200 px-4 sm:px-6 lg:px-4 py-2.5 lg:py-6 overflow-x-auto lg:w-64 lg:shrink-0">
-          <div className="flex lg:flex-col gap-2 min-w-max lg:min-w-0 lg:sticky lg:top-22">
-            {nav.map((item) => (
+        <nav aria-label="Dashboard sections" className="flex-1 px-3 py-5 space-y-1 overflow-y-auto">
+          {nav.map((item) => {
+            const Icon = ICONS[item.icon];
+            const active = isActive(item.href);
+            return (
               <Link
                 key={item.href}
                 href={item.href}
-                aria-current={isActive(item.href) ? 'page' : undefined}
-                className={`px-4 py-2 rounded-full text-xs font-bold uppercase transition ${isActive(item.href) ? 'bg-jungle text-white' : 'text-slateink hover:bg-mist'}`}
+                aria-current={active ? 'page' : undefined}
+                className={`group relative flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm lowercase transition ${
+                  active ? 'bg-white/10 text-white font-semibold' : 'text-white/65 hover:text-white hover:bg-white/5'
+                }`}
               >
+                {active && <span className="absolute left-0 top-2 bottom-2 w-1 rounded-r-full bg-orangebrand" aria-hidden />}
+                <Icon className={`w-4.5 h-4.5 ${active ? 'text-orangebrand' : 'text-white/50 group-hover:text-white/80'}`} />
                 {item.label}
               </Link>
-            ))}
-          </div>
+            );
+          })}
         </nav>
 
-        <main className="flex-1 min-w-0 max-w-7xl w-full mx-auto p-4 sm:p-6 space-y-6">
-          <div className="bg-jungle-soft border border-jungle/20 rounded-2xl px-4 py-3 flex flex-wrap items-center justify-between gap-2 text-xs">
-            <div className="flex items-center gap-2 text-jungle font-semibold">
-              <Cloud className="w-4 h-4 text-orangebrand" />
-              {isSupabaseConfigured() ? (
-                <span>
-                  Connected to <strong>Supabase</strong>: records are shared across all shop devices.
-                </span>
-              ) : (
-                <span>Supabase is not connected. Add your project keys to .env.local.</span>
-              )}
+        <div className="m-3 p-3 rounded-2xl bg-white/5 border border-white/10">
+          <div className="flex items-center gap-3">
+            <div className="w-9 h-9 rounded-full bg-orangebrand flex items-center justify-center text-sm font-bold" aria-hidden>
+              {initial}
             </div>
-            <span className="px-3 py-1 rounded-full bg-white text-jungle text-[10px] font-bold uppercase tracking-wider">M-Pesa Receipts Ready</span>
+            <div className="min-w-0 leading-tight">
+              <div className="text-sm font-semibold truncate">{user.name || 'Staff'}</div>
+              <div className="text-[11px] text-white/55 truncate">{user.email}</div>
+            </div>
           </div>
+          <ConnectionPill connected={connected} className="mt-3" />
+        </div>
+      </aside>
+
+      {/* ---------- main column */}
+      <div className="flex-1 min-w-0 flex flex-col">
+        <header className="sticky top-0 z-30 bg-white/85 backdrop-blur border-b border-slate-200">
+          <div className="px-4 sm:px-8 h-16 lg:h-20 flex items-center justify-between gap-4">
+            <div className="flex items-center gap-3 min-w-0">
+              <Link href="/dashboard" className="lg:hidden shrink-0" aria-label="Dashboard home">
+                <VdLogo variant="dark" className="w-8 h-8" />
+              </Link>
+              <div className="min-w-0">
+                <h1 className="text-lg lg:text-xl font-bold text-ink lowercase truncate">{current.label}</h1>
+                <p className="hidden sm:block text-xs text-slateink truncate">{current.description}</p>
+              </div>
+            </div>
+            <div className="flex items-center gap-2 shrink-0">{actions}</div>
+          </div>
+
+          {/* mobile / tablet tabs */}
+          <nav aria-label="Dashboard sections" className="lg:hidden overflow-x-auto px-4 sm:px-8 pb-3">
+            <div className="flex gap-2 min-w-max">
+              {nav.map((item) => {
+                const Icon = ICONS[item.icon];
+                const active = isActive(item.href);
+                return (
+                  <Link
+                    key={item.href}
+                    href={item.href}
+                    aria-current={active ? 'page' : undefined}
+                    className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs lowercase border transition ${
+                      active ? 'bg-jungle border-jungle text-white font-semibold' : 'border-slate-200 text-slateink bg-white hover:border-jungle/40'
+                    }`}
+                  >
+                    <Icon className="w-3.5 h-3.5" />
+                    {item.label}
+                  </Link>
+                );
+              })}
+            </div>
+          </nav>
+        </header>
+
+        <main className="flex-1 w-full max-w-7xl mx-auto p-4 sm:p-8 space-y-6">
+          {!connected && (
+            <div role="alert" className="rounded-2xl border border-coral/30 bg-coral-soft px-4 py-3 text-xs text-coral font-semibold">
+              Supabase is not connected. Add your project keys to .env.local.
+            </div>
+          )}
           {children}
         </main>
       </div>
+    </div>
+  );
+}
+
+function ConnectionPill({ connected, className = '' }: { connected: boolean; className?: string }) {
+  return (
+    <div className={`flex items-center gap-2 text-[11px] text-white/70 ${className}`}>
+      <span className="relative flex w-2 h-2">
+        {connected && <span className="absolute inset-0 rounded-full bg-emerald-400 animate-ping opacity-60" />}
+        <span className={`relative w-2 h-2 rounded-full ${connected ? 'bg-emerald-400' : 'bg-coral'}`} />
+      </span>
+      {connected ? 'live · synced across shop devices' : 'offline · not connected'}
     </div>
   );
 }

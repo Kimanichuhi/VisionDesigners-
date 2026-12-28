@@ -5,7 +5,7 @@ import { showToast } from '@/shared/lib/toast';
 import { signOut } from '../services/auth.service';
 
 const STYLES = {
-  dashboard: 'px-4 py-2 rounded-full bg-orangebrand hover:bg-orangebrand-dark text-white text-xs font-bold uppercase',
+  dashboard: 'inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-jungle hover:bg-jungle-dark text-white text-xs font-semibold transition',
   account: 'px-4 py-2 rounded-full border border-jungle text-jungle text-xs font-bold uppercase',
 } as const;
 
@@ -22,7 +22,7 @@ export function SignOutButton({ variant = 'dashboard' }: { variant?: keyof typeo
         showToast('Signed out.');
       }}
     >
-      Sign Out
+      {variant === 'dashboard' ? 'sign out' : 'Sign Out'}
     </button>
   );
 }

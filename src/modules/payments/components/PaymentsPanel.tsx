@@ -22,9 +22,9 @@ export function PaymentsPanel() {
         <StatTile label="Pending Balance" value={fmtKES(totals.pending)} tone="orange" />
         <StatTile label="Fully Paid Orders" value={`${totals.fullyPaid} / ${clients.length}`} tone="ink" />
       </div>
-      <div className="bg-white border border-slate-200 rounded-3xl overflow-x-auto soft-card-shadow">
+      <div className="bg-white border border-slate-200 rounded-2xl overflow-x-auto soft-card-shadow">
         <table className="w-full text-left border-collapse min-w-[760px]">
-          <thead className="bg-mist text-[11px] uppercase tracking-wider text-slateink">
+          <thead className="bg-alabaster border-b border-slate-200 text-[11px] font-semibold lowercase text-slateink">
             <tr>
               <th className="px-5 py-3">Order</th>
               <th className="px-5 py-3">M-Pesa Code</th>
@@ -45,7 +45,7 @@ export function PaymentsPanel() {
             {clients.map((c) => {
               const bal = balanceOf(c);
               return (
-                <tr key={c.id}>
+                <tr className="hover:bg-alabaster/70 transition-colors" key={c.id}>
                   <td className="px-5 py-3">
                     <div className="font-bold text-ink">{c.name}</div>
                     <div className="text-[10px] text-slateink">
@@ -88,7 +88,7 @@ function ReceivedPayments() {
     <div className="bg-white border border-slate-200 rounded-3xl soft-card-shadow overflow-x-auto">
       <div className="px-5 py-4 border-b border-slate-200 flex items-center justify-between">
         <h3 className="text-sm font-bold text-jungle">Received M-Pesa Payments</h3>
-        <button type="button" onClick={() => void remote.refresh()} className="px-3 py-1 rounded-full bg-mist text-[10px] font-bold uppercase">
+        <button type="button" onClick={() => void remote.refresh()} className="px-3 py-1 rounded-full bg-mist text-[10px] font-semibold lowercase">
           Refresh
         </button>
       </div>
@@ -97,7 +97,7 @@ function ReceivedPayments() {
           <p className="p-6 text-center text-xs text-slateink">No M-Pesa callbacks received yet.</p>
         ) : (
           <table className="w-full text-left border-collapse min-w-[600px] text-xs">
-            <thead className="bg-mist text-[11px] uppercase tracking-wider text-slateink">
+            <thead className="bg-alabaster border-b border-slate-200 text-[11px] font-semibold lowercase text-slateink">
               <tr>
                 <th className="px-5 py-3">Received</th>
                 <th className="px-5 py-3">Receipt</th>
@@ -108,7 +108,7 @@ function ReceivedPayments() {
             </thead>
             <tbody className="divide-y divide-slate-100">
               {remote.data.map((p) => (
-                <tr key={p.id}>
+                <tr className="hover:bg-alabaster/70 transition-colors" key={p.id}>
                   <td className="px-5 py-3">{new Date(p.createdAt).toLocaleString('en-KE')}</td>
                   <td className="px-5 py-3 font-mono font-bold">{p.receiptNumber ?? '-'}</td>
                   <td className="px-5 py-3">{p.phone ?? '-'}</td>

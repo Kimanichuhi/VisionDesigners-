@@ -39,19 +39,19 @@ export function ClientsManager() {
             aria-label="Search clients"
             className="px-4 py-2 rounded-full border border-slate-300 text-xs bg-white focus:border-jungle focus:outline-none"
           />
-          <button type="button" onClick={() => setUnit((u) => (u === 'in' ? 'cm' : 'in'))} className="px-4 py-2 rounded-full border border-jungle text-jungle text-xs font-bold uppercase">
+          <button type="button" onClick={() => setUnit((u) => (u === 'in' ? 'cm' : 'in'))} className="px-4 py-2 rounded-full border border-jungle text-jungle text-xs font-semibold lowercase">
             Unit: {unitLabel(unit)}
           </button>
         </div>
-        <button type="button" onClick={() => openModal(null)} className="px-5 py-2.5 rounded-full bg-orangebrand text-white text-xs font-bold uppercase inline-flex items-center gap-1.5">
+        <button type="button" onClick={() => openModal(null)} className="px-5 py-2.5 rounded-full bg-orangebrand text-white text-xs font-semibold lowercase inline-flex items-center gap-1.5">
           <Plus className="w-4 h-4" /> Add Client / Order
         </button>
       </div>
 
       <RemoteGate state={remote} name="Clients">
-      <div className="bg-white border border-slate-200 rounded-3xl overflow-x-auto soft-card-shadow">
+      <div className="bg-white border border-slate-200 rounded-2xl overflow-x-auto soft-card-shadow">
         <table className="w-full text-left border-collapse min-w-[700px]">
-          <thead className="bg-mist text-[11px] uppercase tracking-wider text-slateink">
+          <thead className="bg-alabaster border-b border-slate-200 text-[11px] font-semibold lowercase text-slateink">
             <tr>
               <th className="px-5 py-3">Client</th>
               <th className="px-5 py-3">Order</th>
@@ -73,7 +73,7 @@ export function ClientsManager() {
               const bal = balanceOf(c);
               const waText = `Hello ${c.name}, this is Vision Designers Ol Kalou regarding your order ${c.id} (${c.order}). Status: ${c.status}. Balance due: ${fmtKES(bal)}.`;
               return (
-                <tr key={c.id}>
+                <tr className="hover:bg-alabaster/70 transition-colors" key={c.id}>
                   <td className="px-5 py-3">
                     <div className="font-bold text-ink">{c.name}</div>
                     <div className="text-[10px] text-slateink">
@@ -87,7 +87,7 @@ export function ClientsManager() {
                   </td>
                   <td className={`px-5 py-3 text-right font-bold ${bal > 0 ? 'text-orangebrand' : 'text-jungle'}`}>{fmtKES(bal)}</td>
                   <td className="px-5 py-3">
-                    <span className="px-2.5 py-1 rounded-full bg-jungle-soft text-jungle text-[10px] font-bold uppercase">{c.status}</span>
+                    <span className="px-2.5 py-1 rounded-full bg-jungle-soft text-jungle text-[10px] font-semibold lowercase">{c.status}</span>
                   </td>
                   <td className="px-5 py-3 text-right whitespace-nowrap space-x-1">
                     <button type="button" onClick={() => openModal(c)} className="px-2.5 py-1 rounded-lg bg-mist font-bold">

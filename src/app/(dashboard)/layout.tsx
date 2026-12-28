@@ -17,12 +17,12 @@ export const metadata: Metadata = {
 };
 
 const NAV: DashboardNavItem[] = [
-  { href: '/dashboard', label: 'Overview' },
-  { href: '/dashboard/clients', label: 'Clients & Measurements' },
-  { href: '/dashboard/appointments', label: 'Appointments' },
-  { href: '/dashboard/inventory', label: 'Fabric Inventory' },
-  { href: '/dashboard/alterations', label: 'Alterations' },
-  { href: '/dashboard/payments', label: 'Payments' },
+  { href: '/dashboard', label: 'overview', icon: 'overview', description: 'How the studio is doing today.' },
+  { href: '/dashboard/clients', label: 'clients & measurements', icon: 'clients', description: 'Client records, orders and body measurements.' },
+  { href: '/dashboard/appointments', label: 'appointments', icon: 'appointments', description: 'Fittings and consultations booked online.' },
+  { href: '/dashboard/inventory', label: 'fabric inventory', icon: 'inventory', description: 'Fabric rolls in stock, by the meter.' },
+  { href: '/dashboard/alterations', label: 'alterations', icon: 'alterations', description: 'Repair and adjustment tickets.' },
+  { href: '/dashboard/payments', label: 'payments', icon: 'payments', description: 'Balances, receipts and M-Pesa payments.' },
 ];
 
 /** Staff only, checked on the server. The database (RLS) enforces the same rule for every query. */
@@ -44,6 +44,7 @@ export default async function DashboardLayout({ children }: { children: ReactNod
   return (
     <DashboardShell
       nav={NAV}
+      user={{ name: session?.name ?? '', email: session?.email ?? '' }}
       actions={
         <>
           <ModuleErrorBoundary name="CSV export" feature="measurements" silent>

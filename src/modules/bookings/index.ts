@@ -9,5 +9,6 @@ export {
 } from './services/bookings.service';
 export { BookingForm } from './components/BookingForm';
 export { AppointmentsTable } from './components/AppointmentsTable';
-export { AppointmentsStat } from './components/AppointmentsStat';
+export { AppointmentsStat, UpcomingAppointments } from './components/AppointmentsStat';
+export { BookingStatusBadge } from './components/BookingStatusBadge';
 export { MyBookings } from './components/MyBookings';

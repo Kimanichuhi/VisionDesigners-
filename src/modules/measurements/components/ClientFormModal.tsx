@@ -98,7 +98,7 @@ function ClientForm({ client, onClose }: { client: ClientRecord | null; onClose:
           <input value={form.due} onChange={set('due')} type="date" title="Expected Due Date" aria-label="Expected due date" className={input} />
         </div>
         <div className="border-t border-slate-200 pt-3">
-          <div className="text-xs font-bold uppercase text-orangebrand mb-2">22 Tailoring Measurements (stored in inches)</div>
+          <div className="text-xs font-semibold lowercase text-orangebrand mb-2">22 Tailoring Measurements (stored in inches)</div>
           <div className="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-6 gap-2">
             {MEASUREMENT_FIELDS.map((f) => (
               <label key={f} className="text-[10px] font-semibold text-slateink">
@@ -119,7 +119,7 @@ function ClientForm({ client, onClose }: { client: ClientRecord | null; onClose:
           <button type="button" onClick={onClose} className="px-4 py-2 rounded-full border border-slate-300 text-xs font-bold">
             Cancel
           </button>
-          <button type="submit" disabled={saving} className="px-6 py-2 rounded-full bg-jungle text-white text-xs font-bold uppercase disabled:opacity-60">
+          <button type="submit" disabled={saving} className="px-6 py-2 rounded-full bg-jungle text-white text-xs font-semibold lowercase disabled:opacity-60">
             {saving ? 'Saving…' : 'Save Record'}
           </button>
         </div>

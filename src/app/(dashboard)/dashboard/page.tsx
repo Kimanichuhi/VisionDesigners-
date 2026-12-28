@@ -1,13 +1,14 @@
 import type { ReactNode } from 'react';
 import { OpenAlterationsStat } from '@/modules/alterations';
-import { AppointmentsStat } from '@/modules/bookings';
+import { AppointmentsStat, UpcomingAppointments } from '@/modules/bookings';
 import { InventoryStat } from '@/modules/inventory';
-import { ActiveClientsStat, SuitsReadyStat } from '@/modules/measurements';
+import { ActiveClientsStat, OrderPipeline, SuitsReadyStat } from '@/modules/measurements';
 import { CollectedRevenueStat, PendingBalanceStat } from '@/modules/payments';
 import { ModuleErrorBoundary } from '@/shared/components/ModuleErrorBoundary';
 import type { FeatureName } from '@/shared/config/features';
+import { Greeting } from './Greeting';
 
-/** Each tile comes from its own module and fails on its own: a payments crash leaves the other tiles up. */
+/** Each widget comes from its own module and fails on its own: a payments crash leaves the rest up. */
 function Widget({ name, feature, children }: { name: string; feature: FeatureName; children: ReactNode }) {
   return (
     <ModuleErrorBoundary name={name} feature={feature} silent>
@@ -18,21 +19,29 @@ function Widget({ name, feature, children }: { name: string; feature: FeatureNam
 
 export default function Page() {
   return (
-    <section className="space-y-6">
-      <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+    <div className="space-y-6">
+      <Greeting />
+
+      <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
         <Widget name="Clients" feature="measurements"><ActiveClientsStat /></Widget>
         <Widget name="Revenue" feature="payments"><CollectedRevenueStat /></Widget>
         <Widget name="Balances" feature="payments"><PendingBalanceStat /></Widget>
         <Widget name="Appointments" feature="bookings"><AppointmentsStat /></Widget>
       </div>
-      <div className="bg-white border border-slate-200 rounded-3xl p-6 soft-card-shadow">
-        <h3 className="text-lg font-bold text-jungle mb-3">Quick Analytics Summary</h3>
-        <div className="grid sm:grid-cols-3 gap-4">
-          <Widget name="Inventory" feature="inventory"><InventoryStat /></Widget>
+
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
+        <Widget name="Order pipeline" feature="measurements"><OrderPipeline /></Widget>
+        <Widget name="Upcoming appointments" feature="bookings"><UpcomingAppointments /></Widget>
+      </div>
+
+      <div>
+        <h2 className="text-xs font-semibold text-slateink mb-3 lowercase">needs attention</h2>
+        <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
+          <Widget name="Ready for pickup" feature="measurements"><SuitsReadyStat /></Widget>
           <Widget name="Alterations" feature="alterations"><OpenAlterationsStat /></Widget>
-          <Widget name="Orders" feature="measurements"><SuitsReadyStat /></Widget>
+          <Widget name="Inventory" feature="inventory"><InventoryStat /></Widget>
         </div>
       </div>
-    </section>
+    </div>
   );
 }

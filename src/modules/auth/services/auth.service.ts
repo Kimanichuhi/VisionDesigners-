@@ -64,6 +64,33 @@ export async function signIn(email: string, password: string): Promise<Result<Se
   return session ? ok(session) : fail('Signed in, but your profile could not be loaded. Please try again.');
 }
 
+/** Turns Supabase Auth error codes into messages a customer (or the shop owner) can act on. */
+function signUpErrorMessage(code: string | undefined, message: string): string {
+  switch (code) {
+    case 'user_already_exists':
+    case 'email_exists':
+      return 'An account already exists with that email. Try signing in instead.';
+    case 'weak_password':
+      return 'Please choose a stronger password.';
+    case 'email_address_invalid':
+      return 'That email address was not accepted. Please use a real, personal email address.';
+    case 'email_address_not_authorized':
+      return 'Sign-up emails cannot be sent to this address yet. The shop needs to set up email sending (custom SMTP) in Supabase.';
+    case 'over_email_send_rate_limit':
+    case 'over_request_rate_limit':
+      return 'Too many sign-up attempts just now. Please wait a few minutes and try again.';
+    case 'signup_disabled':
+    case 'email_provider_disabled':
+      return 'New accounts are not open at the moment.';
+    case 'unexpected_failure':
+      return 'Could not create the account because of a server problem. Please try again later.';
+  }
+  // Unknown problem: show Supabase's own reason in development so it can be fixed.
+  return process.env.NODE_ENV === 'development'
+    ? `Could not create the account: ${message}`
+    : 'Could not create the account. Please try again.';
+}
+
 /** Returns the session, or null when Supabase requires email confirmation first. */
 export async function signUp(name: string, email: string, password: string): Promise<Result<Session | null>> {
   const sb = getSupabase();
@@ -76,10 +103,8 @@ export async function signUp(name: string, email: string, password: string): Pro
     options: { data: { full_name: name.trim() }, emailRedirectTo: `${origin()}/auth/callback?next=/account` },
   });
   if (error) {
-    if (error.code === 'user_already_exists') return fail('Account already exists with that email.');
-    if (error.code === 'weak_password') return fail('Please choose a stronger password.');
-    logger.warn('auth', `Sign-up failed: ${error.message}`);
-    return fail('Could not create the account. Please try again.');
+    logger.warn('auth', `Sign-up failed [${error.code ?? error.status}]: ${error.message}`);
+    return fail(signUpErrorMessage(error.code, error.message));
   }
   if (!data.session) return ok(null);
   return ok(await getSessionFor(sb));

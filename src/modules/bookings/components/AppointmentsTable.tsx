@@ -1,10 +1,12 @@
 'use client';
 
 import { RemoteGate } from '@/shared/components/ui/RemoteGate';
+import { fmtShortDate } from '@/shared/lib/format';
 import { showToast } from '@/shared/lib/toast';
 import { useRemote } from '@/shared/lib/use-store';
 import { advanceBookingStatus, bookingsRemote } from '../services/bookings.service';
 import type { Booking } from '../types';
+import { BookingStatusBadge } from './BookingStatusBadge';
 
 const advance = async (b: Booking) => {
   const r = await advanceBookingStatus(b);
@@ -17,9 +19,9 @@ export function AppointmentsTable() {
   const bookings = remote.data;
   return (
     <RemoteGate state={remote} name="Appointments">
-    <section className="bg-white border border-slate-200 rounded-3xl overflow-x-auto soft-card-shadow">
+    <section className="bg-white border border-slate-200 rounded-2xl overflow-x-auto soft-card-shadow">
       <table className="w-full text-left border-collapse min-w-[650px]">
-        <thead className="bg-mist text-[11px] uppercase tracking-wider text-slateink">
+        <thead className="bg-alabaster border-b border-slate-200 text-[11px] font-semibold lowercase text-slateink">
           <tr>
             <th className="px-5 py-3">Client</th>
             <th className="px-5 py-3">Service</th>
@@ -37,20 +39,24 @@ export function AppointmentsTable() {
             </tr>
           )}
           {bookings.map((b) => (
-            <tr key={b.id}>
+            <tr className="hover:bg-alabaster/70 transition-colors" key={b.id}>
               <td className="px-5 py-3">
                 <div className="font-bold">{b.name}</div>
                 <div className="text-[10px] text-slateink">{b.phone}</div>
               </td>
               <td className="px-5 py-3">{b.service}</td>
-              <td className="px-5 py-3">{b.date}</td>
+              <td className="px-5 py-3 whitespace-nowrap">{fmtShortDate(b.date)}</td>
               <td className="px-5 py-3">
-                <span className="px-2.5 py-1 rounded-full bg-orangebrand-soft text-orangebrand text-[10px] font-bold uppercase">{b.status}</span>
+                <BookingStatusBadge status={b.status} />
               </td>
               <td className="px-5 py-3 text-right">
-                <button type="button" onClick={() => void advance(b)} className="px-3 py-1 rounded-full bg-jungle text-white text-[10px] font-bold uppercase">
-                  Toggle Status
-                </button>
+                {b.status === 'Completed' ? (
+                  <span className="text-[11px] text-slateink">done</span>
+                ) : (
+                  <button type="button" onClick={() => void advance(b)} className="px-3 py-1.5 rounded-lg bg-jungle hover:bg-jungle-dark text-white text-[11px] font-semibold lowercase transition">
+                    {b.status === 'Pending' ? 'confirm' : 'mark done'}
+                  </button>
+                )}
               </td>
             </tr>
           ))}
