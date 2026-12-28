@@ -1,0 +1,74 @@
+@import 'tailwindcss';
+
+/* Brand tokens (were the inline tailwind.config in the old index.html). */
+@theme {
+  --color-alabaster: #faf8f5;
+  --color-mist: #f2efe9;
+  --color-ink: #1a202c;
+  --color-slateink: #4a5568;
+  --color-jungle: #0f4c3a;
+  --color-jungle-dark: #0a3528;
+  --color-jungle-soft: #e6f0ec;
+  --color-orangebrand: #e65100;
+  --color-orangebrand-dark: #bf360c;
+  --color-orangebrand-soft: #fbece4;
+  --color-coral: #c53030;
+  --color-coral-soft: #fde8e8;
+}
+
+/* Josefin Sans is loaded by next/font in the root layout. */
+@theme inline {
+  --font-sans: var(--font-josefin), 'Josefin Sans', sans-serif;
+}
+
+@layer base {
+  /* Tailwind v4 defaults borders to currentColor; keep the v3 look the design was built with. */
+  *,
+  ::after,
+  ::before,
+  ::backdrop,
+  ::file-selector-button {
+    border-color: var(--color-gray-200, currentColor);
+  }
+
+  button:not(:disabled),
+  [role='button']:not(:disabled) {
+    cursor: pointer;
+  }
+
+  html,
+  body {
+    background: var(--color-alabaster);
+    color: var(--color-ink);
+    overflow-x: hidden;
+  }
+}
+
+@utility soft-card-shadow {
+  box-shadow: 0 10px 30px -12px rgba(15, 76, 58, 0.12);
+}
+
+/* Measurement sheets and receipts: only #print-sheet is printed (see shared/lib/print.ts). */
+#print-sheet {
+  display: none;
+}
+
+@media print {
+  body * {
+    visibility: hidden !important;
+  }
+  #print-sheet,
+  #print-sheet * {
+    visibility: visible !important;
+  }
+  #print-sheet {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    background: #fff !important;
+    color: #000 !important;
+    padding: 24px;
+    display: block !important;
+    z-index: 9999;
+  }
+}

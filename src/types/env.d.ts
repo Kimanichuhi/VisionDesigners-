@@ -1,0 +1,23 @@
+// Typed environment variables. See .env.example for what each one does.
+declare namespace NodeJS {
+  interface ProcessEnv {
+    readonly NODE_ENV: 'development' | 'production' | 'test';
+
+    // Supabase (public: inlined into the browser bundle, protected by Row Level Security)
+    readonly NEXT_PUBLIC_SUPABASE_URL?: string;
+    readonly NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY?: string;
+    /** Older name for the publishable key. */
+    readonly NEXT_PUBLIC_SUPABASE_ANON_KEY?: string;
+
+    // Feature flags: comma-separated module names to switch off
+    readonly NEXT_PUBLIC_DISABLED_MODULES?: string;
+
+    // Server-only secrets (never prefix these with NEXT_PUBLIC_)
+    readonly SUPABASE_SECRET_KEY?: string;
+    /** Older name for the secret key. */
+    readonly SUPABASE_SERVICE_ROLE_KEY?: string;
+    readonly NOTIFICATIONS_WEBHOOK_URL?: string;
+    readonly SHOP_NOTIFY_PHONE?: string;
+    readonly MPESA_CALLBACK_TOKEN?: string;
+  }
+}
