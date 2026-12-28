@@ -11,6 +11,9 @@ export type FeatureName =
   | 'inventory'
   | 'alterations'
   | 'payments'
+  | 'enquiries'
+  | 'expenses'
+  | 'team'
   | 'notifications'
   | 'pwa';
 

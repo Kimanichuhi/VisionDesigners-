@@ -11,8 +11,8 @@ export function InventoryStat() {
   const low = fabrics.filter(isLowStock).sort((a, b) => a.meters - b.meters);
   return (
     <Panel failed={failed} onRetry={() => void refresh()}
-      title="low fabric stock"
-      subtitle={!loading ? `${fabrics.length} rolls tracked · ${low.length} under ${LOW_STOCK_METERS} m` : 'Loading…'}
+      title="Low fabric stock"
+      subtitle={!loading ? `${fabrics.length} roll${fabrics.length === 1 ? "" : "s"} tracked · ${low.length} under ${LOW_STOCK_METERS} m` : 'Loading…'}
       href="/dashboard/inventory"
     >
       {!loading && low.length === 0 ? (

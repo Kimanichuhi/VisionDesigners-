@@ -24,7 +24,7 @@ export function PaymentsPanel() {
       </div>
       <div className="bg-white border border-slate-200 rounded-2xl overflow-x-auto soft-card-shadow">
         <table className="w-full text-left border-collapse min-w-[760px]">
-          <thead className="bg-alabaster border-b border-slate-200 text-[11px] font-semibold lowercase text-slateink">
+          <thead className="bg-alabaster border-b border-slate-200 text-[11px] font-semibold text-slateink">
             <tr>
               <th className="px-5 py-3">Order</th>
               <th className="px-5 py-3">M-Pesa Code</th>
@@ -88,7 +88,7 @@ function ReceivedPayments() {
     <div className="bg-white border border-slate-200 rounded-3xl soft-card-shadow overflow-x-auto">
       <div className="px-5 py-4 border-b border-slate-200 flex items-center justify-between">
         <h3 className="text-sm font-bold text-jungle">Received M-Pesa Payments</h3>
-        <button type="button" onClick={() => void remote.refresh()} className="px-3 py-1 rounded-full bg-mist text-[10px] font-semibold lowercase">
+        <button type="button" onClick={() => void remote.refresh()} className="px-3 py-1 rounded-full bg-mist text-[10px] font-semibold">
           Refresh
         </button>
       </div>
@@ -97,7 +97,7 @@ function ReceivedPayments() {
           <p className="p-6 text-center text-xs text-slateink">No M-Pesa callbacks received yet.</p>
         ) : (
           <table className="w-full text-left border-collapse min-w-[600px] text-xs">
-            <thead className="bg-alabaster border-b border-slate-200 text-[11px] font-semibold lowercase text-slateink">
+            <thead className="bg-alabaster border-b border-slate-200 text-[11px] font-semibold text-slateink">
               <tr>
                 <th className="px-5 py-3">Received</th>
                 <th className="px-5 py-3">Receipt</th>

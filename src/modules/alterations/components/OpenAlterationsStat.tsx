@@ -11,7 +11,7 @@ export function OpenAlterationsStat() {
   const { data: tickets, loading, failed, refresh } = useRemote(alterationsRemote);
   const open = tickets.filter(isOpenTicket).sort((a, b) => (a.due || '9999').localeCompare(b.due || '9999'));
   return (
-    <Panel failed={failed} onRetry={() => void refresh()} title="open alterations" subtitle={!loading ? `${open.length} ticket${open.length === 1 ? '' : 's'} in progress` : 'Loading…'} href="/dashboard/alterations">
+    <Panel failed={failed} onRetry={() => void refresh()} title="Open alterations" subtitle={!loading ? `${open.length} ticket${open.length === 1 ? '' : 's'} in progress` : 'Loading…'} href="/dashboard/alterations">
       {!loading && open.length === 0 ? (
         <PanelEmpty>No open alteration tickets.</PanelEmpty>
       ) : (
@@ -25,11 +25,11 @@ export function OpenAlterationsStat() {
                   <Scissors className="w-4 h-4 text-slateink shrink-0" aria-hidden />
                   <span className="min-w-0">
                     <span className="block font-semibold text-ink truncate">{a.client} · {a.garment}</span>
-                    <span className="block text-[11px] text-slateink truncate">{a.id} · {a.type.toLowerCase()} · {a.status.toLowerCase()}</span>
+                    <span className="block text-[11px] text-slateink truncate">{a.id} · {a.type} · {a.status}</span>
                   </span>
                 </span>
                 <span className={`text-[11px] font-semibold shrink-0 ${overdue ? 'text-coral' : 'text-slateink'}`}>
-                  {overdue ? `overdue ${-d!}d` : d === 0 ? 'due today' : `due ${fmtShortDate(a.due)}`}
+                  {overdue ? `Overdue ${-d!}d` : d === 0 ? 'Due today' : `Due ${fmtShortDate(a.due)}`}
                 </span>
               </li>
             );

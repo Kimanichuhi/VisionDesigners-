@@ -1,5 +1,7 @@
 import { Clock, MapPin, MessageCircle } from 'lucide-react';
+import { EnquiryForm } from '@/modules/enquiries';
 import { whatsappUrl } from '@/modules/notifications';
+import { ModuleErrorBoundary } from '@/shared/components/ModuleErrorBoundary';
 import { SectionHeading } from '@/shared/components/ui/SectionHeading';
 import { SITE } from '@/shared/config/site';
 
@@ -41,6 +43,11 @@ export function ContactPage() {
             <a href={SITE.social.facebook} target="_blank" rel="noopener noreferrer" className="inline-flex items-center px-3 py-2 rounded-full bg-mist text-ink text-[11px] font-bold">Facebook</a>
           </div>
         </div>
+      </div>
+      <div className="mb-8">
+        <ModuleErrorBoundary name="Contact form" feature="enquiries">
+          <EnquiryForm />
+        </ModuleErrorBoundary>
       </div>
       <div className="bg-white border border-slate-200 rounded-3xl overflow-hidden soft-card-shadow">
         <div className="px-6 py-4 border-b border-slate-200 flex items-center justify-between">

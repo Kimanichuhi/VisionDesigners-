@@ -40,7 +40,7 @@ export function UpcomingAppointments() {
   const { data, loading, failed, refresh } = useRemote(bookingsRemote);
   const next = upcoming(data).slice(0, 5);
   return (
-    <Panel failed={failed} onRetry={() => void refresh()} title="next appointments" subtitle="Coming up at the studio" href="/dashboard/appointments">
+    <Panel failed={failed} onRetry={() => void refresh()} title="Next appointments" subtitle="Coming up at the studio" href="/dashboard/appointments">
       {loading ? (
         <div className="space-y-2" role="status" aria-label="Loading appointments">
           {[0, 1, 2].map((i) => <div key={i} className="h-11 rounded-lg bg-mist animate-pulse" />)}
@@ -52,7 +52,7 @@ export function UpcomingAppointments() {
           {next.map((b) => (
             <li key={b.id} className="flex items-center gap-3 p-2.5 rounded-xl bg-alabaster border border-slate-100 text-xs">
               <span className="w-11 shrink-0 text-center rounded-lg bg-white border border-slate-200 py-1 leading-tight">
-                <span className="block text-[10px] text-slateink lowercase">{fmtShortDate(b.date).split(' ')[2] ?? ''}</span>
+                <span className="block text-[10px] text-slateink">{fmtShortDate(b.date).split(' ')[2] ?? ''}</span>
                 <span className="block text-sm font-bold text-ink">{fmtShortDate(b.date).split(' ')[1] ?? ''}</span>
               </span>
               <span className="min-w-0 flex-1">

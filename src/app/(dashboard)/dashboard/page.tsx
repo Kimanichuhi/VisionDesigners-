@@ -1,6 +1,8 @@
 import type { ReactNode } from 'react';
 import { OpenAlterationsStat } from '@/modules/alterations';
 import { AppointmentsStat, UpcomingAppointments } from '@/modules/bookings';
+import { NewEnquiriesPanel } from '@/modules/enquiries';
+import { ExpensesStat } from '@/modules/expenses';
 import { InventoryStat } from '@/modules/inventory';
 import { ActiveClientsStat, OrderPipeline, SuitsReadyStat } from '@/modules/measurements';
 import { CollectedRevenueStat, PendingBalanceStat } from '@/modules/payments';
@@ -22,10 +24,11 @@ export default function Page() {
     <div className="space-y-6">
       <Greeting />
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
+      <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-5 gap-4">
         <Widget name="Clients" feature="measurements"><ActiveClientsStat /></Widget>
         <Widget name="Revenue" feature="payments"><CollectedRevenueStat /></Widget>
         <Widget name="Balances" feature="payments"><PendingBalanceStat /></Widget>
+        <Widget name="Expenses" feature="expenses"><ExpensesStat /></Widget>
         <Widget name="Appointments" feature="bookings"><AppointmentsStat /></Widget>
       </div>
 
@@ -35,8 +38,9 @@ export default function Page() {
       </div>
 
       <div>
-        <h2 className="text-xs font-semibold text-slateink mb-3 lowercase">needs attention</h2>
-        <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
+        <h2 className="text-xs font-semibold text-slateink mb-3">Needs attention</h2>
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <Widget name="Enquiries" feature="enquiries"><NewEnquiriesPanel /></Widget>
           <Widget name="Ready for pickup" feature="measurements"><SuitsReadyStat /></Widget>
           <Widget name="Alterations" feature="alterations"><OpenAlterationsStat /></Widget>
           <Widget name="Inventory" feature="inventory"><InventoryStat /></Widget>

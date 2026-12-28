@@ -31,7 +31,7 @@ export function OrderPipeline() {
   const max = Math.max(1, ...counts.map((c) => c.n));
 
   return (
-    <Panel failed={failed} onRetry={() => void refresh()} title="order pipeline" subtitle="Where every suit is right now" href="/dashboard/clients" className="lg:col-span-2">
+    <Panel failed={failed} onRetry={() => void refresh()} title="Order pipeline" subtitle="Where every suit is right now" href="/dashboard/clients" className="lg:col-span-2">
       {loading ? (
         <div className="space-y-3" role="status" aria-label="Loading orders">
           {ORDER_STAGES.map((s) => <div key={s} className="h-7 rounded-lg bg-mist animate-pulse" />)}
@@ -63,7 +63,7 @@ export function SuitsReadyStat() {
   const { data: clients, loading, failed, refresh } = useRemote(clientsRemote);
   const ready = clients.filter((c) => c.status === 'Ready for Pickup');
   return (
-    <Panel failed={failed} onRetry={() => void refresh()} title="ready for pickup" subtitle={!loading ? `${ready.length} suit${ready.length === 1 ? '' : 's'} waiting` : 'Loading…'} href="/dashboard/clients">
+    <Panel failed={failed} onRetry={() => void refresh()} title="Ready for pickup" subtitle={!loading ? `${ready.length} suit${ready.length === 1 ? '' : 's'} waiting` : 'Loading…'} href="/dashboard/clients">
       {!loading && ready.length === 0 ? (
         <PanelEmpty>Nothing waiting for collection.</PanelEmpty>
       ) : (
@@ -76,7 +76,7 @@ export function SuitsReadyStat() {
                   <PackageCheck className="w-4 h-4 text-jungle shrink-0" aria-hidden />
                   <span className="min-w-0">
                     <span className="block font-semibold text-ink truncate">{c.name}</span>
-                    <span className="block text-[11px] text-slateink truncate">{c.id} · {bal > 0 ? `${fmtKES(bal)} to collect` : 'fully paid'}</span>
+                    <span className="block text-[11px] text-slateink truncate">{c.id} · {bal > 0 ? `${fmtKES(bal)} to collect` : 'Fully paid'}</span>
                   </span>
                 </span>
                 <a
@@ -85,7 +85,7 @@ export function SuitsReadyStat() {
                   rel="noopener noreferrer"
                   className="px-2.5 py-1 rounded-lg bg-jungle-soft text-jungle text-[11px] font-semibold shrink-0 hover:bg-jungle hover:text-white transition"
                 >
-                  notify
+                  Notify
                 </a>
               </li>
             );

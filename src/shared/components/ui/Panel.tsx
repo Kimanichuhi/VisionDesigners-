@@ -21,12 +21,12 @@ export function Panel({ title, subtitle, href, className = '', failed = false, o
     <section className={`bg-white border border-slate-200 rounded-2xl p-5 soft-card-shadow flex flex-col min-w-0 ${className}`}>
       <div className="flex items-start justify-between gap-3 mb-4">
         <div>
-          <h2 className="text-sm font-bold text-ink lowercase">{title}</h2>
+          <h2 className="text-sm font-bold text-ink">{title}</h2>
           {subtitle && <p className="text-[11px] text-slateink mt-0.5">{subtitle}</p>}
         </div>
         {href && (
           <Link href={href} className="inline-flex items-center gap-0.5 text-[11px] font-semibold text-jungle hover:text-orangebrand shrink-0">
-            view all <ArrowUpRight className="w-3.5 h-3.5" />
+            View all <ArrowUpRight className="w-3.5 h-3.5" />
           </Link>
         )}
       </div>
@@ -37,7 +37,7 @@ export function Panel({ title, subtitle, href, className = '', failed = false, o
               Could not load this right now.{' '}
               {onRetry && (
                 <button type="button" onClick={onRetry} className="font-semibold text-jungle underline underline-offset-2">
-                  try again
+                  Try again
                 </button>
               )}
             </span>

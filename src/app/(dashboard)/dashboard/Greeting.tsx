@@ -14,7 +14,7 @@ export function Greeting() {
   return (
     <div className="flex flex-wrap items-end justify-between gap-2">
       <div>
-        <p className="text-xs text-slateink lowercase min-h-4">{date ?? '\u00a0'}</p>
+        <p className="text-xs text-slateink min-h-4">{date ?? '\u00a0'}</p>
         <h2 className="text-2xl font-bold text-ink">Good {part}</h2>
       </div>
       <p className="text-xs text-slateink">Here is what needs your hands today.</p>

@@ -11,7 +11,7 @@ export function ExportClientsCsvButton() {
   };
   return (
     <button type="button" onClick={onClick} className="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-slate-200 bg-white hover:border-jungle/40 hover:text-jungle text-xs font-semibold text-slateink transition">
-      <Download className="w-3.5 h-3.5" /> export csv
+      <Download className="w-3.5 h-3.5" /> Export CSV
     </button>
   );
 }

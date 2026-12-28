@@ -21,7 +21,7 @@ export function AppointmentsTable() {
     <RemoteGate state={remote} name="Appointments">
     <section className="bg-white border border-slate-200 rounded-2xl overflow-x-auto soft-card-shadow">
       <table className="w-full text-left border-collapse min-w-[650px]">
-        <thead className="bg-alabaster border-b border-slate-200 text-[11px] font-semibold lowercase text-slateink">
+        <thead className="bg-alabaster border-b border-slate-200 text-[11px] font-semibold text-slateink">
           <tr>
             <th className="px-5 py-3">Client</th>
             <th className="px-5 py-3">Service</th>
@@ -51,10 +51,10 @@ export function AppointmentsTable() {
               </td>
               <td className="px-5 py-3 text-right">
                 {b.status === 'Completed' ? (
-                  <span className="text-[11px] text-slateink">done</span>
+                  <span className="text-[11px] text-slateink">Done</span>
                 ) : (
-                  <button type="button" onClick={() => void advance(b)} className="px-3 py-1.5 rounded-lg bg-jungle hover:bg-jungle-dark text-white text-[11px] font-semibold lowercase transition">
-                    {b.status === 'Pending' ? 'confirm' : 'mark done'}
+                  <button type="button" onClick={() => void advance(b)} className="px-3 py-1.5 rounded-lg bg-jungle hover:bg-jungle-dark text-white text-[11px] font-semibold transition">
+                    {b.status === 'Pending' ? 'Confirm' : 'Mark done'}
                   </button>
                 )}
               </td>

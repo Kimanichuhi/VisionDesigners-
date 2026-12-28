@@ -22,7 +22,7 @@ export function SignOutButton({ variant = 'dashboard' }: { variant?: keyof typeo
         showToast('Signed out.');
       }}
     >
-      {variant === 'dashboard' ? 'sign out' : 'Sign Out'}
+      Sign out
     </button>
   );
 }

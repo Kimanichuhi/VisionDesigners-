@@ -17,12 +17,15 @@ export const metadata: Metadata = {
 };
 
 const NAV: DashboardNavItem[] = [
-  { href: '/dashboard', label: 'overview', icon: 'overview', description: 'How the studio is doing today.' },
-  { href: '/dashboard/clients', label: 'clients & measurements', icon: 'clients', description: 'Client records, orders and body measurements.' },
-  { href: '/dashboard/appointments', label: 'appointments', icon: 'appointments', description: 'Fittings and consultations booked online.' },
-  { href: '/dashboard/inventory', label: 'fabric inventory', icon: 'inventory', description: 'Fabric rolls in stock, by the meter.' },
-  { href: '/dashboard/alterations', label: 'alterations', icon: 'alterations', description: 'Repair and adjustment tickets.' },
-  { href: '/dashboard/payments', label: 'payments', icon: 'payments', description: 'Balances, receipts and M-Pesa payments.' },
+  { href: '/dashboard', label: 'Overview', icon: 'overview', description: 'How the studio is doing today.' },
+  { href: '/dashboard/clients', label: 'Clients & measurements', icon: 'clients', description: 'Client records, orders and body measurements.' },
+  { href: '/dashboard/appointments', label: 'Appointments', icon: 'appointments', description: 'Fittings and consultations booked online.' },
+  { href: '/dashboard/enquiries', label: 'Enquiries', icon: 'enquiries', description: 'Messages sent from the Contact page.' },
+  { href: '/dashboard/alterations', label: 'Alterations', icon: 'alterations', description: 'Repair and adjustment tickets.' },
+  { href: '/dashboard/inventory', label: 'Fabric inventory', icon: 'inventory', description: 'Fabric rolls in stock, by the meter.' },
+  { href: '/dashboard/payments', label: 'Payments', icon: 'payments', description: 'Balances, receipts and M-Pesa payments.' },
+  { href: '/dashboard/expenses', label: 'Expenses', icon: 'expenses', description: 'Money going out: fabric, rent, wages and more.' },
+  { href: '/dashboard/team', label: 'Team', icon: 'team', description: 'Who can open this dashboard.' },
 ];
 
 /** Staff only, checked on the server. The database (RLS) enforces the same rule for every query. */

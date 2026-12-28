@@ -5,10 +5,13 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import {
   CalendarDays,
+  Inbox,
   LayoutDashboard,
   Layers,
+  Receipt,
   Ruler,
   Scissors,
+  UsersRound,
   Wallet,
   type LucideIcon,
 } from 'lucide-react';
@@ -23,11 +26,14 @@ const ICONS = {
   inventory: Layers,
   alterations: Scissors,
   payments: Wallet,
+  enquiries: Inbox,
+  expenses: Receipt,
+  team: UsersRound,
 } satisfies Record<string, LucideIcon>;
 
 export interface DashboardNavItem {
   href: string;
-  /** Shown as written: the dashboard uses lowercase tab names. */
+  /** Sentence case, e.g. "Clients & measurements". */
   label: string;
   icon: keyof typeof ICONS;
   /** One line under the page title. */
@@ -58,7 +64,7 @@ export function DashboardShell({ nav, user, actions, children }: DashboardShellP
           <VdLogo variant="light" className="w-9 h-9" />
           <div className="leading-tight">
             <div className="text-sm font-bold">Vision Designers</div>
-            <div className="text-[11px] text-white/60">studio admin · ol kalou</div>
+            <div className="text-[11px] text-white/60">Studio admin · Ol Kalou</div>
           </div>
         </Link>
 
@@ -71,7 +77,7 @@ export function DashboardShell({ nav, user, actions, children }: DashboardShellP
                 key={item.href}
                 href={item.href}
                 aria-current={active ? 'page' : undefined}
-                className={`group relative flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm lowercase transition ${
+                className={`group relative flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm transition ${
                   active ? 'bg-white/10 text-white font-semibold' : 'text-white/65 hover:text-white hover:bg-white/5'
                 }`}
               >
@@ -106,7 +112,7 @@ export function DashboardShell({ nav, user, actions, children }: DashboardShellP
                 <VdLogo variant="dark" className="w-8 h-8" />
               </Link>
               <div className="min-w-0">
-                <h1 className="text-lg lg:text-xl font-bold text-ink lowercase truncate">{current.label}</h1>
+                <h1 className="text-lg lg:text-xl font-bold text-ink truncate">{current.label}</h1>
                 <p className="hidden sm:block text-xs text-slateink truncate">{current.description}</p>
               </div>
             </div>
@@ -124,7 +130,7 @@ export function DashboardShell({ nav, user, actions, children }: DashboardShellP
                     key={item.href}
                     href={item.href}
                     aria-current={active ? 'page' : undefined}
-                    className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs lowercase border transition ${
+                    className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs border transition ${
                       active ? 'bg-jungle border-jungle text-white font-semibold' : 'border-slate-200 text-slateink bg-white hover:border-jungle/40'
                     }`}
                   >
@@ -157,7 +163,7 @@ function ConnectionPill({ connected, className = '' }: { connected: boolean; cla
         {connected && <span className="absolute inset-0 rounded-full bg-emerald-400 animate-ping opacity-60" />}
         <span className={`relative w-2 h-2 rounded-full ${connected ? 'bg-emerald-400' : 'bg-coral'}`} />
       </span>
-      {connected ? 'live · synced across shop devices' : 'offline · not connected'}
+      {connected ? 'Live · synced across shop devices' : 'Offline · not connected'}
     </div>
   );
 }

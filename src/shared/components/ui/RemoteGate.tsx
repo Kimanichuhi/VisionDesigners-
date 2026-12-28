@@ -18,7 +18,7 @@ export function RemoteGate<T>({ state, name, children }: RemoteGateProps<T>) {
   }
   if (state.status === 'idle' || (state.status === 'loading' && isEmpty(state.data))) {
     return (
-      <div role="status" className="bg-white border border-slate-200 rounded-2xl p-8 text-center text-xs font-semibold lowercase text-slateink animate-pulse">
+      <div role="status" className="bg-white border border-slate-200 rounded-2xl p-8 text-center text-xs font-semibold text-slateink animate-pulse">
         Loading {name.toLowerCase()}…
       </div>
     );

@@ -56,15 +56,15 @@ export function InventoryManager() {
         </select>
         <input value={form.color} onChange={set('color')} required placeholder="Color" aria-label="Color" className={field} />
         <input value={form.meters} onChange={set('meters')} type="number" step="0.5" min="0" required placeholder="Meters" aria-label="Meters" className={field} />
-        <button type="submit" disabled={saving} className="px-4 py-2 rounded-xl bg-jungle text-white text-xs font-semibold lowercase disabled:opacity-60">
-          {saving ? 'Adding…' : 'Add Roll'}
+        <button type="submit" disabled={saving} className="px-4 py-2 rounded-xl bg-jungle text-white text-xs font-semibold disabled:opacity-60">
+          {saving ? 'Adding…' : 'Add roll'}
         </button>
         <input value={form.price} onChange={set('price')} type="number" min="0" required placeholder="KES / Meter" aria-label="KES per meter" className={`${field} sm:col-span-2`} />
       </form>
       <RemoteGate state={remote} name="Fabric inventory">
       <div className="bg-white border border-slate-200 rounded-2xl overflow-x-auto soft-card-shadow">
         <table className="w-full text-left border-collapse min-w-[650px]">
-          <thead className="bg-alabaster border-b border-slate-200 text-[11px] font-semibold lowercase text-slateink">
+          <thead className="bg-alabaster border-b border-slate-200 text-[11px] font-semibold text-slateink">
             <tr>
               <th className="px-5 py-3">Roll</th>
               <th className="px-5 py-3">Type / Color</th>
@@ -85,7 +85,7 @@ export function InventoryManager() {
                 </td>
                 <td className="px-5 py-3 font-bold">
                   {f.meters} m
-                  {isLowStock(f) && <span className="ml-2 px-2 py-0.5 rounded-full bg-orangebrand-soft text-orangebrand text-[10px] lowercase">Low</span>}
+                  {isLowStock(f) && <span className="ml-2 px-2 py-0.5 rounded-full bg-orangebrand-soft text-orangebrand text-[10px]">Low</span>}
                 </td>
                 <td className="px-5 py-3 text-right">{fmtKES(f.price)}</td>
                 <td className="px-5 py-3 text-right whitespace-nowrap space-x-1">

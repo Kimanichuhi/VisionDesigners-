@@ -49,14 +49,14 @@ export function AlterationsManager() {
         </select>
         <input value={form.due} onChange={set('due')} type="date" aria-label="Due date" className={field} />
         <input value={form.fee} onChange={set('fee')} type="number" min="0" required placeholder="Fee (KES)" aria-label="Fee in KES" className={field} />
-        <button type="submit" disabled={saving} className="px-4 py-2 rounded-xl bg-orangebrand text-white text-xs font-semibold lowercase disabled:opacity-60">
-          {saving ? 'Adding…' : 'Add Ticket'}
+        <button type="submit" disabled={saving} className="px-4 py-2 rounded-xl bg-orangebrand text-white text-xs font-semibold disabled:opacity-60">
+          {saving ? 'Adding…' : 'Add ticket'}
         </button>
       </form>
       <RemoteGate state={remote} name="Alterations">
       <div className="bg-white border border-slate-200 rounded-2xl overflow-x-auto soft-card-shadow">
         <table className="w-full text-left border-collapse min-w-[650px]">
-          <thead className="bg-alabaster border-b border-slate-200 text-[11px] font-semibold lowercase text-slateink">
+          <thead className="bg-alabaster border-b border-slate-200 text-[11px] font-semibold text-slateink">
             <tr>
               <th className="px-5 py-3">Client / ID</th>
               <th className="px-5 py-3">Garment / Task</th>
@@ -78,7 +78,7 @@ export function AlterationsManager() {
                 <td className="px-5 py-3">{a.due || 'TBD'}</td>
                 <td className="px-5 py-3 text-right font-bold">{fmtKES(a.fee)}</td>
                 <td className="px-5 py-3 text-right">
-                  <button type="button" onClick={() => void cycle(a)} className="px-3 py-1 rounded-full bg-jungle-soft text-jungle text-[10px] font-semibold lowercase">
+                  <button type="button" onClick={() => void cycle(a)} className="px-3 py-1 rounded-full bg-jungle-soft text-jungle text-[10px] font-semibold">
                     {a.status}
                   </button>
                 </td>

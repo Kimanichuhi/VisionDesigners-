@@ -12,6 +12,8 @@ oldest first, in a fresh query each time:
 1. `20261222000000_init.sql`: tables, security rules and functions.
 2. `20261228000000_table_grants.sql`: table permissions. Newer Supabase projects do not
    grant them automatically; without this even staff get "permission denied for table".
+3. `20261229000000_enquiries_expenses_team.sql`: the Enquiries inbox (Contact page form),
+   Expenses, and the Team tab's "Make staff" button.
 
 (Or with the CLI: `npx supabase login`, `npx supabase link --project-ref <ref>`, `npx supabase db push`.)
 

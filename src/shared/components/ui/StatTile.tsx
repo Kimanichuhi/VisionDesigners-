@@ -38,7 +38,7 @@ export function StatTile({ label, value, hint, icon: Icon, tone = 'jungle', load
       ) : (
         <div className="mt-1 text-2xl sm:text-[1.7rem] font-bold text-ink tabular-nums tracking-tight">{failed ? '—' : value}</div>
       )}
-      {!loading && (failed || hint) && <div className="mt-1 text-[11px] text-slateink">{failed ? 'could not load' : hint}</div>}
+      {!loading && (failed || hint) && <div className="mt-1 text-[11px] text-slateink">{failed ? 'Could not load' : hint}</div>}
     </div>
   );
 }
