@@ -22,11 +22,14 @@ const NAV: DashboardNavItem[] = [
   { href: '/dashboard/clients', label: 'Clients & measurements', icon: 'clients', description: 'Client records, orders and body measurements.' },
   { href: '/dashboard/appointments', label: 'Appointments', icon: 'appointments', description: 'Fittings and consultations booked online.' },
   { href: '/dashboard/enquiries', label: 'Enquiries', icon: 'enquiries', description: 'Messages sent from the Contact page.' },
+  { href: '/dashboard/workshop', label: 'Workshop', icon: 'workshop', description: 'Who is sewing what, and what is due this week.' },
+  { href: '/dashboard/weddings', label: 'Weddings', icon: 'weddings', description: 'Group orders for a groom and his party.' },
   { href: '/dashboard/alterations', label: 'Alterations', icon: 'alterations', description: 'Repair and adjustment tickets.' },
   { href: '/dashboard/inventory', label: 'Fabric inventory', icon: 'inventory', description: 'Fabric rolls in stock, by the meter.' },
   { href: '/dashboard/payments', label: 'Payments', icon: 'payments', description: 'Balances, receipts and M-Pesa payments.' },
   { href: '/dashboard/reports', label: 'Reports', icon: 'reports', description: 'Profit, best sellers and busiest months.' },
   { href: '/dashboard/expenses', label: 'Expenses', icon: 'expenses', description: 'Money going out: fabric, rent, wages and more.' },
+  { href: '/dashboard/website', label: 'Website', icon: 'website', description: 'Contact details, prices, photos and articles on the public site.' },
   { href: '/dashboard/team', label: 'Team', icon: 'team', description: 'Who can open this dashboard.' },
 ];
 
