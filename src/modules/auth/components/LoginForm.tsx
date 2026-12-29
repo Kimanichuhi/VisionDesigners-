@@ -35,7 +35,7 @@ export function LoginForm({ initialTab = 'signin', next, notice }: LoginFormProp
   const [success, setSuccess] = useState('');
   const [showPassword, setShowPassword] = useState(false);
   const [signin, setSignin] = useState({ email: '', password: '' });
-  const [signup, setSignup] = useState({ name: '', email: '', password: '' });
+  const [signup, setSignup] = useState({ name: '', email: '', phone: '', password: '' });
   const [forgotEmail, setForgotEmail] = useState('');
 
   const switchTab = (t: AuthTab) => {
@@ -73,7 +73,7 @@ export function LoginForm({ initialTab = 'signin', next, notice }: LoginFormProp
   });
 
   const onSignUp = run(async () => {
-    const r = await signUp(signup.name, signup.email, signup.password);
+    const r = await signUp(signup.name, signup.email, signup.phone, signup.password);
     if (!r.ok) setError(r.error);
     else if (r.data) enter(r.data);
     else setSuccess('Account created! Check your email and click the confirmation link, then sign in.');
@@ -165,6 +165,11 @@ export function LoginForm({ initialTab = 'signin', next, notice }: LoginFormProp
               <label className="block">
                 <span className={label}>Email Address</span>
                 <input value={signup.email} onChange={(e) => setSignup((s) => ({ ...s, email: e.target.value }))} type="email" required autoComplete="email" placeholder="you@example.com" className={field} />
+              </label>
+              <label className="block">
+                <span className={label}>Phone / WhatsApp</span>
+                <input value={signup.phone} onChange={(e) => setSignup((s) => ({ ...s, phone: e.target.value }))} type="tel" required autoComplete="tel" placeholder="0712 345 678" className={field} />
+                <span className="block text-[10px] text-slateink mt-1">The number you give the shop, so we can link your suit orders to this account.</span>
               </label>
               <label className="block">
                 <span className={label}>Password</span>

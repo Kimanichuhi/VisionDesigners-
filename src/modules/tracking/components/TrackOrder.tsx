@@ -5,6 +5,7 @@ import { ORDER_STAGES } from '@/modules/measurements';
 import { whatsappUrl } from '@/modules/notifications';
 import { SectionHeading } from '@/shared/components/ui/SectionHeading';
 import { useContact } from '@/modules/content';
+import { PayNowButton } from '@/modules/payments';
 import { fmtKES } from '@/shared/lib/format';
 import { lookupOrder, stageIndex } from '../services/tracking.service';
 import type { TrackedOrder } from '../types';
@@ -13,7 +14,7 @@ type Lookup = { state: 'idle' } | { state: 'loading' } | { state: 'found'; order
   | { state: 'offline' };
 
 /** "Track My Suit": 5-stage progress and KES balance for an order ID or phone number. */
-export function TrackOrder({ initialQuery = '' }: { initialQuery?: string }) {
+export function TrackOrder({ initialQuery = '', payEnabled = false }: { initialQuery?: string; payEnabled?: boolean }) {
   const [query, setQuery] = useState(initialQuery);
   const [lookup, setLookup] = useState<Lookup>({ state: 'idle' });
 
@@ -70,13 +71,13 @@ export function TrackOrder({ initialQuery = '' }: { initialQuery?: string }) {
             Order tracking is temporarily unavailable. Please try again shortly, or contact us on WhatsApp.
           </div>
         )}
-        {lookup.state === 'found' && <OrderResult order={lookup.order} />}
+        {lookup.state === 'found' && <OrderResult order={lookup.order} payEnabled={payEnabled} onPaid={() => void track(lookup.order.id)} />}
       </div>
     </section>
   );
 }
 
-function OrderResult({ order }: { order: TrackedOrder }) {
+function OrderResult({ order, payEnabled, onPaid }: { order: TrackedOrder; payEnabled: boolean; onPaid: () => void }) {
   const contact = useContact();
   const idx = stageIndex(order.status);
   const bal = Math.max(0, order.total - order.paid);
@@ -112,7 +113,8 @@ function OrderResult({ order }: { order: TrackedOrder }) {
           <span className="text-slateink block">Balance Due</span>
           <strong className={bal > 0 ? 'text-orangebrand' : 'text-jungle'}>{fmtKES(bal)}</strong>
         </div>
-        <div className="sm:text-right">
+        <div className="sm:text-right flex flex-wrap sm:justify-end gap-2">
+          {payEnabled && <PayNowButton orderId={order.id} balance={bal} onPaid={onPaid} label="Pay balance" />}
           <a href={whatsappUrl(contact.whatsapp, waText)} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-jungle text-white text-[11px] font-bold uppercase">
             WhatsApp Atelier
           </a>

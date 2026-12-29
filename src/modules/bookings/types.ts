@@ -6,6 +6,8 @@ export interface Booking {
   phone: string;
   email: string;
   date: string;
+  /** "10:00", or null for a day-only request */
+  time: string | null;
   service: string;
   notes: string;
   status: BookingStatus;
@@ -17,6 +19,7 @@ export interface BookingInput {
   phone: string;
   email?: string;
   date: string;
+  time?: string;
   service?: string;
   notes?: string;
 }

@@ -56,6 +56,17 @@ export async function POST(request: NextRequest) {
     }
     const stored = await recordMpesaPayment(admin, p, body);
     if (!stored.ok) return NextResponse.json({ ResultCode: 1, ResultDesc: 'Temporary error' }, { status: 500 });
+
+    // A "Pay now" prompt from the website: add it to the order (once, even if Safaricom repeats).
+    if (p.status === 'success') {
+      const { data: orderId, error } = await admin.rpc('apply_mpesa_callback', {
+        p_checkout: p.checkoutRequestId,
+        p_receipt: p.receiptNumber ?? '',
+        p_amount: p.amount ?? null,
+      });
+      if (error) logger.error('api:mpesa', error);
+      else if (orderId) logger.info('api:mpesa', `Added ${p.receiptNumber} to order ${orderId}`);
+    }
     return NextResponse.json(ACCEPTED);
   } catch (error) {
     logger.error('api:mpesa', error);

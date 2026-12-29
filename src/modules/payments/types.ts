@@ -28,3 +28,37 @@ export interface PaymentTotals {
   pending: number;
   fullyPaid: number;
 }
+
+export type PaymentMethod = 'M-Pesa' | 'Cash' | 'Bank';
+
+/** One payment on an order (public.order_payments). */
+export interface OrderPayment {
+  id: number;
+  clientId: string;
+  amount: number;
+  method: PaymentMethod;
+  reference: string;
+  note: string;
+  /** ISO timestamp */
+  paidAt: string;
+}
+
+export interface PaymentInput {
+  clientId: string;
+  amount: number;
+  method: PaymentMethod;
+  reference: string;
+  note: string;
+}
+
+/** What a receipt needs to know about the order. */
+export interface ReceiptOrder {
+  id: string;
+  name: string;
+  phone: string;
+  order: string;
+  status: string;
+  due?: string;
+  total: number;
+  paid: number;
+}

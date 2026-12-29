@@ -4,6 +4,8 @@ export {
   bookingNotificationText,
   bookingsRemote,
   createBooking,
+  fetchFullSlots,
+  fullSlots,
   insertBooking,
   validateBookingInput,
 } from './services/bookings.service';

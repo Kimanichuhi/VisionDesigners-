@@ -1,13 +1,16 @@
 export type { AuthTab, Role, Session } from './types';
+export type { MyProfile } from './services/auth.service';
 export {
   accessRedirect,
   getSessionFor,
   homeFor,
+  loadMyProfile,
   requestPasswordReset,
   safeNext,
   signIn,
   signOut,
   signUp,
+  updateMyProfile,
   updatePassword,
 } from './services/auth.service';
 export { LoginForm } from './components/LoginForm';

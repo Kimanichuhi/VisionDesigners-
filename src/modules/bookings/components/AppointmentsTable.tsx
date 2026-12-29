@@ -45,7 +45,10 @@ export function AppointmentsTable() {
                 <div className="text-[10px] text-slateink">{b.phone}</div>
               </td>
               <td className="px-5 py-3">{b.service}</td>
-              <td className="px-5 py-3 whitespace-nowrap">{fmtShortDate(b.date)}</td>
+              <td className="px-5 py-3 whitespace-nowrap">
+                {fmtShortDate(b.date)}
+                {b.time && <span className="block text-[11px] text-slateink">{b.time}</span>}
+              </td>
               <td className="px-5 py-3">
                 <BookingStatusBadge status={b.status} />
               </td>

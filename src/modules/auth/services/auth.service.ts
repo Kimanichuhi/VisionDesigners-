@@ -1,8 +1,7 @@
 /**
  * All auth logic lives here (Supabase Auth: email + password).
- * Staff are users whose public.profiles.role is 'admin'. That column cannot be changed
- * from the browser (no RLS policy allows it); promote staff in the Supabase SQL editor:
- *   update public.profiles set role = 'admin' where email = 'staff@example.com';
+ * Staff are users whose public.profiles.role is 'admin'. Nobody can change their own role;
+ * staff give or remove access on the dashboard's Team tab (set_user_role).
  */
 import type { SupabaseClient } from '@supabase/supabase-js';
 import { errorMessage, logger } from '@/shared/lib/logger';
@@ -92,15 +91,16 @@ function signUpErrorMessage(code: string | undefined, message: string): string {
 }
 
 /** Returns the session, or null when Supabase requires email confirmation first. */
-export async function signUp(name: string, email: string, password: string): Promise<Result<Session | null>> {
+export async function signUp(name: string, email: string, phone: string, password: string): Promise<Result<Session | null>> {
   const sb = getSupabase();
   if (!sb) return fail(NOT_CONFIGURED);
   if (!name.trim() || !email.trim()) return fail('Name and email are required.');
+  if (phone.replace(/\D/g, '').length < 9) return fail('Please enter a valid phone number.');
   if (password.length < 6) return fail('Password must be at least 6 characters.');
   const { data, error } = await sb.auth.signUp({
     email: email.trim().toLowerCase(),
     password,
-    options: { data: { full_name: name.trim() }, emailRedirectTo: `${origin()}/auth/callback?next=/account` },
+    options: { data: { full_name: name.trim(), phone: phone.trim().slice(0, 30) }, emailRedirectTo: `${origin()}/auth/callback?next=/account` },
   });
   if (error) {
     logger.warn('auth', `Sign-up failed [${error.code ?? error.status}]: ${error.message}`);
@@ -137,4 +137,38 @@ export async function signOut(): Promise<void> {
     logger.warn('auth', `Sign-out failed: ${errorMessage(error)}`);
   }
   resetAllRemote();
+}
+
+export interface MyProfile {
+  name: string;
+  email: string;
+  phone: string;
+}
+
+export async function loadMyProfile(): Promise<Result<MyProfile>> {
+  const sb = getSupabase();
+  if (!sb) return fail(NOT_CONFIGURED);
+  const { data: claims } = await sb.auth.getClaims();
+  const id = claims?.claims?.sub;
+  if (!id) return fail('Please sign in again.');
+  const { data, error } = await sb.from('profiles').select('full_name, email, phone').eq('id', id).maybeSingle();
+  if (error || !data) {
+    if (error) logger.warn('auth', error.message);
+    return fail('Could not load your details.');
+  }
+  return ok({ name: data.full_name ?? '', email: data.email ?? '', phone: (data as { phone?: string }).phone ?? '' });
+}
+
+/** A customer updates their own name and phone (update_my_profile checks it is really them). */
+export async function updateMyProfile(name: string, phone: string): Promise<Result<void>> {
+  const sb = getSupabase();
+  if (!sb) return fail(NOT_CONFIGURED);
+  if (!name.trim()) return fail('Please enter your name.');
+  if (phone.replace(/\D/g, '').length < 9) return fail('Please enter a valid phone number.');
+  const { error } = await sb.rpc('update_my_profile', { p_name: name.trim(), p_phone: phone.trim() });
+  if (error) {
+    logger.warn('auth', error.message);
+    return fail(/Phone/.test(error.message) ? 'Please enter a valid phone number.' : 'Could not save your details. Please try again.');
+  }
+  return ok(undefined);
 }

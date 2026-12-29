@@ -112,3 +112,15 @@ export function exportCustomersCsv(list: CustomerAccount[]): void {
   a.click();
   URL.revokeObjectURL(url);
 }
+
+/** Show (or stop showing) an order in this customer's portal. */
+export async function linkOrder(orderId: string, accountId: string | null): Promise<Result<void>> {
+  const sb = getSupabase();
+  if (!sb) return fail(NOT_CONFIGURED);
+  const { error } = await sb.rpc('link_order_to_account', { p_order: orderId, p_user: accountId });
+  if (error) {
+    logger.error('customers', error);
+    return fail('Could not update the order. Has the latest database update been run?');
+  }
+  return ok(undefined);
+}

@@ -22,5 +22,14 @@ declare namespace NodeJS {
     readonly NOTIFICATIONS_WEBHOOK_URL?: string;
     readonly SHOP_NOTIFY_PHONE?: string;
     readonly MPESA_CALLBACK_TOKEN?: string;
+    /** 'production' for real money; anything else uses the Daraja sandbox. */
+    readonly MPESA_ENV?: string;
+    readonly MPESA_CONSUMER_KEY?: string;
+    readonly MPESA_CONSUMER_SECRET?: string;
+    /** Paybill / store number used for the STK password. */
+    readonly MPESA_SHORTCODE?: string;
+    readonly MPESA_PASSKEY?: string;
+    /** Buy Goods till number, if payments go to a till instead of a paybill. */
+    readonly MPESA_TILL_NUMBER?: string;
   }
 }

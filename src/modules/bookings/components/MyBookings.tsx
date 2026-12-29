@@ -1,17 +1,24 @@
 'use client';
 
+import Link from 'next/link';
 import { RemoteGate } from '@/shared/components/ui/RemoteGate';
+import { fmtShortDate } from '@/shared/lib/format';
 import { useRemote } from '@/shared/lib/use-store';
 import { bookingsRemote } from '../services/bookings.service';
+import { BookingStatusBadge } from './BookingStatusBadge';
 
-/** A signed-in client's own appointments (the database only returns theirs). */
+/** A signed-in customer's own appointments (the database only returns bookings made on their account). */
 export function MyBookings() {
   const remote = useRemote(bookingsRemote);
   const list = remote.data;
   return (
     <RemoteGate state={remote} name="Appointments">
       {list.length === 0 ? (
-        <p className="text-xs text-slateink">No appointments yet. Book a fitting to track your order here!</p>
+        <p className="text-xs text-slateink">
+          No appointments booked from this account yet.{' '}
+          <Link href="/book" className="text-jungle font-bold underline">Book a fitting</Link>
+          {' '}while signed in and it will appear here.
+        </p>
       ) : (
         <div className="space-y-3 text-sm">
           {list.map((b) => (
@@ -19,10 +26,13 @@ export function MyBookings() {
               <div>
                 <div className="font-bold text-jungle">{b.service}</div>
                 <div className="text-xs text-slateink">
-                  {b.date} • {b.id}
+                  {fmtShortDate(b.date)}
+                  {b.time && ` at ${b.time}`} · {b.id}
                 </div>
               </div>
-              <span className="px-3 py-1 rounded-full bg-orangebrand-soft text-orangebrand text-[10px] font-bold uppercase self-center">{b.status}</span>
+              <span className="self-center">
+                <BookingStatusBadge status={b.status} />
+              </span>
             </div>
           ))}
         </div>

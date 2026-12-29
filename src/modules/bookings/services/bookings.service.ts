@@ -19,6 +19,7 @@ export function validateBookingInput(raw: unknown): Result<BookingInput> {
     phone: text(r.phone, 30),
     email: text(r.email, 120).toLowerCase(),
     date: text(r.date, 10),
+    time: text(r.time, 5),
     service: text(r.service, 150),
     notes: text(r.notes, 1000),
   };
@@ -26,6 +27,7 @@ export function validateBookingInput(raw: unknown): Result<BookingInput> {
   if (input.phone.replace(/\D/g, '').length < 9) return fail('Please enter a valid phone number.');
   if (input.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(input.email)) return fail('Please enter a valid email address.');
   if (!/^\d{4}-\d{2}-\d{2}$/.test(input.date) || Number.isNaN(Date.parse(input.date))) return fail('Please choose a preferred date.');
+  if (input.time && !/^[0-2]\d:[0-5]\d$/.test(input.time)) return fail('Please choose a time from the list.');
   return ok(input);
 }
 
@@ -38,18 +40,21 @@ export async function insertBooking(sb: SupabaseClient, input: BookingInput): Pr
     p_phone: input.phone,
     p_email: input.email ?? '',
     p_date: input.date,
+    p_time: input.time || null,
     p_service: input.service ?? '',
     p_notes: input.notes ?? '',
   });
   if (error || typeof data !== 'string') {
     logger.error('bookings', error ?? 'create_booking returned no id');
+    // Reasons the customer can fix themselves come straight from the database.
+    if (error && /just been booked|not available|from today|within the next year/.test(error.message)) return fail(error.message + '.');
     return fail('Your booking could not be saved. Please try again or WhatsApp us.');
   }
   return ok(data);
 }
 
 export function bookingNotificationText(b: BookingInput, id: string): string {
-  return `New booking ${id}: ${b.name} (${b.phone}) for ${b.service || DEFAULT_SERVICE} on ${b.date}.${b.notes ? ` Notes: ${b.notes}` : ''}`;
+  return `New booking ${id}: ${b.name} (${b.phone}) for ${b.service || DEFAULT_SERVICE} on ${b.date}${b.time ? ` at ${b.time}` : ''}.${b.notes ? ` Notes: ${b.notes}` : ''}`;
 }
 
 // ---------------------------------------------------------------- browser side
@@ -82,7 +87,7 @@ async function loadBookings(): Promise<Result<Booking[]>> {
   if (!sb) return fail(NOT_CONFIGURED);
   const { data, error } = await sb
     .from('bookings')
-    .select('id, name, phone, email, date, service, notes, status')
+    .select('id, name, phone, email, date, time, service, notes, status')
     .order('created_at', { ascending: false });
   if (error) {
     logger.error('bookings', error);
@@ -105,4 +110,26 @@ export async function advanceBookingStatus(booking: Booking): Promise<Result<voi
   }
   void bookingsRemote.refresh();
   return ok(undefined);
+}
+
+/** Server side: times already full on a day (full_slots database function). */
+export async function fullSlots(sb: SupabaseClient, date: string): Promise<Result<string[]>> {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) return fail('Bad date.');
+  const { data, error } = await sb.rpc('full_slots', { p_date: date });
+  if (error) {
+    logger.error('bookings', error);
+    return fail('Could not check availability.');
+  }
+  return ok(((data ?? []) as unknown[]).map((x) => (typeof x === 'string' ? x : String((x as Record<string, unknown>).full_slots ?? ''))).filter(Boolean));
+}
+
+/** Browser side: which times on this day are taken. */
+export async function fetchFullSlots(date: string): Promise<string[]> {
+  try {
+    const res = await fetch(`/api/bookings/slots?date=${encodeURIComponent(date)}`, { cache: 'no-store' });
+    const body = (await res.json()) as Result<string[]>;
+    return body.ok ? body.data : [];
+  } catch {
+    return [];
+  }
 }

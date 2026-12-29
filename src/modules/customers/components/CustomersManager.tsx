@@ -9,6 +9,7 @@ import { whatsappUrl } from '@/modules/notifications';
 import { RemoteGate } from '@/shared/components/ui/RemoteGate';
 import { StatTile } from '@/shared/components/ui/StatTile';
 import { fmtKES, fmtShortDate } from '@/shared/lib/format';
+import { showToast } from '@/shared/lib/toast';
 import { useRemote } from '@/shared/lib/use-store';
 import type { Result } from '@/shared/types/result';
 import {
@@ -18,6 +19,7 @@ import {
   filterCustomers,
   fmtDateTime,
   isNewCustomer,
+  linkOrder,
   loadCustomerDetail,
 } from '../services/customers.service';
 import type { CustomerAccount, CustomerDetail } from '../types';
@@ -119,7 +121,7 @@ export function CustomersManager() {
         </div>
       </RemoteGate>
       <p className="text-[11px] text-slateink">
-        Phone numbers come from a customer’s latest booking. Tailoring orders are matched to an account by that phone number.
+        Phone numbers come from sign-up or the customer’s latest booking. Orders with a matching phone are listed under each customer: choose “Link to this account” so they can follow it, see their balance and pay online.
       </p>
     </section>
   );
@@ -238,6 +240,7 @@ function CustomerDetailPanel({ c }: { c: CustomerAccount }) {
                   <span className="block text-xs font-semibold text-ink truncate">{b.service}</span>
                   <span className="block text-[11px] text-slateink">
                     {b.id} · {fmtShortDate(b.date)}
+                    {b.time && ` ${b.time}`}
                   </span>
                   {b.notes && <span className="block text-[11px] text-slateink truncate">“{b.notes}”</span>}
                 </span>
@@ -245,7 +248,7 @@ function CustomerDetailPanel({ c }: { c: CustomerAccount }) {
               </li>
             ))}
           </HistoryList>
-          <HistoryList title="Tailoring orders" empty="No orders linked to this phone number.">
+          <HistoryList title="Tailoring orders" empty="No orders with this customer’s phone number yet.">
             {state.data.orders.map((o) => {
               const owing = balanceOf(o);
               return (
@@ -257,6 +260,20 @@ function CustomerDetailPanel({ c }: { c: CustomerAccount }) {
                   <span className="block text-[11px] text-slateink">
                     {o.id} · {fmtKES(o.total)} · {owing ? <span className="text-orangebrand font-semibold">{fmtKES(owing)} owing</span> : 'Fully paid'}
                     {o.due && ` · due ${fmtShortDate(o.due)}`}
+                  </span>
+                  <span className="flex items-center justify-between gap-2 mt-1.5">
+                    <span className={`text-[10px] font-semibold ${o.linked ? 'text-jungle' : 'text-slateink'}`}>{o.linked ? 'Shown in their account' : 'Not in their account yet'}</span>
+                    <button
+                      type="button"
+                      onClick={async () => {
+                        const r = await linkOrder(o.id, o.linked ? null : c.id);
+                        showToast(r.ok ? (o.linked ? `${o.id} removed from ${firstName}’s account.` : `${o.id} now shows in ${firstName}’s account.`) : r.error);
+                        if (r.ok) setAttempt((n) => n + 1);
+                      }}
+                      className={`px-2.5 py-1 rounded-lg text-[10px] font-bold ${o.linked ? 'border border-slate-200 text-slateink hover:text-coral hover:border-coral' : 'bg-jungle text-white hover:bg-jungle-dark'}`}
+                    >
+                      {o.linked ? 'Unlink' : 'Link to this account'}
+                    </button>
                   </span>
                 </li>
               );

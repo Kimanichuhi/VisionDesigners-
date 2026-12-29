@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { mpesaEnabled } from '@/modules/payments/server';
 import { TrackOrder } from '@/modules/tracking';
 import { ModuleErrorBoundary } from '@/shared/components/ModuleErrorBoundary';
 
@@ -9,7 +10,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ q
   const { q } = await searchParams;
   return (
     <ModuleErrorBoundary name="Order tracking" feature="tracking">
-      <TrackOrder initialQuery={typeof q === 'string' ? q : ''} />
+      <TrackOrder initialQuery={typeof q === 'string' ? q : ''} payEnabled={mpesaEnabled()} />
     </ModuleErrorBoundary>
   );
 }

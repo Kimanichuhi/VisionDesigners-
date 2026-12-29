@@ -12,7 +12,7 @@ export interface CustomerAccount {
   joinedAt: string;
   lastSignInAt: string | null;
   emailConfirmedAt: string | null;
-  /** Phone from their most recent booking ('' if they have never booked). */
+  /** Phone they gave at sign-up, else from their most recent booking ('' if unknown). */
   phone: string;
   bookingsCount: number;
   lastBookingDate: string | null;
@@ -23,6 +23,7 @@ export interface CustomerAccount {
 export interface CustomerBooking {
   id: string;
   date: string;
+  time?: string | null;
   service: string;
   status: BookingStatus;
   phone: string;
@@ -44,6 +45,8 @@ export interface CustomerOrder {
   due: string | null;
   total: number;
   paid: number;
+  /** Linked to this account, so the customer sees it in their portal. */
+  linked?: boolean;
 }
 
 /** Everything linked to one account. From admin_customer_detail(). */
