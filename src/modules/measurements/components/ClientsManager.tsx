@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import { Plus } from 'lucide-react';
+import { Plus, Trash2 } from 'lucide-react';
 import { whatsappUrl } from '@/modules/notifications';
 import { fmtKES } from '@/shared/lib/format';
 import { formatMeasurement, unitLabel, type Unit } from '@/shared/lib/units';
@@ -10,6 +10,7 @@ import { useRemote } from '@/shared/lib/use-store';
 import { balanceOf, clientsRemote, filterClients, printMeasurementSheet } from '../services/measurements.service';
 import type { ClientRecord } from '../types';
 import { ClientFormModal } from './ClientFormModal';
+import { DeleteOrderDialog } from './DeleteOrderDialog';
 
 /** Clients & Measurements tab: search, inch/cm toggle, table, add/edit modal, print sheet, WhatsApp. */
 export function ClientsManager() {
@@ -18,6 +19,7 @@ export function ClientsManager() {
   const [query, setQuery] = useState('');
   const [unit, setUnit] = useState<Unit>('in');
   const [editing, setEditing] = useState<ClientRecord | null>(null);
+  const [deleting, setDeleting] = useState<ClientRecord | null>(null);
   const [modalOpen, setModalOpen] = useState(false);
 
   const list = filterClients(clients, query);
@@ -99,6 +101,9 @@ export function ClientsManager() {
                     <a href={whatsappUrl(c.phone, waText)} target="_blank" rel="noopener noreferrer" className="inline-block px-2.5 py-1 rounded-lg bg-jungle text-white font-bold">
                       WA
                     </a>
+                    <button type="button" onClick={() => setDeleting(c)} className="inline-flex align-middle p-1.5 rounded-lg text-slateink hover:bg-coral-soft hover:text-coral" aria-label={`Delete ${c.name}'s order`} title="Delete order">
+                      <Trash2 className="w-3.5 h-3.5" aria-hidden />
+                    </button>
                   </td>
                 </tr>
               );
@@ -109,6 +114,7 @@ export function ClientsManager() {
       </RemoteGate>
 
       <ClientFormModal open={modalOpen} client={editing} onClose={() => setModalOpen(false)} />
+      <DeleteOrderDialog order={deleting} onClose={() => setDeleting(null)} />
     </section>
   );
 }

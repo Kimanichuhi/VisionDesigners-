@@ -1,10 +1,12 @@
 export type { ClientInput, ClientRecord, MeasurementField, Measurements, OrderStage } from './types';
 export { MEASUREMENT_FIELDS, ORDER_STAGES } from './types';
+export type { DeletionImpact } from './services/measurements.service';
 export type { OrderOptions, WeddingOption } from './services/options.service';
 export { loadOrderOptions } from './services/options.service';
-export { announceStageChange, balanceOf, clientsRemote, exportClientsCsv, filterClients, printMeasurementSheet, saveClient, updateOrder, measurementsOutbox } from './services/measurements.service';
+export { announceStageChange, balanceOf, clientsRemote, exportClientsCsv, filterClients, printMeasurementSheet, saveClient, updateOrder, measurementsOutbox, deleteOrder, orderDeletionImpact } from './services/measurements.service';
 export { ClientsManager } from './components/ClientsManager';
 export { ClientFormModal } from './components/ClientFormModal';
 export { ExportClientsCsvButton } from './components/ExportClientsCsvButton';
 export { ActiveClientsStat, OrderPipeline, SuitsReadyStat } from './components/ClientStats';
 export { WorkshopBoard } from './components/WorkshopBoard';
+export { DeleteOrderDialog } from './components/DeleteOrderDialog';

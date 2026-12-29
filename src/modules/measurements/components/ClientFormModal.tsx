@@ -1,13 +1,14 @@
 'use client';
 
 import { useEffect, useState, type FormEvent } from 'react';
-import { X } from 'lucide-react';
+import { Trash2, X } from 'lucide-react';
 import { fabricsRemote } from '@/modules/inventory';
 import { Modal } from '@/shared/components/ui/Modal';
 import { fmtShortDate } from '@/shared/lib/format';
 import { showToast } from '@/shared/lib/toast';
 import { useRemote } from '@/shared/lib/use-store';
 import { loadOrderOptions, type OrderOptions } from '../services/options.service';
+import { DeleteOrderDialog } from './DeleteOrderDialog';
 import { announceStageChange, saveClient } from '../services/measurements.service';
 import { MEASUREMENT_FIELDS, ORDER_STAGES, type ClientRecord, type Measurements, type OrderStage } from '../types';
 
@@ -63,6 +64,7 @@ function ClientForm({ client, onClose, preset }: { client: ClientRecord | null; 
   );
   const [error, setError] = useState('');
   const [saving, setSaving] = useState(false);
+  const [deleting, setDeleting] = useState(false);
 
   const set = (key: keyof typeof form) => (e: { target: { value: string } }) => setForm((f) => ({ ...f, [key]: e.target.value }));
 
@@ -203,6 +205,11 @@ function ClientForm({ client, onClose, preset }: { client: ClientRecord | null; 
           </div>
         </div>
         <div className="flex justify-end gap-2 pt-3 border-t border-slate-200">
+          {client && (
+            <button type="button" onClick={() => setDeleting(true)} className="mr-auto inline-flex items-center gap-1.5 px-3 py-2 rounded-full text-xs font-semibold text-coral hover:bg-coral-soft">
+              <Trash2 className="w-3.5 h-3.5" aria-hidden /> Delete order
+            </button>
+          )}
           <button type="button" onClick={onClose} className="px-4 py-2 rounded-full border border-slate-300 text-xs font-bold">
             Cancel
           </button>
@@ -211,6 +218,7 @@ function ClientForm({ client, onClose, preset }: { client: ClientRecord | null; 
           </button>
         </div>
       </form>
+      <DeleteOrderDialog order={deleting ? client : null} onClose={() => setDeleting(false)} onDeleted={onClose} />
     </>
   );
 }

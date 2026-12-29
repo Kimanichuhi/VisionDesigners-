@@ -4,8 +4,8 @@ import { showToast } from '@/shared/lib/toast';
 import { escapeHtml, fmtKES } from '@/shared/lib/format';
 import { errorMessage, logger } from '@/shared/lib/logger';
 import { printHtml } from '@/shared/lib/print';
-import { isOffline, isTempId, myOps, netFail, newClientRef, newTempId, OFFLINE_ERROR, queueOrRun } from '@/shared/lib/outbox';
-import { createRemoteCollection } from '@/shared/lib/remote';
+import { isNetworkError, isOffline, isTempId, myOps, NEEDS_CONNECTION, netFail, newClientRef, newTempId, OFFLINE_ERROR, outboxStore, queueOrRun } from '@/shared/lib/outbox';
+import { createRemoteCollection, refreshLoadedRemote } from '@/shared/lib/remote';
 import { insertOnce } from '@/shared/lib/supabase/insert-once';
 import { getSupabase } from '@/shared/lib/supabase/client';
 import { NOT_CONFIGURED } from '@/shared/lib/supabase/config';
@@ -250,3 +250,59 @@ export const measurementsOutbox = {
   'clients.update': sendUpdateOrder,
   'orders.notify': sendStageNotice,
 };
+
+export interface DeletionImpact {
+  payments: number;
+  paidTotal: number;
+}
+
+/** What else goes when an order is deleted (its payment history), for the confirm dialog. */
+export async function orderDeletionImpact(id: string): Promise<Result<DeletionImpact>> {
+  if (isTempId(id)) return ok({ payments: 0, paidTotal: 0 });
+  const sb = getSupabase();
+  if (!sb) return fail(NOT_CONFIGURED);
+  const { data, error } = await sb.from('order_payments').select('amount').eq('client_id', id);
+  if (error) {
+    // Older database without the payments ledger: nothing else is removed.
+    if (error.code === '42P01') return ok({ payments: 0, paidTotal: 0 });
+    return fail(isNetworkError(error) ? NEEDS_CONNECTION : 'Could not check this order’s payments.');
+  }
+  const rows = (data ?? []) as { amount: number }[];
+  return ok({ payments: rows.length, paidTotal: rows.reduce((s, r) => s + Number(r.amount), 0) });
+}
+
+/**
+ * Staff only (enforced by the database). Removes the order, its measurements and its payment
+ * history. Optionally puts fabric that was already taken off the stock back.
+ */
+export async function deleteOrder(order: ClientRecord, opts: { returnFabric?: boolean } = {}): Promise<Result<{ fabricReturned: boolean }>> {
+  // Never reached the server: just drop it and its waiting changes from this device.
+  if (isTempId(order.id)) {
+    outboxStore.set((ops) => ops.filter((o) => o.tempId !== order.id && !JSON.stringify(o.payload ?? null).includes(`"${order.id}"`)));
+    clientsRemote.update((list) => list.filter((c) => c.id !== order.id));
+    return ok({ fabricReturned: false });
+  }
+  if (isOffline()) return fail(NEEDS_CONNECTION);
+  if (myOps().some((o) => o.state === 'pending' && JSON.stringify(o.payload ?? null).includes(`"${order.id}"`))) {
+    return fail('This order still has changes waiting to sync. Let them finish (or remove them from the sync list) first.');
+  }
+  const sb = getSupabase();
+  if (!sb) return fail(NOT_CONFIGURED);
+  const { data, error } = await sb.from('clients').delete().eq('id', order.id).select('id');
+  if (error) {
+    logger.error('measurements', error);
+    return fail(isNetworkError(error) ? NEEDS_CONNECTION : 'Could not delete the order. Please try again.');
+  }
+  if (!data?.length) return fail('The order was not deleted. Only staff can delete orders.');
+
+  let fabricReturned = false;
+  if (opts.returnFabric && order.fabricDeductedAt && order.fabricCode && (order.fabricMeters ?? 0) > 0) {
+    const r = await sb.rpc('adjust_fabric_stock', { p_code: order.fabricCode, p_delta: order.fabricMeters });
+    fabricReturned = !r.error;
+    if (r.error) logger.error('measurements', r.error);
+  }
+  clientsRemote.update((list) => list.filter((c) => c.id !== order.id));
+  // Payments, reports, fabric stock and the workshop board all change.
+  refreshLoadedRemote();
+  return ok({ fabricReturned });
+}
