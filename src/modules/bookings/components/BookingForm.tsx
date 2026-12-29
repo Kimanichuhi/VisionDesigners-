@@ -64,7 +64,8 @@ export function BookingForm({ initialService = '', slots = [] }: { initialServic
     const when = form.time ? `${form.date} at ${form.time}` : form.date;
     setForm({ ...empty, service: '' });
     setFull([]);
-    showToast(`Appointment ${result.data} requested for ${when}. We will confirm on WhatsApp.`);
+    // An empty id means it was kept on this device (offline); the outbox shows its own message.
+    if (result.data) showToast(`Appointment ${result.data} requested for ${when}. We will confirm on WhatsApp.`);
   };
 
   return (

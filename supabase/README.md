@@ -19,6 +19,8 @@ oldest first, in a fresh query each time:
 5. `20261231000000_growth_features.sql`: editable website content and photo uploads,
    appointment time slots, customer phone numbers and the My orders portal, payment
    history and receipts, M-Pesa Pay now, text reminders, weddings and the workshop board.
+6. `20270101000000_offline_sync.sql`: lets changes made offline be sent again safely (a
+   payment, order or expense is never saved twice if the connection drops mid-send).
 
 (Or with the CLI: `npx supabase login`, `npx supabase link --project-ref <ref>`, `npx supabase db push`.)
 

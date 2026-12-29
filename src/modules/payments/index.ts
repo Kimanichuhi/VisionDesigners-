@@ -21,3 +21,4 @@ export {
   recordPayment,
 } from './services/ledger.service';
 export { PayNowButton } from './components/PayNowButton';
+export { paymentsOutbox } from './services/ledger.service';

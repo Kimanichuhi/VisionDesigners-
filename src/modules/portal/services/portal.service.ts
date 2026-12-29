@@ -69,4 +69,4 @@ async function loadMyOrders(): Promise<Result<MyOrder[]>> {
   );
 }
 
-export const myOrdersRemote = createRemoteCollection<MyOrder[]>([], loadMyOrders);
+export const myOrdersRemote = createRemoteCollection<MyOrder[]>([], loadMyOrders, { cache: 'my-orders' });

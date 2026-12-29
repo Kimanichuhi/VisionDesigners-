@@ -5,6 +5,8 @@
  */
 import type { SupabaseClient } from '@supabase/supabase-js';
 import { errorMessage, logger } from '@/shared/lib/logger';
+import { cacheOwner, ensureCacheOwner } from '@/shared/lib/offline-cache';
+import { outboxStore } from '@/shared/lib/outbox';
 import { resetAllRemote } from '@/shared/lib/remote';
 import { getSupabase } from '@/shared/lib/supabase/client';
 import { NOT_CONFIGURED } from '@/shared/lib/supabase/config';
@@ -131,12 +133,17 @@ export async function updatePassword(password: string): Promise<Result<void>> {
 }
 
 export async function signOut(): Promise<void> {
+  const me = cacheOwner();
   try {
-    await getSupabase()?.auth.signOut();
+    // 'local' works offline too: it forgets the session on this device.
+    await getSupabase()?.auth.signOut({ scope: 'local' });
   } catch (error) {
     logger.warn('auth', `Sign-out failed: ${errorMessage(error)}`);
   }
   resetAllRemote();
+  // The next person on this device must not see (or send) this person's data.
+  outboxStore.set((ops) => ops.filter((o) => o.owner !== me));
+  await ensureCacheOwner(null);
 }
 
 export interface MyProfile {

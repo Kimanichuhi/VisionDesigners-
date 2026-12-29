@@ -1,5 +1,6 @@
 /** Dashboard side: load and save website sections (staff only; the database checks). */
 import { logger } from '@/shared/lib/logger';
+import { isNetworkError, NEEDS_CONNECTION } from '@/shared/lib/outbox';
 import { getSupabase } from '@/shared/lib/supabase/client';
 import { NOT_CONFIGURED } from '@/shared/lib/supabase/config';
 import { fail, ok, type Result } from '@/shared/types/result';
@@ -34,7 +35,7 @@ export async function saveSection<K extends ContentKey>(key: K, value: SiteConte
   const { error } = await sb.from('site_content').upsert({ key, value: clean }, { onConflict: 'key' });
   if (error) {
     logger.error('content', error);
-    return fail('Could not save. Check your connection and try again.');
+    return fail(isNetworkError(error) ? NEEDS_CONNECTION : 'Could not save. Check your connection and try again.');
   }
   await refreshWebsite();
   return ok(clean);
@@ -47,7 +48,7 @@ export async function resetSection(key: ContentKey): Promise<Result<void>> {
   const { error } = await sb.from('site_content').delete().eq('key', key);
   if (error) {
     logger.error('content', error);
-    return fail('Could not reset this section.');
+    return fail(isNetworkError(error) ? NEEDS_CONNECTION : 'Could not reset this section.');
   }
   await refreshWebsite();
   return ok(undefined);
@@ -66,7 +67,7 @@ export async function uploadSiteImage(file: File): Promise<Result<string>> {
   const { error } = await sb.storage.from('site-images').upload(path, file, { contentType: file.type, upsert: false });
   if (error) {
     logger.error('content', error);
-    return fail('Could not upload the photo. Please try again.');
+    return fail(isNetworkError(error) ? NEEDS_CONNECTION : 'Could not upload the photo. Please try again.');
   }
   return ok(sb.storage.from('site-images').getPublicUrl(path).data.publicUrl);
 }

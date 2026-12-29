@@ -1,5 +1,7 @@
 import { logger } from '@/shared/lib/logger';
+import { NEEDS_CONNECTION, isNetworkError, netFail, newClientRef, newTempId, queueOrRun } from '@/shared/lib/outbox';
 import { createRemoteCollection } from '@/shared/lib/remote';
+import { insertOnce } from '@/shared/lib/supabase/insert-once';
 import { getSupabase } from '@/shared/lib/supabase/client';
 import { NOT_CONFIGURED } from '@/shared/lib/supabase/config';
 import { fail, ok, type Result } from '@/shared/types/result';
@@ -18,7 +20,7 @@ async function loadExpenses(): Promise<Result<Expense[]>> {
   return ok((data as Expense[]).map((e) => ({ ...e, amount: Number(e.amount) })));
 }
 
-export const expensesRemote = createRemoteCollection<Expense[]>([], loadExpenses);
+export const expensesRemote = createRemoteCollection<Expense[]>([], loadExpenses, { cache: 'expenses' });
 
 export async function addExpense(input: ExpenseInput): Promise<Result<Expense>> {
   const description = input.description.trim();
@@ -28,20 +30,29 @@ export async function addExpense(input: ExpenseInput): Promise<Result<Expense>> 
   if (!EXPENSE_CATEGORIES.includes(input.category)) return fail('Unknown category.');
   if (!EXPENSE_METHODS.includes(input.method)) return fail('Unknown payment method.');
   if (!/^\d{4}-\d{2}-\d{2}$/.test(input.date)) return fail('Please choose a date.');
+  const row = { date: input.date, category: input.category, description: description.slice(0, 200), amount, method: input.method };
+  const payload = { row, clientRef: newClientRef() };
+  const tempId = newTempId();
+  const local: Expense = { id: tempId, ...row };
+  return queueOrRun({ kind: 'expenses.add', label: `Expense: ${row.description} (KES ${amount.toLocaleString('en-KE')})`, payload, tempId, idempotent: true }, () => sendAddExpense(payload), {
+    value: local,
+    apply: () => expensesRemote.update((list) => [local, ...list]),
+  });
+}
+
+async function sendAddExpense(p: { row: Record<string, unknown>; clientRef: string }): Promise<Result<Expense>> {
   const sb = getSupabase();
   if (!sb) return fail(NOT_CONFIGURED);
-  const { data, error } = await sb
-    .from('expenses')
-    .insert({ date: input.date, category: input.category, description: description.slice(0, 200), amount, method: input.method })
-    .select(COLUMNS)
-    .single();
-  if (error) {
-    logger.error('expenses', error);
-    return fail('Could not save the expense.');
+  const { data, error } = await insertOnce<Expense>(sb, 'expenses', p.row, p.clientRef, COLUMNS);
+  if (error || !data) {
+    logger.error('expenses', error ?? 'no row returned');
+    return netFail(error, 'Could not save the expense.');
   }
   void expensesRemote.refresh();
-  return ok(data as Expense);
+  return ok({ ...data, amount: Number(data.amount) });
 }
+
+export const expensesOutbox = { 'expenses.add': sendAddExpense };
 
 export async function deleteExpense(id: string): Promise<Result<void>> {
   const sb = getSupabase();
@@ -49,7 +60,7 @@ export async function deleteExpense(id: string): Promise<Result<void>> {
   const { error } = await sb.from('expenses').delete().eq('id', id);
   if (error) {
     logger.error('expenses', error);
-    return fail('Could not delete the expense.');
+    return fail(isNetworkError(error) ? NEEDS_CONNECTION : 'Could not delete the expense.');
   }
   void expensesRemote.refresh();
   return ok(undefined);

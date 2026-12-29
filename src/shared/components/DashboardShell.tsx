@@ -1,6 +1,6 @@
 'use client';
 
-import type { ReactNode } from 'react';
+import { useEffect, type ReactNode } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import {
@@ -21,6 +21,7 @@ import {
   Wallet,
   type LucideIcon,
 } from 'lucide-react';
+import { warmOfflinePages } from '../lib/pwa';
 import { isSupabaseConfigured } from '../lib/supabase/config';
 import { VdLogo } from './VdLogo';
 
@@ -66,6 +67,8 @@ export function DashboardShell({ nav, user, actions, children }: DashboardShellP
   const current = nav.find((n) => isActive(n.href)) ?? nav[0];
   const connected = isSupabaseConfigured();
   const initial = (user.name || user.email).trim().charAt(0).toUpperCase() || '?';
+  // Save every tab on this device so the dashboard opens offline.
+  useEffect(() => warmOfflinePages(nav.map((n) => n.href)), [nav]);
 
   return (
     <div className="min-h-screen bg-alabaster lg:flex">

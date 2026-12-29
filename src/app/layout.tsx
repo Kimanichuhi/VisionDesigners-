@@ -3,6 +3,7 @@ import type { ReactNode } from 'react';
 import { Josefin_Sans } from 'next/font/google';
 import { ContactProvider } from '@/modules/content';
 import { getSiteContent } from '@/modules/content/server';
+import { SyncStatus } from '@/modules/sync';
 import { ModuleErrorBoundary } from '@/shared/components/ModuleErrorBoundary';
 import { SITE } from '@/shared/config/site';
 import { PwaInstallPrompt } from '@/shared/components/PwaInstallPrompt';
@@ -57,6 +58,9 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
         {/* Non-essential widgets: if they ever crash they disappear instead of taking the page down. */}
         <ModuleErrorBoundary name="Toasts" silent>
           <Toaster />
+        </ModuleErrorBoundary>
+        <ModuleErrorBoundary name="Sync status" feature="pwa" silent>
+          <SyncStatus />
         </ModuleErrorBoundary>
         <ModuleErrorBoundary name="Install prompt" feature="pwa" silent>
           <PwaInstallPrompt />

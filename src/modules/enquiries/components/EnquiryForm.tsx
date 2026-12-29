@@ -29,15 +29,19 @@ export function EnquiryForm() {
     }
     setError('');
     setForm(EMPTY);
-    setSentId(result.data);
+    setSentId(result.data || 'offline');
   };
 
   if (sentId) {
     return (
       <div className="bg-white border border-slate-200 rounded-3xl p-8 soft-card-shadow text-center" role="status">
         <CheckCircle2 className="w-10 h-10 text-jungle mx-auto mb-3" />
-        <h3 className="font-bold text-jungle text-lg">Message received</h3>
-        <p className="text-xs text-slateink mt-1">Reference {sentId}. We usually reply within a few hours during opening times.</p>
+        <h3 className="font-bold text-jungle text-lg">{sentId === 'offline' ? 'Message saved' : 'Message received'}</h3>
+        <p className="text-xs text-slateink mt-1">
+          {sentId === 'offline'
+            ? 'You are offline, so it is saved on this device and will be sent automatically when you are back online.'
+            : `Reference ${sentId}. We usually reply within a few hours during opening times.`}
+        </p>
         <button type="button" onClick={() => setSentId('')} className="mt-5 px-5 py-2 rounded-full bg-mist text-ink text-xs font-bold">
           Send another message
         </button>

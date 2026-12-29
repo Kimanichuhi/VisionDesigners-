@@ -1,6 +1,7 @@
 'use client';
 
 import { useRouter } from 'next/navigation';
+import { myOps } from '@/shared/lib/outbox';
 import { showToast } from '@/shared/lib/toast';
 import { signOut } from '../services/auth.service';
 
@@ -16,6 +17,8 @@ export function SignOutButton({ variant = 'dashboard' }: { variant?: keyof typeo
       type="button"
       className={STYLES[variant]}
       onClick={async () => {
+        const waiting = myOps().length;
+        if (waiting && !window.confirm(`${waiting} ${waiting === 1 ? 'change has' : 'changes have'} not been saved online yet. If you sign out now ${waiting === 1 ? 'it' : 'they'} will be lost. Sign out anyway?`)) return;
         await signOut();
         router.replace('/');
         router.refresh();

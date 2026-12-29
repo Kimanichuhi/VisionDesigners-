@@ -118,4 +118,4 @@ async function loadReceivedPayments(): Promise<Result<ReceivedPayment[]>> {
 }
 
 /** The 50 most recent M-Pesa callbacks (staff only). */
-export const receivedPaymentsRemote = createRemoteCollection<ReceivedPayment[]>([], loadReceivedPayments);
+export const receivedPaymentsRemote = createRemoteCollection<ReceivedPayment[]>([], loadReceivedPayments, { cache: 'mpesa-received' });

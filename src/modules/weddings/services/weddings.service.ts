@@ -1,6 +1,7 @@
 import { balanceOf, clientsRemote, type ClientRecord } from '@/modules/measurements';
 import { ledgerRemote, PAYMENT_METHODS, type PaymentMethod } from '@/modules/payments';
 import { errorMessage, logger } from '@/shared/lib/logger';
+import { isNetworkError, NEEDS_CONNECTION } from '@/shared/lib/outbox';
 import { createRemoteCollection } from '@/shared/lib/remote';
 import { getSupabase } from '@/shared/lib/supabase/client';
 import { NOT_CONFIGURED } from '@/shared/lib/supabase/config';
@@ -44,7 +45,7 @@ async function loadWeddings(): Promise<Result<Wedding[]>> {
   return ok((data as WeddingRow[]).map(fromRow));
 }
 
-export const weddingsRemote = createRemoteCollection<Wedding[]>([], loadWeddings);
+export const weddingsRemote = createRemoteCollection<Wedding[]>([], loadWeddings, { cache: 'weddings' });
 
 export async function saveWedding(input: WeddingInput): Promise<Result<Wedding>> {
   const title = input.title.trim();
@@ -69,7 +70,7 @@ export async function saveWedding(input: WeddingInput): Promise<Result<Wedding>>
   const { data, error } = await q.select('*').single();
   if (error) {
     logger.error('weddings', error);
-    return fail('Could not save the wedding.');
+    return fail(isNetworkError(error) ? NEEDS_CONNECTION : 'Could not save the wedding.');
   }
   void weddingsRemote.refresh();
   return ok(fromRow(data as WeddingRow));
@@ -82,7 +83,7 @@ export async function deleteWedding(id: string): Promise<Result<void>> {
   const { error } = await sb.from('weddings').delete().eq('id', id);
   if (error) {
     logger.error('weddings', error);
-    return fail('Could not delete the wedding.');
+    return fail(isNetworkError(error) ? NEEDS_CONNECTION : 'Could not delete the wedding.');
   }
   void weddingsRemote.refresh();
   void clientsRemote.refresh();
@@ -101,7 +102,7 @@ export async function recordGroupPayment(weddingId: string, amount: number, meth
     if (error) {
       logger.error('weddings', error);
       // The database explains amount problems in plain words ("That is more than the KES 12000 still owed").
-      return fail(error.code === 'P0001' ? error.message : 'Could not record the group payment.');
+      return fail(isNetworkError(error) ? NEEDS_CONNECTION : error.code === 'P0001' ? error.message : 'Could not record the group payment.');
     }
     void clientsRemote.refresh();
     void ledgerRemote.refresh();

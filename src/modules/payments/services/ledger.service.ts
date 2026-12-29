@@ -5,7 +5,9 @@ import { VD_LOGO_DARK_SVG } from '@/shared/components/VdLogo';
 import { escapeHtml, fmtKES } from '@/shared/lib/format';
 import { logger } from '@/shared/lib/logger';
 import { printHtml } from '@/shared/lib/print';
+import { NEEDS_CONNECTION, isNetworkError, netFail, newClientRef, queueOrRun } from '@/shared/lib/outbox';
 import { createRemoteCollection } from '@/shared/lib/remote';
+import { insertOnce } from '@/shared/lib/supabase/insert-once';
 import { getSupabase } from '@/shared/lib/supabase/client';
 import { NOT_CONFIGURED } from '@/shared/lib/supabase/config';
 import { fail, ok, type Result } from '@/shared/types/result';
@@ -50,7 +52,7 @@ export async function loadPayments(clientIds?: string[]): Promise<Result<OrderPa
 }
 
 /** Every payment (staff), shared by the Payments tab and the reports. */
-export const ledgerRemote = createRemoteCollection<OrderPayment[]>([], () => loadPayments());
+export const ledgerRemote = createRemoteCollection<OrderPayment[]>([], () => loadPayments(), { cache: 'payments' });
 
 export async function recordPayment(input: PaymentInput): Promise<Result<void>> {
   const amount = Math.round(Number(input.amount));
@@ -58,31 +60,42 @@ export async function recordPayment(input: PaymentInput): Promise<Result<void>> 
   if (!PAYMENT_METHODS.includes(input.method)) return fail('Choose how it was paid.');
   const reference = input.reference.trim().toUpperCase();
   if (input.method === 'M-Pesa' && reference && !/^[A-Z0-9]{10}$/.test(reference)) return fail('M-Pesa codes are 10 letters and numbers, e.g. SJL48K9M2P.');
+  const row = { client_id: input.clientId, amount, method: input.method, reference: reference.slice(0, 40), note: input.note.trim().slice(0, 200) };
+  const payload = { row, clientRef: newClientRef() };
+  // Shown straight away; a negative id marks it as not on the server yet.
+  const local: OrderPayment = { id: -Date.now(), clientId: input.clientId, amount, method: input.method, reference: row.reference, note: row.note, paidAt: new Date().toISOString() };
+  return queueOrRun({ kind: 'payments.add', label: `Payment of KES ${amount.toLocaleString('en-KE')} for ${input.clientId}`, payload, idempotent: true }, () => sendPayment(payload), {
+    value: undefined,
+    apply: () => {
+      ledgerRemote.update((list) => [...list, local]);
+      clientsRemote.update((list) => list.map((c) => (c.id === input.clientId ? { ...c, paid: c.paid + amount, mpesa: input.method === 'M-Pesa' && row.reference ? row.reference : c.mpesa } : c)));
+    },
+  });
+}
+
+async function sendPayment(p: { row: Record<string, unknown>; clientRef: string }): Promise<Result<void>> {
   const sb = getSupabase();
   if (!sb) return fail(NOT_CONFIGURED);
-  const { error } = await sb.from('order_payments').insert({
-    client_id: input.clientId,
-    amount,
-    method: input.method,
-    reference: reference.slice(0, 40),
-    note: input.note.trim().slice(0, 200),
-  });
+  const { error } = await insertOnce<PaymentRow>(sb, 'order_payments', p.row, p.clientRef, COLUMNS);
   if (error) {
     logger.error('payments', error);
-    return fail('Could not record the payment. Has the latest database update been run?');
+    return netFail(error, 'Could not record the payment. Has the latest database update been run?');
   }
   void ledgerRemote.refresh();
   void clientsRemote.refresh();
   return ok(undefined);
 }
 
+export const paymentsOutbox = { 'payments.add': sendPayment };
+
 export async function deletePayment(id: number): Promise<Result<void>> {
   const sb = getSupabase();
   if (!sb) return fail(NOT_CONFIGURED);
+  if (id < 0) return fail('This payment has not reached the server yet. Remove it from the sync list instead.');
   const { error } = await sb.from('order_payments').delete().eq('id', id);
   if (error) {
     logger.error('payments', error);
-    return fail('Could not remove the payment.');
+    return fail(isNetworkError(error) ? NEEDS_CONNECTION : 'Could not remove the payment.');
   }
   void ledgerRemote.refresh();
   void clientsRemote.refresh();

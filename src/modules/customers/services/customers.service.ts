@@ -1,4 +1,5 @@
 import { logger } from '@/shared/lib/logger';
+import { isNetworkError, NEEDS_CONNECTION } from '@/shared/lib/outbox';
 import { createRemoteCollection } from '@/shared/lib/remote';
 import { getSupabase } from '@/shared/lib/supabase/client';
 import { NOT_CONFIGURED } from '@/shared/lib/supabase/config';
@@ -47,7 +48,7 @@ async function loadCustomers(): Promise<Result<CustomerAccount[]>> {
   );
 }
 
-export const customersRemote = createRemoteCollection<CustomerAccount[]>([], loadCustomers);
+export const customersRemote = createRemoteCollection<CustomerAccount[]>([], loadCustomers, { cache: 'customers' });
 
 /** Bookings, messages and tailoring orders linked to one account. */
 export async function loadCustomerDetail(id: string): Promise<Result<CustomerDetail>> {
@@ -120,7 +121,7 @@ export async function linkOrder(orderId: string, accountId: string | null): Prom
   const { error } = await sb.rpc('link_order_to_account', { p_order: orderId, p_user: accountId });
   if (error) {
     logger.error('customers', error);
-    return fail('Could not update the order. Has the latest database update been run?');
+    return fail(isNetworkError(error) ? NEEDS_CONNECTION : 'Could not update the order. Has the latest database update been run?');
   }
   return ok(undefined);
 }

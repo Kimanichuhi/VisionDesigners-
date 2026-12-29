@@ -1,5 +1,6 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
 import { logger } from '@/shared/lib/logger';
+import { isOffline, netFail, OFFLINE_ERROR, queueOrRun } from '@/shared/lib/outbox';
 import { createRemoteCollection } from '@/shared/lib/remote';
 import { getSupabase } from '@/shared/lib/supabase/client';
 import { NOT_CONFIGURED } from '@/shared/lib/supabase/config';
@@ -56,16 +57,26 @@ export function enquiryNotificationText(e: EnquiryInput, id: string): string {
 export async function submitEnquiry(raw: EnquiryInput): Promise<Result<string>> {
   const valid = validateEnquiryInput(raw);
   if (!valid.ok) return valid;
+  // No connection: keep the message on this device and send it later (returns "" as the id).
+  if (isOffline()) {
+    const e = valid.data;
+    return queueOrRun({ kind: 'enquiries.send', label: `Message from ${e.name}: ${e.topic}`, payload: e, idempotent: false }, () => sendEnquiry(e), { value: '' });
+  }
+  const r = await sendEnquiry(valid.data);
+  return !r.ok && r.error === OFFLINE_ERROR ? fail('The connection dropped while sending. Please check your connection and try again, or WhatsApp us.') : r;
+}
+
+async function sendEnquiry(input: EnquiryInput): Promise<Result<string>> {
   try {
     const res = await fetch('/api/enquiries', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(valid.data),
+      body: JSON.stringify(input),
     });
     const body = (await res.json()) as Result<{ id: string }>;
     return body.ok ? ok(body.data.id) : fail(body.error);
-  } catch {
-    return fail('You appear to be offline. Please try again, or WhatsApp us.');
+  } catch (error) {
+    return netFail(error, 'Your message could not be sent. Please try again, or WhatsApp us.');
   }
 }
 
@@ -89,21 +100,31 @@ async function loadEnquiries(): Promise<Result<Enquiry[]>> {
   return ok((data as EnquiryRow[]).map(({ created_at, ...e }) => ({ ...e, createdAt: created_at })));
 }
 
-export const enquiriesRemote = createRemoteCollection<Enquiry[]>([], loadEnquiries);
+export const enquiriesRemote = createRemoteCollection<Enquiry[]>([], loadEnquiries, { cache: 'enquiries' });
 
 export const isNewEnquiry = (e: Enquiry): boolean => e.status === 'New';
 
 export async function setEnquiryStatus(enquiry: Enquiry, status: EnquiryStatus): Promise<Result<void>> {
+  const payload = { id: enquiry.id, status };
+  return queueOrRun({ kind: 'enquiries.status', label: `Message ${enquiry.id} (${enquiry.name}) marked ${status}`, payload, idempotent: true }, () => sendEnquiryStatus(payload), {
+    value: undefined,
+    apply: () => enquiriesRemote.update((list) => list.map((e) => (e.id === enquiry.id ? { ...e, status } : e))),
+  });
+}
+
+async function sendEnquiryStatus(p: { id: string; status: EnquiryStatus }): Promise<Result<void>> {
   const sb = getSupabase();
   if (!sb) return fail(NOT_CONFIGURED);
-  const { error } = await sb.from('enquiries').update({ status }).eq('id', enquiry.id);
+  const { error } = await sb.from('enquiries').update({ status: p.status }).eq('id', p.id);
   if (error) {
     logger.error('enquiries', error);
-    return fail('Could not update the enquiry.');
+    return netFail(error, 'Could not update the enquiry.');
   }
   void enquiriesRemote.refresh();
   return ok(undefined);
 }
+
+export const enquiriesOutbox = { 'enquiries.send': sendEnquiry, 'enquiries.status': sendEnquiryStatus };
 
 /** "2 h ago", "3 days ago", or a date. */
 export function timeAgo(iso: string, now = Date.now()): string {

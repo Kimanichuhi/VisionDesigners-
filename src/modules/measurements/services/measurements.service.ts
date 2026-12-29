@@ -4,7 +4,9 @@ import { showToast } from '@/shared/lib/toast';
 import { escapeHtml, fmtKES } from '@/shared/lib/format';
 import { errorMessage, logger } from '@/shared/lib/logger';
 import { printHtml } from '@/shared/lib/print';
+import { isOffline, isTempId, myOps, netFail, newClientRef, newTempId, OFFLINE_ERROR, queueOrRun } from '@/shared/lib/outbox';
 import { createRemoteCollection } from '@/shared/lib/remote';
+import { insertOnce } from '@/shared/lib/supabase/insert-once';
 import { getSupabase } from '@/shared/lib/supabase/client';
 import { NOT_CONFIGURED } from '@/shared/lib/supabase/config';
 import { formatMeasurement, type Unit } from '@/shared/lib/units';
@@ -64,7 +66,7 @@ async function loadClients(): Promise<Result<ClientRecord[]>> {
 }
 
 /** All clients, shared by every widget that needs them (Clients tab, Payments, overview tiles). */
-export const clientsRemote = createRemoteCollection<ClientRecord[]>([], loadClients);
+export const clientsRemote = createRemoteCollection<ClientRecord[]>([], loadClients, { cache: 'clients' });
 
 export const balanceOf = (c: Pick<ClientRecord, 'total' | 'paid'>): number =>
   Math.max(0, Number(c.total || 0) - Number(c.paid || 0));
@@ -107,17 +109,51 @@ export async function saveClient(input: ClientInput): Promise<Result<ClientRecor
     ...(input.fabricMeters !== undefined && { fabric_meters: Math.max(0, Math.min(50, Number(input.fabricMeters) || 0)) }),
   };
 
+  const tempId = input.id ? undefined : newTempId();
+  const payload: SaveClientPayload = { id: input.id, row, clientRef: input.id ? undefined : newClientRef() };
+  const before = input.id ? clientsRemote.store.get().data.find((c) => c.id === input.id) : undefined;
+  const local: ClientRecord = {
+    ...before,
+    ...input,
+    id: input.id ?? tempId!,
+    name,
+    phone,
+    order,
+    mpesa: row.mpesa,
+    due: input.due ?? '',
+    createdAt: before?.createdAt ?? new Date().toISOString(),
+    fabricDeductedAt: before?.fabricDeductedAt ?? null,
+  };
+  return queueOrRun(
+    { kind: 'clients.save', label: `${input.id ? 'Changes to' : 'New order for'} ${name}${input.id ? ` (${input.id})` : ''}`, payload, tempId, idempotent: true },
+    () => sendSaveClient(payload),
+    {
+      value: local,
+      apply: () => clientsRemote.update((list) => (input.id ? list.map((c) => (c.id === input.id ? local : c)) : [local, ...list])),
+    },
+  );
+}
+
+interface SaveClientPayload {
+  id?: string;
+  row: Record<string, unknown>;
+  clientRef?: string;
+}
+
+/** Network part of saveClient; also replayed by the offline outbox. */
+async function sendSaveClient(p: SaveClientPayload): Promise<Result<ClientRecord>> {
+  const sb = getSupabase();
+  if (!sb) return fail(NOT_CONFIGURED);
   try {
-    const query = input.id ? sb.from('clients').update(row).eq('id', input.id) : sb.from('clients').insert(row);
-    const { data, error } = await query.select().single();
-    if (error) {
-      logger.error('measurements', error);
-      return fail('Could not save the record. Check your connection and try again.');
+    const { data, error } = p.id ? await sb.from('clients').update(p.row).eq('id', p.id).select().single() : await insertOnce<ClientRow>(sb, 'clients', p.row, p.clientRef);
+    if (error || !data) {
+      logger.error('measurements', error ?? 'no row returned');
+      return netFail(error, 'Could not save the record. Check your connection and try again.');
     }
     void clientsRemote.refresh();
     return ok(fromRow(data as ClientRow));
   } catch (error) {
-    return fail(errorMessage(error));
+    return netFail(error, errorMessage(error));
   }
 }
 
@@ -160,9 +196,21 @@ export function printMeasurementSheet(c: ClientRecord, unit: Unit): void {
  */
 export async function announceStageChange(orderId: string, before: OrderStage | undefined, after: OrderStage): Promise<void> {
   if (before === after || !(NOTIFY_STAGES as readonly string[]).includes(after)) return;
-  const r = await notifyOrderStage(orderId);
+  // Offline (or the order is not on the server yet): the text goes out when the change syncs.
+  if (isOffline() || isTempId(orderId) || myOps().some((o) => o.state === 'pending')) {
+    await queueOrRun({ kind: 'orders.notify', label: `Text the customer: order ${orderId} is ${after.toLowerCase()}`, payload: { orderId }, idempotent: true }, () => sendStageNotice({ orderId }), { value: undefined });
+    return;
+  }
+  await sendStageNotice({ orderId });
+}
+
+/** Asks the server to text the customer (it sends at most once per stage). */
+async function sendStageNotice(p: { orderId: string }): Promise<Result<void>> {
+  const r = await notifyOrderStage(p.orderId);
+  if (r.offline) return fail(OFFLINE_ERROR);
   if (r.sent) showToast(r.message);
   else if (!/Already told|No message/.test(r.message)) showToast(`Customer not texted: ${r.message}`);
+  return ok(undefined);
 }
 
 /** Workshop board: change only the stage and/or tailor of an order. */
@@ -173,14 +221,32 @@ export async function updateOrder(id: string, patch: { status?: OrderStage; assi
     ...(patch.assignedTo !== undefined && { assigned_to: patch.assignedTo.trim().slice(0, 60) }),
   };
   if (Object.keys(row).length === 0) return fail('Nothing to change.');
+  const before = clientsRemote.store.get().data.find((c) => c.id === id);
+  if (!before) return fail('That order is no longer on the list.');
+  const local: ClientRecord = { ...before, ...(patch.status && { status: patch.status }), ...(patch.assignedTo !== undefined && { assignedTo: patch.assignedTo.trim() }) };
+  const what = patch.status ? `moved to ${patch.status}` : patch.assignedTo ? `given to ${patch.assignedTo}` : 'tailor removed';
+  return queueOrRun({ kind: 'clients.update', label: `${before.name}'s order (${id}) ${what}`, payload: { id, row }, idempotent: true }, () => sendUpdateOrder({ id, row }), {
+    value: local,
+    apply: () => clientsRemote.update((list) => list.map((c) => (c.id === id ? local : c))),
+  });
+}
+
+async function sendUpdateOrder(p: { id: string; row: Record<string, unknown> }): Promise<Result<ClientRecord>> {
   const sb = getSupabase();
   if (!sb) return fail(NOT_CONFIGURED);
-  const { data, error } = await sb.from('clients').update(row).eq('id', id).select().single();
+  const { data, error } = await sb.from('clients').update(p.row).eq('id', p.id).select().single();
   if (error) {
     logger.error('measurements', error);
-    return fail('Could not update the order.');
+    return netFail(error, 'Could not update the order.');
   }
   // Refresh so every tab sees the change.
   void clientsRemote.refresh();
   return ok(fromRow(data as ClientRow));
 }
+
+/** How the offline outbox sends this module's queued changes. */
+export const measurementsOutbox = {
+  'clients.save': sendSaveClient,
+  'clients.update': sendUpdateOrder,
+  'orders.notify': sendStageNotice,
+};

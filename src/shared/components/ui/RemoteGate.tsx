@@ -23,6 +23,18 @@ export function RemoteGate<T>({ state, name, children }: RemoteGateProps<T>) {
       </div>
     );
   }
+  // Only after a load failed: while a fresh load is running the saved copy is shown without comment.
+  if (state.status === 'ready' && state.stale && state.savedAt) {
+    return (
+      <>
+        <p role="status" className="mb-3 inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-mist text-[11px] font-semibold text-slateink">
+          <span className="w-1.5 h-1.5 rounded-full bg-orangebrand" aria-hidden />
+          Offline copy from {new Date(state.savedAt).toLocaleString('en-GB', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })}. New changes sync when you are back online.
+        </p>
+        {children}
+      </>
+    );
+  }
   return <>{children}</>;
 }
 

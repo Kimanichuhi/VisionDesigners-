@@ -5,7 +5,6 @@
 import { isEnabled } from '../config/features';
 import { logger } from './logger';
 import { createStore } from './storage';
-import { showToast } from './toast';
 
 interface BeforeInstallPromptEvent extends Event {
   prompt(): Promise<void>;
@@ -41,8 +40,7 @@ export function initPwa(): void {
     deferredPrompt = null;
     pwaStore.set((s) => ({ ...s, bannerVisible: false }));
   });
-  window.addEventListener('online', () => showToast('Back online.'));
-  window.addEventListener('offline', () => showToast('You are offline. Viewing cached mode.'));
+  // Online/offline messages and syncing: modules/sync.
 }
 
 /** Show the native install prompt, or the "Add to Home Screen" help where there is none (iOS). */
@@ -63,3 +61,19 @@ export async function requestInstall(): Promise<void> {
 
 export const dismissInstallBanner = (): void => pwaStore.set((s) => ({ ...s, bannerVisible: false }));
 export const closeIosHelp = (): void => pwaStore.set((s) => ({ ...s, iosHelpOpen: false }));
+
+/**
+ * Ask the service worker to save these pages now (once per browser session), so they open
+ * offline even if they were never visited, e.g. every dashboard tab.
+ */
+export function warmOfflinePages(urls: string[]): void {
+  if (typeof window === 'undefined' || !('serviceWorker' in navigator) || navigator.onLine === false) return;
+  const key = `vd-warm:${urls.join(',')}`;
+  try {
+    if (sessionStorage.getItem(key)) return;
+    sessionStorage.setItem(key, '1');
+  } catch {
+    /* private mode: just do it */
+  }
+  void navigator.serviceWorker.ready.then((reg) => reg.active?.postMessage({ type: 'warm', urls })).catch(() => undefined);
+}

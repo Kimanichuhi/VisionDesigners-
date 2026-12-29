@@ -14,3 +14,4 @@ export { EnquiryForm } from './components/EnquiryForm';
 export { EnquiriesInbox } from './components/EnquiriesInbox';
 export { NewEnquiriesPanel } from './components/NewEnquiriesPanel';
 export { EnquiryStatusBadge } from './components/EnquiryStatusBadge';
+export { enquiriesOutbox } from './services/enquiries.service';

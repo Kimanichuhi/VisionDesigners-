@@ -1,4 +1,5 @@
 import { logger } from '@/shared/lib/logger';
+import { isNetworkError, NEEDS_CONNECTION } from '@/shared/lib/outbox';
 import { createRemoteCollection } from '@/shared/lib/remote';
 import { getSupabase } from '@/shared/lib/supabase/client';
 import { NOT_CONFIGURED } from '@/shared/lib/supabase/config';
@@ -25,7 +26,7 @@ async function loadAccounts(): Promise<Result<Account[]>> {
   return ok((data as ProfileRow[]).map((r) => ({ id: r.id, email: r.email, name: r.full_name, role: r.role, createdAt: r.created_at })));
 }
 
-export const accountsRemote = createRemoteCollection<Account[]>([], loadAccounts);
+export const accountsRemote = createRemoteCollection<Account[]>([], loadAccounts, { cache: 'team' });
 
 /** The signed-in user's id, so the UI can stop people changing their own access. */
 export async function currentUserId(): Promise<string | null> {
@@ -44,7 +45,7 @@ export async function setRole(account: Account, role: StaffRole): Promise<Result
     logger.error('team', error);
     if (/own access/.test(error.message)) return fail('You cannot change your own access.');
     if (/Only staff/.test(error.message)) return fail('Only staff can change access.');
-    return fail('Could not change access. Please try again.');
+    return fail(isNetworkError(error) ? NEEDS_CONNECTION : 'Could not change access. Please try again.');
   }
   void accountsRemote.refresh();
   return ok(undefined);
