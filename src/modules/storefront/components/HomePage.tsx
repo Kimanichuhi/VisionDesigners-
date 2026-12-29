@@ -2,6 +2,18 @@ import Link from 'next/link';
 import { Layers, MapPin, Ruler, Scissors, ShieldCheck } from 'lucide-react';
 import { SafeImage } from '@/shared/components/ui/SafeImage';
 import { bookingHref } from '../services/storefront.service';
+import {
+  AboutAndVisit,
+  CollectionsPreview,
+  FabricsPreview,
+  FinalCta,
+  JournalPreview,
+  ProcessPreview,
+  ServicesPreview,
+  TrackBand,
+  TrustAndFacts,
+  WeddingsBand,
+} from './HomeSections';
 
 const HIGHLIGHTS = [
   { Icon: Scissors, tone: 'text-jungle', title: 'Patterned From Scratch', text: 'Individual paper patterns drafted uniquely for your posture and shoulder slope.' },
@@ -67,6 +79,17 @@ export function HomePage() {
           ))}
         </div>
       </div>
+
+      <CollectionsPreview />
+      <ServicesPreview />
+      <ProcessPreview />
+      <WeddingsBand />
+      <FabricsPreview />
+      <TrackBand />
+      <TrustAndFacts />
+      <JournalPreview />
+      <AboutAndVisit />
+      <FinalCta />
     </section>
   );
 }

@@ -80,3 +80,26 @@ export const JOURNAL_ARTICLES: JournalArticle[] = [
   { id: 'j2', cat: 'Weddings', date: 'Nov 2026', readTime: '5 min read', title: 'Choosing the Right Suit Color for Highland Weddings', excerpt: 'From jungle green to midnight navy, colors that photograph beautifully outdoors.', img: img('1507679799987-c73779587ccf'), body: ['Outdoor Nyandarua landscapes pair effortlessly with deep jungle green, warm ivory, and charcoal tones.', 'Always swatch fabrics in natural daylight before finalizing your dye lot.'] },
   { id: 'j3', cat: 'Wardrobe', date: 'Oct 2026', readTime: '3 min read', title: 'The 3-Suit Executive Starter Rotation', excerpt: 'Cover 95% of business and formal events with just three versatile bespoke pieces.', img: img('1560250097-0b93528c311a'), body: ['Start with Midnight Navy, follow with Charcoal Grey, and finish with a bold Double-Breasted or textured Blazer.'] },
 ];
+
+/** The four steps of a bespoke order (Process page and homepage). */
+export const PROCESS_STEPS = [
+  { n: '01', title: 'Consultation', text: 'Select fabric, lapel, buttons & silhouette.' },
+  { n: '02', title: 'Measuring', text: '22+ exact points recorded in cm or inches.' },
+  { n: '03', title: 'Basted Fitting', text: 'Try the raw shell so we sculpt the drape.' },
+  { n: '04', title: 'Final Delivery', text: 'Hand-pressed, bagged & ready to wear.' },
+];
+
+/** Starting prices shown on the homepage. Keep in step with the Services page. */
+export const SERVICE_SUMMARIES = [
+  { title: '2-Piece Bespoke Suit', from: 'KES 18,500+', text: 'Super 120s wool, notch or peak lapel, 1 basted fitting.', service: '2-Piece Bespoke Suit' },
+  { title: '3-Piece Ceremonial Suit', from: 'KES 26,000+', text: 'Jacket, waistcoat & trousers in Super 150s wool or velvet, 2 fittings.', service: '3-Piece Ceremonial Suit', popular: true },
+  { title: 'Alterations & Repairs', from: 'KES 800+', text: 'Hemming, tapering, sleeve and waist adjustments. Express 48 hours.', service: 'Alterations & Repairs' },
+];
+
+/** "Good to know" facts on the homepage (taken from the FAQ and Services pages). */
+export const KEY_FACTS = [
+  { title: '14-day turnaround', text: 'Including one basted fitting. Express 7-day service on request.' },
+  { title: '50% deposit to start', text: 'Pay by M-Pesa or cash to secure your fabric. Balance at pickup.' },
+  { title: '90-day fit guarantee', text: 'Free minor adjustments for 90 days after collection.' },
+  { title: 'We travel for weddings', text: 'Groomsmen dressed in Nakuru, Gilgil, Naivasha, Nyahururu and Nairobi.' },
+];

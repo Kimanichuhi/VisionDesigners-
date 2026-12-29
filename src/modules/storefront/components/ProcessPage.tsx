@@ -1,13 +1,6 @@
 import { Accordion } from '@/shared/components/ui/Accordion';
 import { SectionHeading } from '@/shared/components/ui/SectionHeading';
-import { MEASURE_GUIDE } from '../services/storefront.service';
-
-const STEPS = [
-  { n: '01', title: 'Consultation', text: 'Select fabric, lapel, buttons & silhouette.' },
-  { n: '02', title: 'Measuring', text: '22+ exact points recorded in cm or inches.' },
-  { n: '03', title: 'Basted Fitting', text: 'Try the raw shell so we sculpt the drape.' },
-  { n: '04', title: 'Final Delivery', text: 'Hand-pressed, bagged & ready to wear.' },
-];
+import { MEASURE_GUIDE, PROCESS_STEPS as STEPS } from '../services/storefront.service';
 
 export function ProcessPage() {
   return (
