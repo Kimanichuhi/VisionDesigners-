@@ -1,6 +1,7 @@
 'use client';
 
 import { Printer } from 'lucide-react';
+import { useContact } from '@/modules/content';
 import { balanceOf, clientsRemote } from '@/modules/measurements';
 import { RemoteGate } from '@/shared/components/ui/RemoteGate';
 import { StatTile } from '@/shared/components/ui/StatTile';
@@ -11,6 +12,7 @@ import { isMpesaCode, paymentTotals, printReceipt, receivedPaymentsRemote } from
 /** Payments tab: per-order balances, M-Pesa codes and printable KES receipts. */
 export function PaymentsPanel() {
   const remote = useRemote(clientsRemote);
+  const contact = useContact();
   const clients = remote.data;
   const totals = paymentTotals(clients);
 
@@ -65,7 +67,7 @@ export function PaymentsPanel() {
                   <td className="px-5 py-3 text-right text-jungle font-bold">{fmtKES(c.paid)}</td>
                   <td className={`px-5 py-3 text-right font-bold ${bal > 0 ? 'text-orangebrand' : 'text-jungle'}`}>{fmtKES(bal)}</td>
                   <td className="px-5 py-3 text-right">
-                    <button type="button" onClick={() => printReceipt(c)} className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-orangebrand-soft text-orangebrand font-bold">
+                    <button type="button" onClick={() => printReceipt(c, contact)} className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-orangebrand-soft text-orangebrand font-bold">
                       <Printer className="w-3 h-3" /> Receipt
                     </button>
                   </td>

@@ -1,7 +1,7 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
 import { balanceOf, type ClientRecord } from '@/modules/measurements';
 import { VD_LOGO_DARK_SVG } from '@/shared/components/VdLogo';
-import { SITE } from '@/shared/config/site';
+import type { ContactContent } from '@/modules/content';
 import { escapeHtml, fmtKES } from '@/shared/lib/format';
 import { logger } from '@/shared/lib/logger';
 import { printHtml } from '@/shared/lib/print';
@@ -25,7 +25,7 @@ export function paymentTotals(clients: ClientRecord[]): PaymentTotals {
 /** M-Pesa transaction codes are 10 letters/digits, e.g. SJL48K9M2P. */
 export const isMpesaCode = (code: string): boolean => /^[A-Z0-9]{10}$/.test(code.trim().toUpperCase());
 
-export function receiptHtml(c: ClientRecord): string {
+export function receiptHtml(c: ClientRecord, contact: Pick<ContactContent, 'phoneDisplay'>): string {
   const bal = balanceOf(c);
   return `
     <div style="max-width:520px;margin:0 auto;border:2px solid #0F4C3A;border-radius:16px;padding:24px;">
@@ -43,12 +43,12 @@ export function receiptHtml(c: ClientRecord): string {
         <div style="display:flex;justify-content:space-between;color:#E65100;margin-top:6px;"><span>Balance Due:</span><strong>${fmtKES(bal)}</strong></div>
         ${c.mpesa ? `<div style="margin-top:8px;font-size:12px;"><strong>M-Pesa Code:</strong> ${escapeHtml(c.mpesa)}</div>` : ''}
       </div>
-      <p style="font-size:11px;text-align:center;color:#475569;">Thank you for choosing Vision Designers • ${escapeHtml(SITE.phoneDisplay)}</p>
+      <p style="font-size:11px;text-align:center;color:#475569;">Thank you for choosing Vision Designers • ${escapeHtml(contact.phoneDisplay)}</p>
     </div>`;
 }
 
-export function printReceipt(c: ClientRecord): void {
-  printHtml(receiptHtml(c));
+export function printReceipt(c: ClientRecord, contact: Pick<ContactContent, 'phoneDisplay'>): void {
+  printHtml(receiptHtml(c, contact));
 }
 
 /**

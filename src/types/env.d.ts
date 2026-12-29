@@ -9,6 +9,9 @@ declare namespace NodeJS {
     /** Older name for the publishable key. */
     readonly NEXT_PUBLIC_SUPABASE_ANON_KEY?: string;
 
+    /** The live website address, e.g. https://visiondesigners.co.ke (search engines, link previews, M-Pesa). */
+    readonly NEXT_PUBLIC_SITE_URL?: string;
+
     // Feature flags: comma-separated module names to switch off
     readonly NEXT_PUBLIC_DISABLED_MODULES?: string;
 

@@ -1,20 +1,11 @@
-/** Business contact details, used by the storefront, tracking, receipts and WhatsApp links. */
+/**
+ * The shop's identity. Contact details (phone, email, address, hours, social links) are
+ * edited on the dashboard's Website tab: see src/modules/content.
+ */
 export const SITE = {
   name: 'Vision Designers',
   tagline: 'Ol Kalou Atelier',
   locality: 'Ol Kalou, Nyandarua',
-  addressLines: ['Main Highway Plaza, 1st Floor', 'Ol Kalou Town, Nyandarua County, Kenya'],
-  phoneDisplay: '+254 700 000 000',
-  phoneTel: '+254700000000',
-  whatsappDigits: '254700000000',
-  email: 'hello@visiondesigners.co.ke',
-  hours: ['Mon – Sat: 8:30 AM – 6:30 PM', 'Sun: By Appointment Only'],
-  social: {
-    instagram: 'https://instagram.com',
-    tiktok: 'https://tiktok.com',
-    facebook: 'https://facebook.com',
-  },
-  mapsUrl: 'https://maps.google.com/?q=Ol+Kalou,Nyandarua,Kenya',
-  mapsEmbedUrl:
-    'https://maps.google.com/maps?q=Ol%20Kalou,%20Nyandarua,%20Kenya&t=&z=14&ie=UTF8&iwloc=&output=embed',
+  /** Public address of the website, used for search engines and link previews. */
+  url: (process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000').replace(/\/$/, ''),
 } as const;

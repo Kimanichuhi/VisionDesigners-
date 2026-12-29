@@ -10,7 +10,7 @@ import { GALLERY_CATEGORIES, type GalleryCategory, type GalleryDesign } from '..
 import { DesignLightbox } from './DesignLightbox';
 
 /** The 12-design lookbook: category filters, cards and a details lightbox. */
-export function GalleryBrowser() {
+export function GalleryBrowser({ designs }: { designs: GalleryDesign[] }) {
   const [category, setCategory] = useState<GalleryCategory | 'All'>('All');
   const [selected, setSelected] = useState<GalleryDesign | null>(null);
 
@@ -35,7 +35,7 @@ export function GalleryBrowser() {
       </div>
 
       <div className="grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
-        {designsIn(category).map((d) => (
+        {designsIn(designs, category).map((d) => (
           <div key={d.code} className="bg-white border border-slate-200 rounded-3xl overflow-hidden soft-card-shadow flex flex-col">
             <button type="button" onClick={() => setSelected(d)} className="h-64 bg-jungle relative overflow-hidden" aria-label={`View ${d.title} details`}>
               <SafeImage src={d.img} alt={d.title} fallbackLabel={d.code} className="w-full h-full object-cover object-top" />

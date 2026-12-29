@@ -2,20 +2,13 @@ import type { ReactNode } from 'react';
 import Link from 'next/link';
 import { ArrowRight, BookOpen, CalendarCheck, Clock, Heart, Mail, MapPin, MessageCircle, Phone, Quote, Search, Sparkles, UserRound } from 'lucide-react';
 import { whatsappUrl } from '@/modules/notifications';
-import { SITE } from '@/shared/config/site';
+import type { ContactContent, ServiceOffer } from '@/modules/content';
+import { mapsUrl, telHref } from '@/modules/content';
 import { SafeImage } from '@/shared/components/ui/SafeImage';
 import { SectionHeading } from '@/shared/components/ui/SectionHeading';
 import { fmtKES } from '@/shared/lib/format';
-import {
-  bookingHref,
-  COLLECTIONS,
-  FABRIC_SWATCHES,
-  JOURNAL_ARTICLES,
-  KEY_FACTS,
-  PROCESS_STEPS,
-  SERVICE_SUMMARIES,
-  TESTIMONIALS,
-} from '../services/storefront.service';
+import { bookingHref, FABRIC_SWATCHES, KEY_FACTS, PROCESS_STEPS } from '../services/storefront.service';
+import type { Collection, JournalArticle, Testimonial } from '../types';
 
 const BTN = 'inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full text-xs font-bold uppercase tracking-wider transition';
 const BTN_ORANGE = `${BTN} bg-orangebrand hover:bg-orangebrand-dark text-white shadow-lg`;
@@ -31,14 +24,14 @@ function MoreLink({ href, children }: { href: string; children: ReactNode }) {
 }
 
 /** Collections page preview: the three signature designs. */
-export function CollectionsPreview() {
+export function CollectionsPreview({ collections }: { collections: Collection[] }) {
   return (
     <section className="py-16 max-w-7xl mx-auto px-4 sm:px-6" aria-labelledby="home-collections">
       <SectionHeading eyebrow="Signature Collections" title={<span id="home-collections">Executive, Wedding & Evening Suits</span>}>
         Three silhouettes to start from. Every one is cut to your measurements in the fabric you choose.
       </SectionHeading>
       <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-        {COLLECTIONS.map((c) => (
+        {collections.slice(0, 3).map((c) => (
           <article key={c.id} className="bg-white border border-slate-200 rounded-3xl overflow-hidden soft-card-shadow flex flex-col">
             <div className="h-64 bg-jungle relative overflow-hidden">
               <SafeImage src={c.img} alt={c.title} fallbackLabel={c.title} className="w-full h-full object-cover object-top" />
@@ -66,7 +59,7 @@ export function CollectionsPreview() {
 }
 
 /** Services page preview: starting prices. */
-export function ServicesPreview() {
+export function ServicesPreview({ services }: { services: ServiceOffer[] }) {
   return (
     <section className="py-16 bg-white border-y border-slate-200" aria-labelledby="home-services">
       <div className="max-w-6xl mx-auto px-4 sm:px-6">
@@ -74,14 +67,14 @@ export function ServicesPreview() {
           No surprises: you see the price before we cut a single thread.
         </SectionHeading>
         <div className="grid md:grid-cols-3 gap-6">
-          {SERVICE_SUMMARIES.map((s) => (
+          {services.slice(0, 3).map((s) => (
             <div key={s.title} className={`relative rounded-3xl p-6 flex flex-col border ${s.popular ? 'bg-jungle text-white border-jungle shadow-xl' : 'bg-alabaster border-slate-200 soft-card-shadow'}`}>
               {s.popular && <span className="absolute -top-3 left-6 px-3 py-1 rounded-full bg-orangebrand text-white text-[10px] font-bold uppercase tracking-wider">Most Popular</span>}
               <h3 className={`text-base font-bold ${s.popular ? 'text-white' : 'text-ink'}`}>{s.title}</h3>
-              <div className={`text-3xl font-bold my-3 ${s.popular ? 'text-white' : 'text-jungle'}`}>{s.from}</div>
-              <p className={`text-xs leading-relaxed flex-1 ${s.popular ? 'text-white/80' : 'text-slateink'}`}>{s.text}</p>
+              <div className={`text-3xl font-bold my-3 ${s.popular ? 'text-white' : 'text-jungle'}`}>{fmtKES(s.price)}+</div>
+              <p className={`text-xs leading-relaxed flex-1 ${s.popular ? 'text-white/80' : 'text-slateink'}`}>{s.summary}</p>
               <Link
-                href={bookingHref(s.service)}
+                href={bookingHref(s.title)}
                 className={`mt-5 text-center px-4 py-2.5 rounded-full text-[11px] font-bold uppercase tracking-wider ${s.popular ? 'bg-orangebrand hover:bg-orangebrand-dark text-white' : 'bg-jungle hover:bg-jungle-dark text-white'}`}
               >
                 Book This Service
@@ -218,13 +211,13 @@ export function TrackBand() {
 }
 
 /** Testimonials + the important facts every customer asks about (FAQ page). */
-export function TrustAndFacts() {
+export function TrustAndFacts({ testimonials }: { testimonials: Testimonial[] }) {
   return (
     <section className="py-16 bg-white border-y border-slate-200" aria-labelledby="home-faq">
       <div className="max-w-7xl mx-auto px-4 sm:px-6">
         <SectionHeading eyebrow="Testimonials & FAQ" title={<span id="home-faq">Trusted Across the Highlands</span>} />
         <div className="grid md:grid-cols-3 gap-6">
-          {TESTIMONIALS.map((t) => (
+          {testimonials.slice(0, 3).map((t) => (
             <figure key={t.name} className="bg-alabaster border border-slate-200 rounded-3xl p-6 soft-card-shadow flex flex-col">
               <Quote className="w-6 h-6 text-orangebrand mb-3" aria-hidden />
               <blockquote className="text-sm text-ink leading-relaxed flex-1">“{t.quote}”</blockquote>
@@ -255,7 +248,7 @@ export function TrustAndFacts() {
 }
 
 /** Style journal preview. */
-export function JournalPreview() {
+export function JournalPreview({ articles }: { articles: JournalArticle[] }) {
   return (
     <section className="py-16 max-w-7xl mx-auto px-4 sm:px-6" aria-labelledby="home-journal">
       <div className="flex flex-wrap items-end justify-between gap-4 mb-8">
@@ -266,7 +259,7 @@ export function JournalPreview() {
         <MoreLink href="/journal">All Articles</MoreLink>
       </div>
       <div className="grid md:grid-cols-3 gap-6">
-        {JOURNAL_ARTICLES.map((a) => (
+        {articles.slice(0, 3).map((a) => (
           <Link key={a.id} href="/journal" className="group bg-white border border-slate-200 rounded-3xl overflow-hidden soft-card-shadow flex flex-col hover:border-jungle/30 transition">
             <div className="h-48 bg-jungle overflow-hidden">
               <SafeImage src={a.img} alt={a.title} fallbackLabel={a.cat} className="w-full h-full object-cover" />
@@ -289,7 +282,7 @@ export function JournalPreview() {
 }
 
 /** About + visit us: who we are, where we are, when we are open. */
-export function AboutAndVisit() {
+export function AboutAndVisit({ contact }: { contact: ContactContent }) {
   return (
     <section className="pb-16 max-w-7xl mx-auto px-4 sm:px-6" aria-labelledby="home-visit">
       <div className="grid lg:grid-cols-2 gap-6">
@@ -311,33 +304,33 @@ export function AboutAndVisit() {
             <li className="flex gap-3">
               <MapPin className="w-5 h-5 text-orangebrand shrink-0" aria-hidden />
               <span>
-                {SITE.addressLines[0]}
+                {contact.addressLines[0]}
                 <br />
-                <span className="text-white/75">{SITE.addressLines[1]}</span>
+                <span className="text-white/75">{contact.addressLines[1]}</span>
               </span>
             </li>
             <li className="flex gap-3">
               <Clock className="w-5 h-5 text-orangebrand shrink-0" aria-hidden />
               <span>
-                {SITE.hours[0]}
+                {contact.hours[0]}
                 <br />
-                <span className="text-white/75">{SITE.hours[1]}</span>
+                <span className="text-white/75">{contact.hours[1]}</span>
               </span>
             </li>
             <li className="flex gap-3">
               <Phone className="w-5 h-5 text-orangebrand shrink-0" aria-hidden />
-              <a href={`tel:${SITE.phoneTel}`} className="hover:underline font-semibold">{SITE.phoneDisplay}</a>
+              <a href={telHref(contact.phoneDisplay)} className="hover:underline font-semibold">{contact.phoneDisplay}</a>
             </li>
             <li className="flex gap-3">
               <Mail className="w-5 h-5 text-orangebrand shrink-0" aria-hidden />
-              <a href={`mailto:${SITE.email}`} className="hover:underline">{SITE.email}</a>
+              <a href={`mailto:${contact.email}`} className="hover:underline">{contact.email}</a>
             </li>
           </ul>
           <div className="flex flex-wrap gap-3 mt-6">
-            <a href={whatsappUrl(SITE.whatsappDigits, 'Hello Vision Designers, I would like to book a fitting.')} target="_blank" rel="noopener noreferrer" className={BTN_ORANGE}>
+            <a href={whatsappUrl(contact.whatsapp, 'Hello Vision Designers, I would like to book a fitting.')} target="_blank" rel="noopener noreferrer" className={BTN_ORANGE}>
               <MessageCircle className="w-4 h-4" aria-hidden /> WhatsApp Us
             </a>
-            <a href={SITE.mapsUrl} target="_blank" rel="noopener noreferrer" className={`${BTN} border border-white/40 text-white hover:bg-white/10`}>
+            <a href={mapsUrl(contact)} target="_blank" rel="noopener noreferrer" className={`${BTN} border border-white/40 text-white hover:bg-white/10`}>
               Get Directions
             </a>
             <Link href="/contact" className={`${BTN} border border-white/40 text-white hover:bg-white/10`}>Contact Page</Link>

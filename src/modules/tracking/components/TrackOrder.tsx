@@ -4,7 +4,7 @@ import { useEffect, useState, type FormEvent } from 'react';
 import { ORDER_STAGES } from '@/modules/measurements';
 import { whatsappUrl } from '@/modules/notifications';
 import { SectionHeading } from '@/shared/components/ui/SectionHeading';
-import { SITE } from '@/shared/config/site';
+import { useContact } from '@/modules/content';
 import { fmtKES } from '@/shared/lib/format';
 import { lookupOrder, stageIndex } from '../services/tracking.service';
 import type { TrackedOrder } from '../types';
@@ -37,11 +37,6 @@ export function TrackOrder({ initialQuery = '' }: { initialQuery?: string }) {
     void track(query);
   };
 
-  const quick = (q: string) => {
-    setQuery(q);
-    void track(q);
-  };
-
   return (
     <section className="py-12 max-w-4xl mx-auto px-4 sm:px-6">
       <SectionHeading eyebrow="Live Order Status" title="Track My Suit" className="mb-8">
@@ -63,20 +58,11 @@ export function TrackOrder({ initialQuery = '' }: { initialQuery?: string }) {
             Track Status
           </button>
         </form>
-        <div className="flex flex-wrap items-center gap-2 text-xs text-slateink mb-6">
-          <span>Try demo orders:</span>
-          <button type="button" onClick={() => quick('VD-101')} className="px-3 py-1 rounded-full bg-jungle-soft text-jungle font-bold hover:bg-jungle hover:text-white transition">
-            VD-101 (Basted Fitting)
-          </button>
-          <button type="button" onClick={() => quick('VD-102')} className="px-3 py-1 rounded-full bg-orangebrand-soft text-orangebrand font-bold hover:bg-orangebrand hover:text-white transition">
-            VD-102 (Ready)
-          </button>
-        </div>
 
         {lookup.state === 'loading' && <div className="p-5 rounded-2xl bg-mist text-slateink text-xs font-bold text-center">Looking up your order…</div>}
         {lookup.state === 'missing' && (
           <div className="p-5 rounded-2xl bg-coral-soft text-coral text-xs font-bold text-center">
-            No order found for &quot;{lookup.query}&quot;. Try <strong>VD-101</strong> or <strong>VD-102</strong>, or contact us on WhatsApp.
+            No order found for &quot;{lookup.query}&quot;. Check the order number on your receipt, or contact us on WhatsApp.
           </div>
         )}
         {lookup.state === 'offline' && (
@@ -91,6 +77,7 @@ export function TrackOrder({ initialQuery = '' }: { initialQuery?: string }) {
 }
 
 function OrderResult({ order }: { order: TrackedOrder }) {
+  const contact = useContact();
   const idx = stageIndex(order.status);
   const bal = Math.max(0, order.total - order.paid);
   const waText = `Hello Vision Designers, I am inquiring about my order ${order.id} (${order.order}).`;
@@ -126,7 +113,7 @@ function OrderResult({ order }: { order: TrackedOrder }) {
           <strong className={bal > 0 ? 'text-orangebrand' : 'text-jungle'}>{fmtKES(bal)}</strong>
         </div>
         <div className="sm:text-right">
-          <a href={whatsappUrl(SITE.whatsappDigits, waText)} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-jungle text-white text-[11px] font-bold uppercase">
+          <a href={whatsappUrl(contact.whatsapp, waText)} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-jungle text-white text-[11px] font-bold uppercase">
             WhatsApp Atelier
           </a>
         </div>

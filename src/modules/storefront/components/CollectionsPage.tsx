@@ -5,11 +5,12 @@ import Link from 'next/link';
 import { SafeImage } from '@/shared/components/ui/SafeImage';
 import { SectionHeading } from '@/shared/components/ui/SectionHeading';
 import { fmtKES } from '@/shared/lib/format';
-import { bookingHref, COLLECTION_CATEGORIES, COLLECTIONS, FABRIC_SWATCHES } from '../services/storefront.service';
+import { bookingHref, COLLECTION_CATEGORIES, FABRIC_SWATCHES } from '../services/storefront.service';
+import type { Collection } from '../types';
 
-export function CollectionsPage() {
+export function CollectionsPage({ collections }: { collections: Collection[] }) {
   const [cat, setCat] = useState<(typeof COLLECTION_CATEGORIES)[number]>('All');
-  const list = cat === 'All' ? COLLECTIONS : COLLECTIONS.filter((c) => c.cat === cat);
+  const list = cat === 'All' ? collections : collections.filter((c) => c.cat === cat);
 
   return (
     <section className="py-12 max-w-7xl mx-auto px-4 sm:px-6">

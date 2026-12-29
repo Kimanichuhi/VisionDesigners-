@@ -5,10 +5,9 @@ import { X } from 'lucide-react';
 import { Modal } from '@/shared/components/ui/Modal';
 import { SafeImage } from '@/shared/components/ui/SafeImage';
 import { SectionHeading } from '@/shared/components/ui/SectionHeading';
-import { JOURNAL_ARTICLES } from '../services/storefront.service';
 import type { JournalArticle } from '../types';
 
-export function JournalPage() {
+export function JournalPage({ articles }: { articles: JournalArticle[] }) {
   const [article, setArticle] = useState<JournalArticle | null>(null);
 
   return (
@@ -17,7 +16,7 @@ export function JournalPage() {
         Practical guides on caring for your bespoke suit, pairing colors, and building a timeless wardrobe.
       </SectionHeading>
       <div className="grid md:grid-cols-3 gap-6">
-        {JOURNAL_ARTICLES.map((a) => (
+        {articles.map((a) => (
           <article key={a.id} className="bg-white border border-slate-200 rounded-3xl overflow-hidden soft-card-shadow flex flex-col">
             <div className="h-48 bg-jungle overflow-hidden">
               <SafeImage src={a.img} alt={a.title} fallbackLabel="Journal" className="w-full h-full object-cover object-top" />

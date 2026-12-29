@@ -1,11 +1,12 @@
 import Link from 'next/link';
-import { Lock } from 'lucide-react';
+import { Lock, Mail, Phone } from 'lucide-react';
+import { telHref, type ContactContent } from '@/modules/content';
 import { VdLogo } from '@/shared/components/VdLogo';
 import { InstallAppButton } from './InstallAppButton';
 
 const link = 'block text-white/80 hover:text-white';
 
-export function SiteFooter() {
+export function SiteFooter({ contact }: { contact: ContactContent }) {
   return (
     <footer className="bg-jungle text-white mt-auto">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 py-10 grid sm:grid-cols-2 lg:grid-cols-4 gap-8">
@@ -36,13 +37,19 @@ export function SiteFooter() {
         </div>
         <div className="space-y-2 text-xs">
           <div className="font-bold uppercase tracking-wider text-orangebrand mb-2">Portal Access</div>
-          <p className="text-white/80">Ol Kalou Town, Nyandarua County</p>
+          <p className="text-white/80">{contact.addressLines[0]}</p>
+          <a href={telHref(contact.phoneDisplay)} className={`${link} inline-flex items-center gap-1.5`}>
+            <Phone className="w-3.5 h-3.5" aria-hidden /> {contact.phoneDisplay}
+          </a>
+          <a href={`mailto:${contact.email}`} className={`${link} inline-flex items-center gap-1.5`}>
+            <Mail className="w-3.5 h-3.5" aria-hidden /> {contact.email}
+          </a>
           <Link href="/login" className="mt-2 inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-orangebrand hover:bg-orangebrand-dark text-white text-[11px] font-bold uppercase tracking-wider">
             <Lock className="w-3.5 h-3.5" /> Staff &amp; Client Portal
           </Link>
         </div>
       </div>
-      <div className="border-t border-white/10 py-4 text-center text-[11px] text-white/65">© 2026 Vision Designers • Ol Kalou, Nyandarua. All rights reserved.</div>
+      <div className="border-t border-white/10 py-4 text-center text-[11px] text-white/65">© {new Date().getFullYear()} Vision Designers • Ol Kalou, Nyandarua. All rights reserved.</div>
     </footer>
   );
 }

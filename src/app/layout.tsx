@@ -1,7 +1,10 @@
 import type { Metadata, Viewport } from 'next';
 import type { ReactNode } from 'react';
 import { Josefin_Sans } from 'next/font/google';
+import { ContactProvider } from '@/modules/content';
+import { getSiteContent } from '@/modules/content/server';
 import { ModuleErrorBoundary } from '@/shared/components/ModuleErrorBoundary';
+import { SITE } from '@/shared/config/site';
 import { PwaInstallPrompt } from '@/shared/components/PwaInstallPrompt';
 import { Toaster } from '@/shared/components/ui/Toaster';
 import './globals.css';
@@ -15,6 +18,7 @@ const josefin = Josefin_Sans({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE.url),
   title: {
     default: 'Vision Designers — Bespoke Menswear & Operations Portal | Ol Kalou, Nyandarua',
     template: '%s | Vision Designers, Ol Kalou',
@@ -24,7 +28,11 @@ export const metadata: Metadata = {
     title: 'Vision Designers — Bespoke Menswear | Ol Kalou, Nyandarua',
     description: 'Hand-drafted bespoke suits, weddings & groomsmen packages, digital measurements, and live order tracking in Ol Kalou Town, Kenya.',
     type: 'website',
+    siteName: 'Vision Designers',
+    locale: 'en_KE',
   },
+  twitter: { card: 'summary_large_image' },
+  alternates: { canonical: '/' },
   manifest: '/manifest.json',
   appleWebApp: { capable: true, statusBarStyle: 'black-translucent', title: 'Vision Designers' },
   icons: {
@@ -40,11 +48,12 @@ export const viewport: Viewport = {
 };
 
 /** Root layout. Crashes in any route are caught by app/error.tsx; crashes here by app/global-error.tsx. */
-export default function RootLayout({ children }: { children: ReactNode }) {
+export default async function RootLayout({ children }: { children: ReactNode }) {
+  const { contact } = await getSiteContent();
   return (
     <html lang="en" className={`scroll-smooth ${josefin.variable}`}>
       <body className="bg-alabaster text-ink antialiased min-h-screen flex flex-col font-sans">
-        {children}
+        <ContactProvider contact={contact}>{children}</ContactProvider>
         {/* Non-essential widgets: if they ever crash they disappear instead of taking the page down. */}
         <ModuleErrorBoundary name="Toasts" silent>
           <Toaster />

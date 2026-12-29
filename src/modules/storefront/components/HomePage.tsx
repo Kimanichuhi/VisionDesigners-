@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { Layers, MapPin, Ruler, Scissors, ShieldCheck } from 'lucide-react';
+import type { SiteContent } from '@/modules/content';
 import { SafeImage } from '@/shared/components/ui/SafeImage';
 import { bookingHref } from '../services/storefront.service';
 import {
@@ -22,7 +23,8 @@ const HIGHLIGHTS = [
   { Icon: ShieldCheck, tone: 'text-orangebrand', title: 'Lifetime Fit Guarantee', text: 'Complimentary minor adjustments within 90 days of collection in Ol Kalou.' },
 ];
 
-export function HomePage() {
+/** Homepage. Prices and photos come from the editable website content. */
+export function HomePage({ content }: { content: SiteContent }) {
   return (
     <section>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 py-10 sm:py-16 grid lg:grid-cols-12 gap-8 items-center">
@@ -80,15 +82,15 @@ export function HomePage() {
         </div>
       </div>
 
-      <CollectionsPreview />
-      <ServicesPreview />
+      <CollectionsPreview collections={content.collections} />
+      <ServicesPreview services={content.services} />
       <ProcessPreview />
       <WeddingsBand />
       <FabricsPreview />
       <TrackBand />
-      <TrustAndFacts />
-      <JournalPreview />
-      <AboutAndVisit />
+      <TrustAndFacts testimonials={content.testimonials} />
+      <JournalPreview articles={content.journal} />
+      <AboutAndVisit contact={content.contact} />
       <FinalCta />
     </section>
   );
