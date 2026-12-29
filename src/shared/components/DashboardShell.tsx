@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import {
   CalendarDays,
+  Contact,
   Inbox,
   LayoutDashboard,
   Layers,
@@ -21,6 +22,7 @@ import { VdLogo } from './VdLogo';
 /** Icon names the server layout can pass (components cannot cross the server/client boundary). */
 const ICONS = {
   overview: LayoutDashboard,
+  customers: Contact,
   clients: Ruler,
   appointments: CalendarDays,
   inventory: Layers,

@@ -18,6 +18,7 @@ export const metadata: Metadata = {
 
 const NAV: DashboardNavItem[] = [
   { href: '/dashboard', label: 'Overview', icon: 'overview', description: 'How the studio is doing today.' },
+  { href: '/dashboard/customers', label: 'Customers', icon: 'customers', description: 'Everyone who has signed up on the website.' },
   { href: '/dashboard/clients', label: 'Clients & measurements', icon: 'clients', description: 'Client records, orders and body measurements.' },
   { href: '/dashboard/appointments', label: 'Appointments', icon: 'appointments', description: 'Fittings and consultations booked online.' },
   { href: '/dashboard/enquiries', label: 'Enquiries', icon: 'enquiries', description: 'Messages sent from the Contact page.' },

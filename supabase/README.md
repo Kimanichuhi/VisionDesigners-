@@ -14,6 +14,8 @@ oldest first, in a fresh query each time:
    grant them automatically; without this even staff get "permission denied for table".
 3. `20261229000000_enquiries_expenses_team.sql`: the Enquiries inbox (Contact page form),
    Expenses, and the Team tab's "Make staff" button.
+4. `20261230000000_customer_accounts.sql`: the Customers tab (who has signed up, last
+   sign-in, and their bookings, messages and orders).
 
 (Or with the CLI: `npx supabase login`, `npx supabase link --project-ref <ref>`, `npx supabase db push`.)
 
