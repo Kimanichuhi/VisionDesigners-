@@ -164,3 +164,23 @@ export async function announceStageChange(orderId: string, before: OrderStage | 
   if (r.sent) showToast(r.message);
   else if (!/Already told|No message/.test(r.message)) showToast(`Customer not texted: ${r.message}`);
 }
+
+/** Workshop board: change only the stage and/or tailor of an order. */
+export async function updateOrder(id: string, patch: { status?: OrderStage; assignedTo?: string }): Promise<Result<ClientRecord>> {
+  if (patch.status && !ORDER_STAGES.includes(patch.status)) return fail('Unknown order status.');
+  const row = {
+    ...(patch.status && { status: patch.status }),
+    ...(patch.assignedTo !== undefined && { assigned_to: patch.assignedTo.trim().slice(0, 60) }),
+  };
+  if (Object.keys(row).length === 0) return fail('Nothing to change.');
+  const sb = getSupabase();
+  if (!sb) return fail(NOT_CONFIGURED);
+  const { data, error } = await sb.from('clients').update(row).eq('id', id).select().single();
+  if (error) {
+    logger.error('measurements', error);
+    return fail('Could not update the order.');
+  }
+  // Refresh so every tab sees the change.
+  void clientsRemote.refresh();
+  return ok(fromRow(data as ClientRow));
+}
