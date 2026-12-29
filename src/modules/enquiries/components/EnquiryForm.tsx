@@ -2,7 +2,7 @@
 
 import { useState, type FormEvent } from 'react';
 import { CheckCircle2 } from 'lucide-react';
-import { submitEnquiry } from '../services/enquiries.service';
+import { submitEnquiry } from '../services/enquiry-form';
 import { ENQUIRY_TOPICS, type EnquiryInput } from '../types';
 
 const field = 'w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:border-jungle focus:outline-none bg-white';

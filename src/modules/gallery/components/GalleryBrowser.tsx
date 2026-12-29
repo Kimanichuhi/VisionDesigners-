@@ -35,10 +35,10 @@ export function GalleryBrowser({ designs }: { designs: GalleryDesign[] }) {
       </div>
 
       <div className="grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
-        {designsIn(designs, category).map((d) => (
+        {designsIn(designs, category).map((d, i) => (
           <div key={d.code} className="bg-white border border-slate-200 rounded-3xl overflow-hidden soft-card-shadow flex flex-col">
             <button type="button" onClick={() => setSelected(d)} className="h-64 bg-jungle relative overflow-hidden" aria-label={`View ${d.title} details`}>
-              <SafeImage src={d.img} alt={d.title} fallbackLabel={d.code} className="w-full h-full object-cover object-top" />
+              <SafeImage src={d.img} alt={d.title} fallbackLabel={d.code} sizes="(min-width: 1280px) 25vw, (min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw" priority={i === 0} className="w-full h-full object-cover object-top" />
               <span className="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-jungle text-white text-[10px] font-bold">{d.code}</span>
             </button>
             <div className="p-4 flex-1 flex flex-col">

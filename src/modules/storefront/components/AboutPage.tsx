@@ -10,6 +10,8 @@ export function AboutPage() {
             src="https://images.unsplash.com/photo-1594938298603-c8148c4dae35?auto=format&fit=crop&w=900&q=80"
             alt="Vision Designers tailoring craft"
             fallbackLabel="Ol Kalou Atelier"
+            sizes="(min-width: 1024px) 50vw, 100vw"
+            priority
             className="w-full h-full object-cover object-top"
           />
           <span className="absolute bottom-3 left-3 px-3 py-1 rounded-full bg-black/55 text-white text-[10px] font-semibold backdrop-blur">Replace with real Ol Kalou shop photo</span>

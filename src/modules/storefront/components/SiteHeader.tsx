@@ -51,7 +51,7 @@ export function SiteHeader() {
               <div className="absolute left-0 top-full pt-2 w-60 opacity-0 invisible group-hover:opacity-100 group-hover:visible group-focus-within:opacity-100 group-focus-within:visible transition-all duration-200 z-50">
                 <div className="bg-white border border-slate-200 rounded-2xl shadow-xl p-2 flex flex-col">
                   {EXPLORE_NAV.map((l) => (
-                    <Link key={l.href} href={l.href} className="text-left px-3 py-2 rounded-xl text-xs font-semibold text-ink hover:bg-jungle-soft hover:text-jungle transition">
+                    <Link key={l.href} href={l.href} prefetch={false} className="text-left px-3 py-2 rounded-xl text-xs font-semibold text-ink hover:bg-jungle-soft hover:text-jungle transition">
                       {l.label}
                     </Link>
                   ))}
@@ -62,13 +62,13 @@ export function SiteHeader() {
             <Link href="/book" className="ml-1 px-4 py-2 rounded-full bg-orangebrand hover:bg-orangebrand-dark text-white text-xs font-bold uppercase tracking-wider transition">
               Book Appointment
             </Link>
-            <Link href="/login" className="ml-1 px-4 py-2 rounded-full border border-jungle text-jungle hover:bg-jungle hover:text-white text-xs font-bold uppercase tracking-wider transition inline-flex items-center gap-1.5">
+            <Link href="/login" prefetch={false} className="ml-1 px-4 py-2 rounded-full border border-jungle text-jungle hover:bg-jungle hover:text-white text-xs font-bold uppercase tracking-wider transition inline-flex items-center gap-1.5">
               <User className="w-3.5 h-3.5" /> Sign In
             </Link>
           </nav>
 
           <div className="flex lg:hidden items-center gap-2">
-            <Link href="/login" className="p-2.5 rounded-full border border-jungle text-jungle hover:bg-jungle-soft transition" aria-label="Sign In">
+            <Link href="/login" prefetch={false} className="p-2.5 rounded-full border border-jungle text-jungle hover:bg-jungle-soft transition" aria-label="Sign In">
               <User className="w-4 h-4" />
             </Link>
             <button type="button" onClick={() => setDrawerOpen(true)} className="p-2.5 rounded-full bg-jungle text-white hover:bg-jungle-dark transition" aria-label="Open Menu" aria-expanded={drawerOpen}>
@@ -102,6 +102,8 @@ export function SiteHeader() {
             <Link
               key={l.href}
               href={l.href}
+              // Off-screen until opened: do not download every page in the background.
+              prefetch={false}
               onClick={close}
               className={`text-left px-4 py-3 rounded-xl text-sm font-bold ${l.highlight ? 'text-orangebrand hover:bg-orangebrand-soft' : 'text-ink hover:bg-jungle-soft hover:text-jungle'}`}
             >
@@ -109,10 +111,10 @@ export function SiteHeader() {
             </Link>
           ))}
           <div className="my-3 border-t border-slate-200" />
-          <Link href="/book" onClick={close} className="w-full py-3 rounded-full bg-orangebrand text-white text-xs font-bold uppercase tracking-wider mb-2 text-center">
+          <Link href="/book" prefetch={false} onClick={close} className="w-full py-3 rounded-full bg-orangebrand text-white text-xs font-bold uppercase tracking-wider mb-2 text-center">
             Book Appointment
           </Link>
-          <Link href="/login" onClick={close} className="w-full py-3 rounded-full border border-jungle text-jungle text-xs font-bold uppercase tracking-wider mb-2 text-center">
+          <Link href="/login" prefetch={false} onClick={close} className="w-full py-3 rounded-full border border-jungle text-jungle text-xs font-bold uppercase tracking-wider mb-2 text-center">
             Sign In / Staff Portal
           </Link>
           <InstallAppButton onClick={close} className="w-full py-2.5 rounded-full bg-jungle-soft text-jungle text-xs font-bold uppercase tracking-wider inline-flex items-center justify-center gap-1.5">

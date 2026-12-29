@@ -7,17 +7,10 @@ import { logger } from '@/shared/lib/logger';
 import { ensureCacheOwner, cacheOwner } from '@/shared/lib/offline-cache';
 import { flushOutbox, isOffline, myOps, outboxStore, setFlushRequester } from '@/shared/lib/outbox';
 import { refreshLoadedRemote } from '@/shared/lib/remote';
-import { createStore } from '@/shared/lib/storage';
 import { getSupabase } from '@/shared/lib/supabase/client';
 import { showToast } from '@/shared/lib/toast';
 
-export interface SyncState {
-  online: boolean;
-  syncing: boolean;
-  lastSyncAt?: number;
-}
-
-export const syncStore = createStore<SyncState>({ online: true, syncing: false });
+import { syncStore } from './sync-state';
 
 let started = false;
 let running: Promise<void> | null = null;
@@ -74,7 +67,6 @@ export function startSync(): void {
   if (started || typeof window === 'undefined') return;
   started = true;
   setFlushRequester(() => void syncNow());
-  syncStore.set((s) => ({ ...s, online: !isOffline() }));
 
   void currentUser().then(async (u) => {
     await ensureCacheOwner(u.id, !u.known);
@@ -84,16 +76,8 @@ export function startSync(): void {
     if (event === 'SIGNED_IN' || event === 'SIGNED_OUT') void ensureCacheOwner(session?.user.id ?? null).then(() => void syncNow());
   });
 
-  window.addEventListener('online', () => {
-    syncStore.set((s) => ({ ...s, online: true }));
-    const waiting = myOps().filter((o) => o.state === 'pending').length;
-    showToast(waiting ? `Back online. Sending ${waiting} saved ${waiting === 1 ? 'change' : 'changes'}…` : 'Back online.');
-    void syncNow().then(refreshLoadedRemote);
-  });
-  window.addEventListener('offline', () => {
-    syncStore.set((s) => ({ ...s, online: false }));
-    showToast('You are offline. You can keep working: changes are saved on this device and sync later.');
-  });
+  // Back online: the light sync-state module calls syncNow(); then reload what is on screen.
+  window.addEventListener('online', () => void syncNow().then(refreshLoadedRemote));
   document.addEventListener('visibilitychange', () => {
     if (document.visibilityState === 'visible') void syncNow();
   });

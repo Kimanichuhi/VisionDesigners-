@@ -14,7 +14,7 @@ export function DesignLightbox({ design, onClose }: { design: GalleryDesign | nu
       {design && (
         <>
           <div className="bg-jungle h-72 md:h-auto">
-            <SafeImage src={design.img} alt={design.title} fallbackLabel={design.code} loading="eager" className="w-full h-full object-cover object-top" />
+            <SafeImage src={design.img} alt={design.title} fallbackLabel={design.code} loading="eager" sizes="(min-width: 768px) 384px, 100vw" className="w-full h-full object-cover object-top" />
           </div>
           <div className="p-6 flex flex-col">
             <div className="flex justify-between items-start gap-2 mb-2">

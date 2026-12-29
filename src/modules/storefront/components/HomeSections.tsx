@@ -26,7 +26,7 @@ function MoreLink({ href, children }: { href: string; children: ReactNode }) {
 /** Collections page preview: the three signature designs. */
 export function CollectionsPreview({ collections }: { collections: Collection[] }) {
   return (
-    <section className="py-16 max-w-7xl mx-auto px-4 sm:px-6" aria-labelledby="home-collections">
+    <section className="defer-render py-16 max-w-7xl mx-auto px-4 sm:px-6" aria-labelledby="home-collections">
       <SectionHeading eyebrow="Signature Collections" title={<span id="home-collections">Executive, Wedding & Evening Suits</span>}>
         Three silhouettes to start from. Every one is cut to your measurements in the fabric you choose.
       </SectionHeading>
@@ -34,7 +34,7 @@ export function CollectionsPreview({ collections }: { collections: Collection[] 
         {collections.slice(0, 3).map((c) => (
           <article key={c.id} className="bg-white border border-slate-200 rounded-3xl overflow-hidden soft-card-shadow flex flex-col">
             <div className="h-64 bg-jungle relative overflow-hidden">
-              <SafeImage src={c.img} alt={c.title} fallbackLabel={c.title} className="w-full h-full object-cover object-top" />
+              <SafeImage src={c.img} alt={c.title} fallbackLabel={c.title} sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw" className="w-full h-full object-cover object-top" />
               <span className="absolute top-3 left-3 px-3 py-1 rounded-full bg-white/90 text-jungle text-[10px] font-bold uppercase tracking-wider">{c.cat}</span>
             </div>
             <div className="p-5 flex flex-col flex-1">
@@ -61,7 +61,7 @@ export function CollectionsPreview({ collections }: { collections: Collection[] 
 /** Services page preview: starting prices. */
 export function ServicesPreview({ services }: { services: ServiceOffer[] }) {
   return (
-    <section className="py-16 bg-white border-y border-slate-200" aria-labelledby="home-services">
+    <section className="defer-render py-16 bg-white border-y border-slate-200" aria-labelledby="home-services">
       <div className="max-w-6xl mx-auto px-4 sm:px-6">
         <SectionHeading eyebrow="Transparent KES Pricing" title={<span id="home-services">Services & Starting Prices</span>}>
           No surprises: you see the price before we cut a single thread.
@@ -93,7 +93,7 @@ export function ServicesPreview({ services }: { services: ServiceOffer[] }) {
 /** Process page preview: the four steps, plus the measurement guide. */
 export function ProcessPreview() {
   return (
-    <section className="py-16 max-w-6xl mx-auto px-4 sm:px-6" aria-labelledby="home-process">
+    <section className="defer-render py-16 max-w-6xl mx-auto px-4 sm:px-6" aria-labelledby="home-process">
       <SectionHeading eyebrow="How We Craft" title={<span id="home-process">From Consultation to Collection</span>}>
         Four steps, about 14 days, and a suit that fits only you.
       </SectionHeading>
@@ -117,7 +117,7 @@ export function ProcessPreview() {
 /** Weddings page call to action. */
 export function WeddingsBand() {
   return (
-    <section className="bg-jungle-dark text-white" aria-labelledby="home-weddings">
+    <section className="defer-render bg-jungle-dark text-white" aria-labelledby="home-weddings">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 py-16 grid lg:grid-cols-2 gap-10 items-center">
         <div className="space-y-5">
           <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 text-[11px] font-bold uppercase tracking-[0.16em]">
@@ -155,7 +155,7 @@ export function WeddingsBand() {
 /** Fabric & style guide preview. */
 export function FabricsPreview() {
   return (
-    <section className="py-16 max-w-6xl mx-auto px-4 sm:px-6" aria-labelledby="home-fabrics">
+    <section className="defer-render py-16 max-w-6xl mx-auto px-4 sm:px-6" aria-labelledby="home-fabrics">
       <div className="grid lg:grid-cols-5 gap-10 items-center">
         <div className="lg:col-span-2 space-y-4">
           <div className="text-xs font-bold uppercase tracking-[0.2em] text-orangebrand">Fabric & Style Guide</div>
@@ -185,7 +185,7 @@ export function FabricsPreview() {
 /** Track page call to action: a plain form, so it works before any script loads. */
 export function TrackBand() {
   return (
-    <section className="bg-orangebrand-soft border-y border-orangebrand/20" aria-labelledby="home-track">
+    <section className="defer-render bg-orangebrand-soft border-y border-orangebrand/20" aria-labelledby="home-track">
       <div className="max-w-5xl mx-auto px-4 sm:px-6 py-12 grid md:grid-cols-2 gap-6 items-center">
         <div>
           <h2 id="home-track" className="text-2xl sm:text-3xl font-bold text-ink">Already ordered? Track your suit.</h2>
@@ -213,7 +213,7 @@ export function TrackBand() {
 /** Testimonials + the important facts every customer asks about (FAQ page). */
 export function TrustAndFacts({ testimonials }: { testimonials: Testimonial[] }) {
   return (
-    <section className="py-16 bg-white border-y border-slate-200" aria-labelledby="home-faq">
+    <section className="defer-render py-16 bg-white border-y border-slate-200" aria-labelledby="home-faq">
       <div className="max-w-7xl mx-auto px-4 sm:px-6">
         <SectionHeading eyebrow="Testimonials & FAQ" title={<span id="home-faq">Trusted Across the Highlands</span>} />
         <div className="grid md:grid-cols-3 gap-6">
@@ -250,7 +250,7 @@ export function TrustAndFacts({ testimonials }: { testimonials: Testimonial[] })
 /** Style journal preview. */
 export function JournalPreview({ articles }: { articles: JournalArticle[] }) {
   return (
-    <section className="py-16 max-w-7xl mx-auto px-4 sm:px-6" aria-labelledby="home-journal">
+    <section className="defer-render py-16 max-w-7xl mx-auto px-4 sm:px-6" aria-labelledby="home-journal">
       <div className="flex flex-wrap items-end justify-between gap-4 mb-8">
         <div>
           <div className="text-xs font-bold uppercase tracking-[0.2em] text-orangebrand mb-2">Style Journal</div>
@@ -262,7 +262,7 @@ export function JournalPreview({ articles }: { articles: JournalArticle[] }) {
         {articles.slice(0, 3).map((a) => (
           <Link key={a.id} href="/journal" className="group bg-white border border-slate-200 rounded-3xl overflow-hidden soft-card-shadow flex flex-col hover:border-jungle/30 transition">
             <div className="h-48 bg-jungle overflow-hidden">
-              <SafeImage src={a.img} alt={a.title} fallbackLabel={a.cat} className="w-full h-full object-cover" />
+              <SafeImage src={a.img} alt={a.title} fallbackLabel={a.cat} sizes="(min-width: 768px) 33vw, 100vw" className="w-full h-full object-cover" />
             </div>
             <div className="p-5 flex-1 flex flex-col">
               <div className="text-[10px] font-bold uppercase tracking-wider text-orangebrand">
@@ -284,7 +284,7 @@ export function JournalPreview({ articles }: { articles: JournalArticle[] }) {
 /** About + visit us: who we are, where we are, when we are open. */
 export function AboutAndVisit({ contact }: { contact: ContactContent }) {
   return (
-    <section className="pb-16 max-w-7xl mx-auto px-4 sm:px-6" aria-labelledby="home-visit">
+    <section className="defer-render pb-16 max-w-7xl mx-auto px-4 sm:px-6" aria-labelledby="home-visit">
       <div className="grid lg:grid-cols-2 gap-6">
         <div className="rounded-3xl bg-white border border-slate-200 p-8 soft-card-shadow flex flex-col">
           <div className="text-xs font-bold uppercase tracking-[0.2em] text-orangebrand mb-2">About Us</div>
@@ -344,7 +344,7 @@ export function AboutAndVisit({ contact }: { contact: ContactContent }) {
 /** Final call to action at the bottom of the homepage. */
 export function FinalCta() {
   return (
-    <section className="bg-white border-t border-slate-200" aria-labelledby="home-final">
+    <section className="defer-render bg-white border-t border-slate-200" aria-labelledby="home-final">
       <div className="max-w-4xl mx-auto px-4 sm:px-6 py-16 text-center">
         <Sparkles className="w-8 h-8 text-orangebrand mx-auto mb-3" aria-hidden />
         <h2 id="home-final" className="text-3xl sm:text-4xl font-bold text-jungle">Ready for a suit made only for you?</h2>

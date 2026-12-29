@@ -5,7 +5,7 @@ import { AlertTriangle, CloudOff, RefreshCw, Trash2, X } from 'lucide-react';
 import { refreshLoadedRemote } from '@/shared/lib/remote';
 import { discardOp, myOps, outboxStore, retryOp, type OutboxOp } from '@/shared/lib/outbox';
 import { useStore } from '@/shared/lib/use-store';
-import { startSync, syncNow, syncStore } from '../services/sync.service';
+import { loadEngine, syncNow, syncStore, watchConnection } from '../services/sync-state';
 
 const timeOf = (ms: number) => new Date(ms).toLocaleString('en-GB', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
 
@@ -21,8 +21,16 @@ export function SyncStatus() {
   const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
-    startSync();
+    watchConnection();
     setMounted(true);
+    // The engine (with Supabase) is only needed in signed-in areas, or when something is
+    // waiting to be sent. Public pages skip it, which keeps them small and fast.
+    const path = window.location.pathname;
+    if (path.startsWith('/dashboard') || path.startsWith('/account') || myOps().length > 0) void loadEngine();
+    // Something queued later on this page (e.g. a booking made offline): start it then.
+    return outboxStore.subscribe(() => {
+      if (myOps().length > 0) void loadEngine();
+    });
   }, []);
 
   if (!mounted) return null;

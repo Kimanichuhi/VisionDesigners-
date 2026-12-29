@@ -44,6 +44,13 @@
   }
 }
 
+/* Below-the-fold sections: the browser skips laying out and painting them until they are near
+   the screen, so long pages become usable sooner on slower phones. */
+@utility defer-render {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 720px;
+}
+
 @utility soft-card-shadow {
   box-shadow: 0 10px 30px -12px rgba(15, 76, 58, 0.12);
 }

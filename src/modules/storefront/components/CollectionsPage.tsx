@@ -27,10 +27,10 @@ export function CollectionsPage({ collections }: { collections: Collection[] }) 
       </div>
 
       <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 mb-14">
-        {list.map((item) => (
+        {list.map((item, i) => (
           <div key={item.id} className="bg-white border border-slate-200 rounded-3xl overflow-hidden soft-card-shadow flex flex-col">
             <div className="h-64 bg-jungle overflow-hidden">
-              <SafeImage src={item.img} alt={item.title} fallbackLabel={item.title} className="w-full h-full object-cover object-top" />
+              <SafeImage src={item.img} alt={item.title} fallbackLabel={item.title} sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw" priority={i === 0} className="w-full h-full object-cover object-top" />
             </div>
             <div className="p-5 flex-1 flex flex-col">
               <span className="text-[10px] font-bold uppercase text-orangebrand">{item.cat}</span>

@@ -13,7 +13,8 @@ import './globals.css';
 const josefin = Josefin_Sans({
   subsets: ['latin'],
   weight: ['300', '400', '500', '600', '700'],
-  style: ['normal', 'italic'],
+  // Italic is used in one place; the browser slants the regular face there (saves a font download).
+  style: ['normal'],
   variable: '--font-josefin',
   display: 'swap',
 });

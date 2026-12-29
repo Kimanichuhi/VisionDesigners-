@@ -55,7 +55,8 @@ export function HomePage({ content }: { content: SiteContent }) {
               src="https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=900&q=80"
               alt="African gentleman in bespoke tailored suit"
               fallbackLabel="Signature Bespoke"
-              loading="eager"
+              priority
+              sizes="(min-width: 1024px) 560px, 100vw"
               className="w-full h-full object-cover object-top"
             />
             <span className="absolute top-4 right-4 px-3 py-1 rounded-full bg-black/50 text-white/90 text-[10px] font-semibold backdrop-blur">Ol Kalou Atelier Lookbook</span>

@@ -19,7 +19,7 @@ export function JournalPage({ articles }: { articles: JournalArticle[] }) {
         {articles.map((a) => (
           <article key={a.id} className="bg-white border border-slate-200 rounded-3xl overflow-hidden soft-card-shadow flex flex-col">
             <div className="h-48 bg-jungle overflow-hidden">
-              <SafeImage src={a.img} alt={a.title} fallbackLabel="Journal" className="w-full h-full object-cover object-top" />
+              <SafeImage src={a.img} alt={a.title} fallbackLabel="Journal" sizes="(min-width: 768px) 33vw, 100vw" className="w-full h-full object-cover object-top" />
             </div>
             <div className="p-6 flex-1 flex flex-col">
               <div className="text-[10px] font-bold uppercase text-orangebrand mb-1">

@@ -3,7 +3,7 @@
 import { useEffect, useState, type FormEvent } from 'react';
 import { todayIso } from '@/shared/lib/format';
 import { showToast } from '@/shared/lib/toast';
-import { createBooking, fetchFullSlots } from '../services/bookings.service';
+import { createBooking, fetchFullSlots } from '../services/booking-form';
 
 const field = 'w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:border-jungle focus:outline-none';
 const label = 'block text-xs font-bold text-ink mb-1';

@@ -6,6 +6,8 @@ export async function proxy(request: NextRequest) {
 }
 
 export const config = {
-  // Everything except static files, images and the service worker / manifest.
-  matcher: ['/((?!_next/static|_next/image|icons/|images/|favicon.ico|sw.js|manifest.json|.*\\.(?:svg|png|jpg|jpeg|gif|webp)$).*)'],
+  // Only where the server reads the login: signed-in areas, sign-in pages and the API.
+  // Public pages are pre-built and the browser keeps its own login fresh, so skipping them
+  // lets those pages come straight from the CDN (faster, and no work on every page view).
+  matcher: ['/dashboard/:path*', '/account/:path*', '/login', '/reset-password', '/auth/:path*', '/api/:path*'],
 };
