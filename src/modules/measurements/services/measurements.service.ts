@@ -1,4 +1,6 @@
+import { notifyOrderStage, NOTIFY_STAGES } from '@/modules/notifications';
 import { VD_LOGO_DARK_SVG } from '@/shared/components/VdLogo';
+import { showToast } from '@/shared/lib/toast';
 import { escapeHtml, fmtKES } from '@/shared/lib/format';
 import { errorMessage, logger } from '@/shared/lib/logger';
 import { printHtml } from '@/shared/lib/print';
@@ -130,4 +132,15 @@ export function printMeasurementSheet(c: ClientRecord, unit: Unit): void {
     </div>
     <p><strong>Order:</strong> ${escapeHtml(c.order)} | <strong>Status:</strong> ${escapeHtml(c.status)} | <strong>Total:</strong> ${fmtKES(c.total)} | <strong>Paid:</strong> ${fmtKES(c.paid)}</p>
     <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:16px;">${cells}</div>`);
+}
+
+/**
+ * After an order changes stage: if it is one the customer should hear about (fitting ready,
+ * ready for pickup), text them and tell staff whether it went out.
+ */
+export async function announceStageChange(orderId: string, before: OrderStage | undefined, after: OrderStage): Promise<void> {
+  if (before === after || !(NOTIFY_STAGES as readonly string[]).includes(after)) return;
+  const r = await notifyOrderStage(orderId);
+  if (r.sent) showToast(r.message);
+  else if (!/Already told|No message/.test(r.message)) showToast(`Customer not texted: ${r.message}`);
 }

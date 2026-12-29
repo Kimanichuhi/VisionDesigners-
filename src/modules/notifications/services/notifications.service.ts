@@ -2,9 +2,12 @@
  * WhatsApp / SMS wrapper. Sending FAILS SILENTLY: every function resolves to a Result and
  * never throws, so a provider outage can never break a booking, a payment or a page.
  *
- * Delivery goes through one webhook (NOTIFICATIONS_WEBHOOK_URL, server-only) that receives
- * { channel, to, message } and forwards it to your provider (Africa's Talking, Twilio,
- * WhatsApp Cloud API...). Without it, sends are skipped and logged.
+ * Two ways to deliver (server-only settings):
+ *  1. NOTIFICATIONS_WEBHOOK_URL: receives { channel, to, message } and forwards it to any
+ *     provider (WhatsApp Cloud API, Twilio...). Used first when set.
+ *  2. Africa's Talking SMS: AFRICASTALKING_USERNAME + AFRICASTALKING_API_KEY (optional
+ *     AFRICASTALKING_SENDER_ID). WhatsApp messages go out as SMS this way.
+ * With neither, sends are skipped and logged.
  */
 import { isEnabled } from '@/shared/config/features';
 import { errorMessage, logger } from '@/shared/lib/logger';
@@ -22,12 +25,46 @@ export function whatsappUrl(phone: string, text?: string): string {
   return text ? `${base}?text=${encodeURIComponent(text)}` : base;
 }
 
+const africasTalkingReady = () => !!(process.env.AFRICASTALKING_USERNAME && process.env.AFRICASTALKING_API_KEY);
+
+/** Can the server send messages at all? */
+export function notificationsConfigured(): boolean {
+  return isEnabled('notifications') && (!!process.env.NOTIFICATIONS_WEBHOOK_URL || africasTalkingReady());
+}
+
+async function sendViaAfricasTalking(to: string, message: string): Promise<Result<void>> {
+  const username = process.env.AFRICASTALKING_USERNAME!;
+  const host = username === 'sandbox' ? 'https://api.sandbox.africastalking.com' : 'https://api.africastalking.com';
+  const form = new URLSearchParams({ username, to: `+${toInternationalDigits(to)}`, message });
+  if (process.env.AFRICASTALKING_SENDER_ID) form.set('from', process.env.AFRICASTALKING_SENDER_ID);
+  try {
+    const res = await fetch(`${host}/version1/messaging`, {
+      method: 'POST',
+      headers: { apiKey: process.env.AFRICASTALKING_API_KEY!, Accept: 'application/json', 'Content-Type': 'application/x-www-form-urlencoded' },
+      body: form,
+      signal: AbortSignal.timeout(10_000),
+    });
+    const body = (await res.json().catch(() => null)) as { SMSMessageData?: { Recipients?: { status?: string }[] } } | null;
+    const status = body?.SMSMessageData?.Recipients?.[0]?.status;
+    if (!res.ok || (status && status !== 'Success')) {
+      logger.warn('notifications', `Africa's Talking: HTTP ${res.status} ${status ?? ''}`);
+      return fail('The SMS could not be sent.');
+    }
+    return ok(undefined);
+  } catch (error) {
+    logger.warn('notifications', `Africa's Talking send failed: ${errorMessage(error)}`);
+    return fail('The SMS could not be sent.');
+  }
+}
+
 export async function sendMessage(channel: NotificationChannel, to: string, message: string): Promise<Result<void>> {
   if (!isEnabled('notifications')) return fail('Notifications are switched off.');
+  if (toInternationalDigits(to).length < 11) return fail('No valid phone number.');
   const url = process.env.NOTIFICATIONS_WEBHOOK_URL;
   if (!url) {
-    logger.info('notifications', `Skipped ${channel} message: NOTIFICATIONS_WEBHOOK_URL is not set.`);
-    return fail('Notifications are not configured.');
+    if (africasTalkingReady()) return sendViaAfricasTalking(to, message);
+    logger.info('notifications', `Skipped ${channel} message: no SMS/WhatsApp provider is set up.`);
+    return fail('Messages are not set up yet.');
   }
   try {
     const payload: OutgoingMessage = { channel, to: toInternationalDigits(to), message };

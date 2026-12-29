@@ -4,7 +4,7 @@ import { useState, type FormEvent } from 'react';
 import { X } from 'lucide-react';
 import { Modal } from '@/shared/components/ui/Modal';
 import { showToast } from '@/shared/lib/toast';
-import { saveClient } from '../services/measurements.service';
+import { announceStageChange, saveClient } from '../services/measurements.service';
 import { MEASUREMENT_FIELDS, ORDER_STAGES, type ClientRecord, type Measurements, type OrderStage } from '../types';
 
 interface ClientFormModalProps {
@@ -70,6 +70,7 @@ function ClientForm({ client, onClose }: { client: ClientRecord | null; onClose:
       return;
     }
     showToast(`Saved ${result.data.name}'s record.`);
+    void announceStageChange(result.data.id, client?.status, result.data.status);
     onClose();
   };
 

@@ -21,6 +21,13 @@ declare namespace NodeJS {
     readonly SUPABASE_SERVICE_ROLE_KEY?: string;
     readonly NOTIFICATIONS_WEBHOOK_URL?: string;
     readonly SHOP_NOTIFY_PHONE?: string;
+    /** Africa's Talking SMS (username 'sandbox' for testing). */
+    readonly AFRICASTALKING_USERNAME?: string;
+    readonly AFRICASTALKING_API_KEY?: string;
+    /** Approved sender name, e.g. VISIONDSGN (optional). */
+    readonly AFRICASTALKING_SENDER_ID?: string;
+    /** Vercel Cron sends it as "Authorization: Bearer <CRON_SECRET>". */
+    readonly CRON_SECRET?: string;
     readonly MPESA_CALLBACK_TOKEN?: string;
     /** 'production' for real money; anything else uses the Daraja sandbox. */
     readonly MPESA_ENV?: string;

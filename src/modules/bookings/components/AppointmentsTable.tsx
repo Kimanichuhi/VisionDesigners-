@@ -1,5 +1,6 @@
 'use client';
 
+import { notifyBookingConfirmed } from '@/modules/notifications';
 import { RemoteGate } from '@/shared/components/ui/RemoteGate';
 import { fmtShortDate } from '@/shared/lib/format';
 import { showToast } from '@/shared/lib/toast';
@@ -10,7 +11,12 @@ import { BookingStatusBadge } from './BookingStatusBadge';
 
 const advance = async (b: Booking) => {
   const r = await advanceBookingStatus(b);
-  if (!r.ok) showToast(r.error);
+  if (!r.ok) return showToast(r.error);
+  if (b.status === 'Pending') {
+    // Just confirmed: let the customer know by SMS (if messages are set up).
+    const n = await notifyBookingConfirmed(b.id);
+    showToast(n.sent ? n.message : `${b.id} confirmed. Customer not texted: ${n.message}`);
+  }
 };
 
 /** Dashboard Appointments tab. */
