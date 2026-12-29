@@ -15,6 +15,10 @@ export type FeatureName =
   | 'expenses'
   | 'team'
   | 'customers'
+  | 'reports'
+  | 'website'
+  | 'weddings'
+  | 'workshop'
   | 'notifications'
   | 'pwa';
 

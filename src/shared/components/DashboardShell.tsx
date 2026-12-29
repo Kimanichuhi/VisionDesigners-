@@ -4,7 +4,11 @@ import type { ReactNode } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import {
+  BarChart3,
   CalendarDays,
+  ClipboardList,
+  Globe,
+  Heart,
   Contact,
   Inbox,
   LayoutDashboard,
@@ -31,6 +35,10 @@ const ICONS = {
   enquiries: Inbox,
   expenses: Receipt,
   team: UsersRound,
+  reports: BarChart3,
+  website: Globe,
+  weddings: Heart,
+  workshop: ClipboardList,
 } satisfies Record<string, LucideIcon>;
 
 export interface DashboardNavItem {

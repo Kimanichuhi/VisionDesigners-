@@ -3,8 +3,6 @@ export {
   isMpesaCode,
   parseStkCallback,
   paymentTotals,
-  printReceipt,
-  receiptHtml,
   receivedPaymentsRemote,
   recordMpesaPayment,
 } from './services/payments.service';

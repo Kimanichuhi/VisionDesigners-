@@ -23,6 +23,13 @@ interface ClientRow {
   due: string | null;
   status: OrderStage;
   measurements: Measurements | null;
+  created_at?: string;
+  wedding_id?: string | null;
+  wedding_role?: string;
+  assigned_to?: string;
+  fabric_code?: string | null;
+  fabric_meters?: number | string;
+  fabric_deducted_at?: string | null;
 }
 
 const fromRow = (r: ClientRow): ClientRecord => ({
@@ -36,6 +43,13 @@ const fromRow = (r: ClientRow): ClientRecord => ({
   due: r.due ?? '',
   status: r.status,
   measurements: r.measurements ?? {},
+  createdAt: r.created_at,
+  weddingId: r.wedding_id ?? null,
+  weddingRole: r.wedding_role ?? '',
+  assignedTo: r.assigned_to ?? '',
+  fabricCode: r.fabric_code ?? null,
+  fabricMeters: Number(r.fabric_meters ?? 0),
+  fabricDeductedAt: r.fabric_deducted_at ?? null,
 });
 
 async function loadClients(): Promise<Result<ClientRecord[]>> {
@@ -85,6 +99,12 @@ export async function saveClient(input: ClientInput): Promise<Result<ClientRecor
     mpesa: (input.mpesa ?? '').trim().toUpperCase(),
     due: input.due || null,
     measurements: input.measurements,
+    // Newer columns: only sent when the form set them (keeps saving working on older databases).
+    ...(input.weddingId !== undefined && { wedding_id: input.weddingId || null }),
+    ...(input.weddingRole !== undefined && { wedding_role: input.weddingRole.trim().slice(0, 40) }),
+    ...(input.assignedTo !== undefined && { assigned_to: input.assignedTo.trim().slice(0, 60) }),
+    ...(input.fabricCode !== undefined && { fabric_code: input.fabricCode || null }),
+    ...(input.fabricMeters !== undefined && { fabric_meters: Math.max(0, Math.min(50, Number(input.fabricMeters) || 0)) }),
   };
 
   try {

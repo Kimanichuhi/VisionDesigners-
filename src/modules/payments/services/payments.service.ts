@@ -1,10 +1,6 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
 import { balanceOf, type ClientRecord } from '@/modules/measurements';
-import { VD_LOGO_DARK_SVG } from '@/shared/components/VdLogo';
-import type { ContactContent } from '@/modules/content';
-import { escapeHtml, fmtKES } from '@/shared/lib/format';
 import { logger } from '@/shared/lib/logger';
-import { printHtml } from '@/shared/lib/print';
 import { createRemoteCollection } from '@/shared/lib/remote';
 import { getSupabase } from '@/shared/lib/supabase/client';
 import { NOT_CONFIGURED } from '@/shared/lib/supabase/config';
@@ -24,32 +20,6 @@ export function paymentTotals(clients: ClientRecord[]): PaymentTotals {
 
 /** M-Pesa transaction codes are 10 letters/digits, e.g. SJL48K9M2P. */
 export const isMpesaCode = (code: string): boolean => /^[A-Z0-9]{10}$/.test(code.trim().toUpperCase());
-
-export function receiptHtml(c: ClientRecord, contact: Pick<ContactContent, 'phoneDisplay'>): string {
-  const bal = balanceOf(c);
-  return `
-    <div style="max-width:520px;margin:0 auto;border:2px solid #0F4C3A;border-radius:16px;padding:24px;">
-      <div style="display:flex;align-items:center;gap:12px;border-bottom:2px solid #E65100;padding-bottom:12px;margin-bottom:16px;">
-        <div style="width:44px;height:44px;">${VD_LOGO_DARK_SVG}</div>
-        <div>
-          <h2 style="margin:0;color:#0F4C3A;">VISION DESIGNERS</h2>
-          <div style="font-size:12px;">Official Payment Receipt • Ol Kalou, Nyandarua</div>
-        </div>
-      </div>
-      <p style="font-size:13px;"><strong>Order ID:</strong> ${escapeHtml(c.id)}<br><strong>Client:</strong> ${escapeHtml(c.name)} (${escapeHtml(c.phone)})<br><strong>Garment:</strong> ${escapeHtml(c.order)}<br><strong>Status:</strong> ${escapeHtml(c.status)}</p>
-      <div style="border-top:1px dashed #cbd5e1;border-bottom:1px dashed #cbd5e1;padding:12px 0;margin:12px 0;font-size:13px;">
-        <div style="display:flex;justify-content:space-between;"><span>Total Amount:</span><strong>${fmtKES(c.total)}</strong></div>
-        <div style="display:flex;justify-content:space-between;color:#0F4C3A;"><span>Deposit / Paid:</span><strong>${fmtKES(c.paid)}</strong></div>
-        <div style="display:flex;justify-content:space-between;color:#E65100;margin-top:6px;"><span>Balance Due:</span><strong>${fmtKES(bal)}</strong></div>
-        ${c.mpesa ? `<div style="margin-top:8px;font-size:12px;"><strong>M-Pesa Code:</strong> ${escapeHtml(c.mpesa)}</div>` : ''}
-      </div>
-      <p style="font-size:11px;text-align:center;color:#475569;">Thank you for choosing Vision Designers • ${escapeHtml(contact.phoneDisplay)}</p>
-    </div>`;
-}
-
-export function printReceipt(c: ClientRecord, contact: Pick<ContactContent, 'phoneDisplay'>): void {
-  printHtml(receiptHtml(c, contact));
-}
 
 /**
  * Parse a Daraja STK Push callback:

@@ -24,6 +24,17 @@ export interface ClientRecord {
   due?: string;
   status: OrderStage;
   measurements: Measurements;
+  /** ISO timestamp the order was created. */
+  createdAt?: string;
+  /** Wedding group order this belongs to (WD-101), and the person's role in it. */
+  weddingId?: string | null;
+  weddingRole?: string;
+  /** Workshop: who is making it, and the fabric roll + metres it uses. */
+  assignedTo?: string;
+  fabricCode?: string | null;
+  fabricMeters?: number;
+  /** Set once the fabric has been taken off the stock. */
+  fabricDeductedAt?: string | null;
 }
 
-export type ClientInput = Omit<ClientRecord, 'id'> & { id?: string };
+export type ClientInput = Omit<ClientRecord, 'id' | 'createdAt' | 'fabricDeductedAt'> & { id?: string };

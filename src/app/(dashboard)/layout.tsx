@@ -25,6 +25,7 @@ const NAV: DashboardNavItem[] = [
   { href: '/dashboard/alterations', label: 'Alterations', icon: 'alterations', description: 'Repair and adjustment tickets.' },
   { href: '/dashboard/inventory', label: 'Fabric inventory', icon: 'inventory', description: 'Fabric rolls in stock, by the meter.' },
   { href: '/dashboard/payments', label: 'Payments', icon: 'payments', description: 'Balances, receipts and M-Pesa payments.' },
+  { href: '/dashboard/reports', label: 'Reports', icon: 'reports', description: 'Profit, best sellers and busiest months.' },
   { href: '/dashboard/expenses', label: 'Expenses', icon: 'expenses', description: 'Money going out: fabric, rent, wages and more.' },
   { href: '/dashboard/team', label: 'Team', icon: 'team', description: 'Who can open this dashboard.' },
 ];
