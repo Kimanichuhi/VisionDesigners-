@@ -4,6 +4,7 @@ import type { ReactNode } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import {
+  ArrowUpRight,
   BarChart3,
   CalendarDays,
   ClipboardList,
@@ -126,7 +127,18 @@ export function DashboardShell({ nav, user, actions, children }: DashboardShellP
                 <p className="hidden sm:block text-xs text-slateink truncate">{current.description}</p>
               </div>
             </div>
-            <div className="flex items-center gap-2 shrink-0">{actions}</div>
+            <div className="flex items-center gap-2 shrink-0">
+              <Link
+                href="/"
+                className="inline-flex items-center gap-1.5 px-3 sm:px-4 py-2 rounded-full border border-slate-200 bg-white text-xs font-semibold text-jungle hover:border-jungle hover:bg-jungle-soft transition"
+                title="Go to the public website"
+              >
+                <ArrowUpRight className="w-3.5 h-3.5" aria-hidden />
+                <span className="hidden sm:inline">View website</span>
+                <span className="sm:hidden">Website</span>
+              </Link>
+              {actions}
+            </div>
           </div>
 
           {/* mobile / tablet tabs */}
