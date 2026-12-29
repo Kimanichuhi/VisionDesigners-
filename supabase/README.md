@@ -16,6 +16,9 @@ oldest first, in a fresh query each time:
    Expenses, and the Team tab's "Make staff" button.
 4. `20261230000000_customer_accounts.sql`: the Customers tab (who has signed up, last
    sign-in, and their bookings, messages and orders).
+5. `20261231000000_growth_features.sql`: editable website content and photo uploads,
+   appointment time slots, customer phone numbers and the My orders portal, payment
+   history and receipts, M-Pesa Pay now, text reminders, weddings and the workshop board.
 
 (Or with the CLI: `npx supabase login`, `npx supabase link --project-ref <ref>`, `npx supabase db push`.)
 
