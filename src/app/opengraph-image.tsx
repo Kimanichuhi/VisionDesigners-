@@ -22,7 +22,7 @@ export default function Image() {
         </div>
         <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
           <div style={{ fontSize: 68, fontWeight: 700, lineHeight: 1.1 }}>Bespoke suits, hand-drafted from your measurements.</div>
-          <div style={{ fontSize: 30, color: 'rgba(255,255,255,0.8)' }}>Weddings & groomsmen · Executive · Evening · From KES 18,500</div>
+          <div style={{ fontSize: 30, color: 'rgba(255,255,255,0.8)' }}>Weddings & groomsmen · Executive · Evening · From KES 6,500</div>
         </div>
         <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 26, color: 'rgba(255,255,255,0.75)' }}>
           <span>Ol Kalou Town, Nyandarua County, Kenya</span>

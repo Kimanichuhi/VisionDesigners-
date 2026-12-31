@@ -23,9 +23,9 @@ export const DEFAULT_CONTACT: ContactContent = {
 };
 
 export const DEFAULT_SERVICES: ServiceOffer[] = [
-  { tag: 'Executive', title: '2-Piece Bespoke Suit', price: 18500, summary: 'Super 120s wool, notch or peak lapel, 1 basted fitting.', bullets: ['Full 22+ point body measurement', 'Super 120s breathable wool blend', 'Choice of notch or peak lapel', '1 basted fitting + final press'], popular: false },
-  { tag: 'Most Popular', title: '3-Piece Ceremonial Suit', price: 26000, summary: 'Jacket, waistcoat & trousers in Super 150s wool or velvet, 2 fittings.', bullets: ['Jacket, tailored waistcoat & trousers', 'Super 150s Italian wool or velvet', 'Custom monogram & satin lining', '2 fittings + garment travel bag'], popular: true },
-  { tag: 'Refinement', title: 'Alterations & Repairs', price: 800, summary: 'Hemming, tapering, sleeve and waist adjustments. Express 48 hours.', bullets: ['Trouser hemming & tapering', 'Jacket waist suppression', 'Sleeve length adjustment', 'Express 48-hour turnaround'], popular: false },
+  { tag: 'Executive', title: '2-Piece Bespoke Suit', price: 6500, summary: 'Super 120s wool, notch or peak lapel, 1 basted fitting.', bullets: ['Full 22+ point body measurement', 'Super 120s breathable wool blend', 'Choice of notch or peak lapel', '1 basted fitting + final press'], popular: false },
+  { tag: 'Most Popular', title: '3-Piece Ceremonial Suit', price: 8000, summary: 'Jacket, waistcoat & trousers, 2 fittings. KES 8,000 – 12,000 depending on fabric.', bullets: ['Jacket, tailored waistcoat & trousers', 'Super 150s Italian wool or velvet', 'Custom monogram & satin lining', '2 fittings + garment travel bag'], popular: true },
+  { tag: 'Refinement', title: 'Alterations & Repairs', price: 300, summary: 'Hemming, tapering, sleeve and waist adjustments. Express 48 hours.', bullets: ['Trouser hemming & tapering', 'Jacket waist suppression', 'Sleeve length adjustment', 'Express 48-hour turnaround'], popular: false },
 ];
 
 export const DEFAULT_BOOKING: BookingSettings = {
@@ -36,9 +36,9 @@ export const DEFAULT_BOOKING: BookingSettings = {
 export const DEFAULT_WORKSHOP: WorkshopSettings = { tailors: [] };
 
 export const DEFAULT_COLLECTIONS: Collection[] = [
-  { id: 'c1', cat: 'Executive', title: 'Highland Boardroom', price: 18500, img: dummy('vd-c1'), desc: 'Sharp two-piece Super 120s worsted wool tailored for authority.' },
-  { id: 'c2', cat: 'Weddings', title: 'Nyandarua Royal Groom', price: 28000, img: dummy('vd-c2'), desc: 'Three-piece peak-lapel silhouette crafted for unforgettable vows.' },
-  { id: 'c3', cat: 'Evening', title: 'Emerald Velvet Tuxedo', price: 32000, img: dummy('vd-c3'), desc: 'Shawl-lapel velvet dinner jacket finished with satin trim.' },
+  { id: 'c1', cat: 'Executive', title: 'Highland Boardroom', price: 6500, img: dummy('vd-c1'), desc: 'Sharp two-piece Super 120s worsted wool tailored for authority.' },
+  { id: 'c2', cat: 'Weddings', title: 'Nyandarua Royal Groom', price: 9500, img: dummy('vd-c2'), desc: 'Three-piece peak-lapel silhouette crafted for unforgettable vows.' },
+  { id: 'c3', cat: 'Evening', title: 'Emerald Velvet Tuxedo', price: 12000, img: dummy('vd-c3'), desc: 'Shawl-lapel velvet dinner jacket finished with satin trim.' },
 ];
 
 export const DEFAULT_JOURNAL: JournalArticle[] = [
@@ -61,16 +61,16 @@ export const DEFAULT_FAQS: GuideItem[] = [
 ];
 
 export const DEFAULT_GALLERY: GalleryDesign[] = [
-  { code: 'VD-G01', cat: 'Weddings & Grooms', title: 'Ivory Peak Groom', price: 29500, fabric: 'Super 150s Wool', notes: 'Satin peak lapel, double vent, contrast jetted pockets.', img: dummy('vd-g01') },
-  { code: 'VD-G02', cat: 'Weddings & Grooms', title: 'Forest Emerald Trio', price: 27500, fabric: 'Highland Worsted', notes: 'Jungle green 3-piece with double-breasted waistcoat.', img: dummy('vd-g02') },
-  { code: 'VD-G03', cat: 'Executive & Boardroom', title: 'Obsidian Director', price: 19500, fabric: 'Super 120s Wool', notes: 'Clean notch lapel with structured shoulder drape.', img: dummy('vd-g03') },
-  { code: 'VD-G04', cat: 'Executive & Boardroom', title: 'Charcoal Pinstripe', price: 21000, fabric: 'Chalkstripe Wool', notes: 'Classic banker stripe for boardroom presence.', img: dummy('vd-g04') },
-  { code: 'VD-G05', cat: 'Double-Breasted', title: 'Sovereign 6x2 Navy', price: 24500, fabric: 'Mohair Blend', notes: 'Bold 6-button front with sweeping peak lapels.', img: dummy('vd-g05') },
-  { code: 'VD-G06', cat: 'Double-Breasted', title: 'Espresso Heritage DB', price: 25000, fabric: 'Italian Flannel', notes: 'Warm brown flannel ideal for Ol Kalou evenings.', img: dummy('vd-g06') },
-  { code: 'VD-G07', cat: 'Tuxedos & Black Tie', title: 'Midnight Shawl Tux', price: 31000, fabric: 'Barathea Wool', notes: 'Silk shawl collar with satin-striped trousers.', img: dummy('vd-g07') },
-  { code: 'VD-G08', cat: 'Tuxedos & Black Tie', title: 'Ruby Velvet Gala', price: 33500, fabric: 'Cotton Velvet', notes: 'Statement dinner jacket paired with black wool trousers.', img: dummy('vd-g08') },
-  { code: 'VD-G09', cat: 'Modern Casual & Linen', title: 'Savannah Sand Linen', price: 17500, fabric: 'Pure Irish Linen', notes: 'Unstructured half-lined blazer for garden events.', img: dummy('vd-g09') },
-  { code: 'VD-G10', cat: 'Modern Casual & Linen', title: 'Olive Weekend Blazer', price: 16500, fabric: 'Cotton-Linen', notes: 'Patch pockets and horn buttons for smart casual wear.', img: dummy('vd-g10') },
-  { code: 'VD-G11', cat: 'African Fusion / Nehru', title: 'Mandarin Heritage', price: 22500, fabric: 'Wool & Ankara Trim', notes: 'Stand-up Nehru collar with subtle inner kitenge lining.', img: dummy('vd-g11') },
-  { code: 'VD-G12', cat: 'African Fusion / Nehru', title: 'Rift Valley Kaunda', price: 20500, fabric: 'Premium Gabardine', notes: 'Modern tailored East African ceremonial silhouette.', img: dummy('vd-g12') },
+  { code: 'VD-G01', cat: 'Weddings & Grooms', title: 'Ivory Peak Groom', price: 11000, fabric: 'Super 150s Wool', notes: 'Satin peak lapel, double vent, contrast jetted pockets.', img: dummy('vd-g01') },
+  { code: 'VD-G02', cat: 'Weddings & Grooms', title: 'Forest Emerald Trio', price: 10000, fabric: 'Highland Worsted', notes: 'Jungle green 3-piece with double-breasted waistcoat.', img: dummy('vd-g02') },
+  { code: 'VD-G03', cat: 'Executive & Boardroom', title: 'Obsidian Director', price: 6500, fabric: 'Super 120s Wool', notes: 'Clean notch lapel with structured shoulder drape.', img: dummy('vd-g03') },
+  { code: 'VD-G04', cat: 'Executive & Boardroom', title: 'Charcoal Pinstripe', price: 7000, fabric: 'Chalkstripe Wool', notes: 'Classic banker stripe for boardroom presence.', img: dummy('vd-g04') },
+  { code: 'VD-G05', cat: 'Double-Breasted', title: 'Sovereign 6x2 Navy', price: 8500, fabric: 'Mohair Blend', notes: 'Bold 6-button front with sweeping peak lapels.', img: dummy('vd-g05') },
+  { code: 'VD-G06', cat: 'Double-Breasted', title: 'Espresso Heritage DB', price: 8500, fabric: 'Italian Flannel', notes: 'Warm brown flannel ideal for Ol Kalou evenings.', img: dummy('vd-g06') },
+  { code: 'VD-G07', cat: 'Tuxedos & Black Tie', title: 'Midnight Shawl Tux', price: 11500, fabric: 'Barathea Wool', notes: 'Silk shawl collar with satin-striped trousers.', img: dummy('vd-g07') },
+  { code: 'VD-G08', cat: 'Tuxedos & Black Tie', title: 'Ruby Velvet Gala', price: 12000, fabric: 'Cotton Velvet', notes: 'Statement dinner jacket paired with black wool trousers.', img: dummy('vd-g08') },
+  { code: 'VD-G09', cat: 'Modern Casual & Linen', title: 'Savannah Sand Linen', price: 5500, fabric: 'Pure Irish Linen', notes: 'Unstructured half-lined blazer for garden events.', img: dummy('vd-g09') },
+  { code: 'VD-G10', cat: 'Modern Casual & Linen', title: 'Olive Weekend Blazer', price: 5000, fabric: 'Cotton-Linen', notes: 'Patch pockets and horn buttons for smart casual wear.', img: dummy('vd-g10') },
+  { code: 'VD-G11', cat: 'African Fusion / Nehru', title: 'Mandarin Heritage', price: 7500, fabric: 'Wool & Ankara Trim', notes: 'Stand-up Nehru collar with subtle inner kitenge lining.', img: dummy('vd-g11') },
+  { code: 'VD-G12', cat: 'African Fusion / Nehru', title: 'Rift Valley Kaunda', price: 7000, fabric: 'Premium Gabardine', notes: 'Modern tailored East African ceremonial silhouette.', img: dummy('vd-g12') },
 ];

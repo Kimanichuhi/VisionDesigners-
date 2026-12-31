@@ -48,7 +48,7 @@ function ClientForm({ client, onClose, preset }: { client: ClientRecord | null; 
     name: client?.name ?? '',
     phone: client?.phone ?? '',
     order: client?.order ?? '',
-    total: String(base?.total ?? 18500),
+    total: String(base?.total ?? 8000),
     paid: String(client?.paid ?? 0),
     status: (client?.status ?? 'Measured') as OrderStage,
     mpesa: client?.mpesa ?? '',

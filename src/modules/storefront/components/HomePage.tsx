@@ -63,7 +63,7 @@ export function HomePage({ content }: { content: SiteContent }) {
             <div className="absolute bottom-4 left-4 right-4 bg-white/95 backdrop-blur rounded-2xl p-4 flex items-center justify-between gap-3">
               <div>
                 <div className="text-[10px] font-bold uppercase tracking-widest text-orangebrand">Ol Kalou Flagship</div>
-                <div className="text-sm font-bold text-jungle">Full Canvas Bespoke • From KES 18,500</div>
+                <div className="text-sm font-bold text-jungle">Full Canvas Bespoke • From KES 6,500</div>
               </div>
               <Link href={bookingHref('Bespoke Executive Suit')} className="px-4 py-2 rounded-full bg-jungle text-white text-[11px] font-bold uppercase tracking-wider shrink-0">Reserve</Link>
             </div>

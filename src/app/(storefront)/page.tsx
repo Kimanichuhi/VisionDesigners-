@@ -16,7 +16,7 @@ export default async function Page() {
     image: `${SITE.url}/opengraph-image`,
     telephone: telHref(c.phoneDisplay).replace('tel:', ''),
     email: c.email,
-    priceRange: 'KES 800 – KES 35,000',
+    priceRange: 'KES 300 – KES 12,000',
     address: {
       '@type': 'PostalAddress',
       streetAddress: c.addressLines[0],

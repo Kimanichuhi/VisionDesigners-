@@ -127,7 +127,7 @@ export function WeddingsBand() {
             Getting married? Dress the whole <span className="text-orangebrand">squad</span> in one matched fabric.
           </h2>
           <p className="text-sm text-white/80 leading-relaxed max-w-xl">
-            Classic groom packages from KES 28,000, a 15% group discount for 4 or more groomsmen, and custom quotes for the full bridal party. We plan it with you on a 12-week timeline.
+            Classic groom packages from KES 10,000, a 15% group discount for 4 or more groomsmen, and custom quotes for the full bridal party. We plan it with you on a 12-week timeline.
           </p>
           <div className="flex flex-wrap gap-3">
             <Link href={bookingHref('Groomsmen Squad Package')} className={BTN_ORANGE}>Book a Wedding Consultation</Link>
@@ -136,7 +136,7 @@ export function WeddingsBand() {
         </div>
         <ul className="grid sm:grid-cols-3 gap-4">
           {[
-            ['Classic Groom', 'KES 28,000', 'Suit, custom shirt, tie & pocket square'],
+            ['Classic Groom', 'KES 10,000', 'Suit, custom shirt, tie & pocket square'],
             ['Groomsmen (4+)', '15% off', 'Matched dye-lot & a group fitting day'],
             ['Bridal Party (8+)', 'Custom quote', 'Fathers, page boys & wedding-morning pressing'],
           ].map(([t, p, d]) => (

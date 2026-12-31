@@ -18,7 +18,7 @@ export function WeddingsPage() {
       <div className="grid md:grid-cols-3 gap-6 mb-10">
         <div className="bg-white border border-slate-200 rounded-3xl p-6 soft-card-shadow">
           <div className="text-xs font-bold uppercase text-orangebrand">Classic Groom</div>
-          <h3 className="text-xl font-bold text-jungle mt-1 mb-2">KES 28,000</h3>
+          <h3 className="text-xl font-bold text-jungle mt-1 mb-2">KES 10,000</h3>
           <p className="text-xs text-slateink mb-4">3-piece tuxedo or peak-lapel suit, custom white shirt, bow tie/necktie &amp; pocket square.</p>
           <Link href={bookingHref('Classic Groom Package')} className="inline-block px-5 py-2.5 rounded-full bg-jungle text-white text-xs font-bold uppercase">Reserve Groom</Link>
         </div>

@@ -269,7 +269,7 @@ function WeddingDetail({ wedding, members, onEdit }: { wedding: Wedding; members
       <ClientFormModal
         open={member !== null}
         client={member === 'new' ? null : member}
-        preset={{ weddingId: wedding.id, weddingRole: members.length === 0 ? 'Groom' : 'Groomsman', total: wedding.discountPct > 0 ? discounted(18500, wedding.discountPct) : undefined }}
+        preset={{ weddingId: wedding.id, weddingRole: members.length === 0 ? 'Groom' : 'Groomsman', total: wedding.discountPct > 0 ? discounted(10000, wedding.discountPct) : undefined }}
         onClose={() => setMember(null)}
       />
     </div>
