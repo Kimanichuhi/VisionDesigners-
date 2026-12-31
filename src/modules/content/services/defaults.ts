@@ -6,7 +6,9 @@ import type { GalleryDesign } from '@/modules/gallery';
 import type { Collection, GuideItem, JournalArticle, Testimonial } from '@/modules/storefront';
 import type { BookingSettings, ContactContent, ServiceOffer, WorkshopSettings } from '../types';
 
+// Photos and drawings show garments on tailor's dummies only: no people's faces anywhere on the site.
 const img = (id: string) => `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=700&q=80`;
+const dummy = (name: string) => `/images/designs/${name}.svg`;
 
 export const DEFAULT_CONTACT: ContactContent = {
   phoneDisplay: '+254 700 000 000',
@@ -34,15 +36,15 @@ export const DEFAULT_BOOKING: BookingSettings = {
 export const DEFAULT_WORKSHOP: WorkshopSettings = { tailors: [] };
 
 export const DEFAULT_COLLECTIONS: Collection[] = [
-  { id: 'c1', cat: 'Executive', title: 'Highland Boardroom', price: 18500, img: img('1507679799987-c73779587ccf'), desc: 'Sharp two-piece Super 120s worsted wool tailored for authority.' },
-  { id: 'c2', cat: 'Weddings', title: 'Nyandarua Royal Groom', price: 28000, img: img('1594938298603-c8148c4dae35'), desc: 'Three-piece peak-lapel silhouette crafted for unforgettable vows.' },
-  { id: 'c3', cat: 'Evening', title: 'Emerald Velvet Tuxedo', price: 32000, img: img('1500648767791-00dcc994a43e'), desc: 'Shawl-lapel velvet dinner jacket finished with satin trim.' },
+  { id: 'c1', cat: 'Executive', title: 'Highland Boardroom', price: 18500, img: dummy('vd-c1'), desc: 'Sharp two-piece Super 120s worsted wool tailored for authority.' },
+  { id: 'c2', cat: 'Weddings', title: 'Nyandarua Royal Groom', price: 28000, img: dummy('vd-c2'), desc: 'Three-piece peak-lapel silhouette crafted for unforgettable vows.' },
+  { id: 'c3', cat: 'Evening', title: 'Emerald Velvet Tuxedo', price: 32000, img: dummy('vd-c3'), desc: 'Shawl-lapel velvet dinner jacket finished with satin trim.' },
 ];
 
 export const DEFAULT_JOURNAL: JournalArticle[] = [
-  { id: 'j1', cat: 'Care Guide', date: 'Dec 2026', readTime: '4 min read', title: '5 Ways to Make Your Bespoke Suit Last a Decade', excerpt: 'Simple brushing, resting, and wooden-hanger habits that preserve wool drape.', img: img('1594938298603-c8148c4dae35'), body: ['Always rest your suit for 24 hours between wears so the wool fibers recover their natural shape.', 'Use a soft horsehair brush rather than frequent dry cleaning, which strips natural oils from fine wool.', 'Hang jackets on wide contoured wooden hangers to protect the hand-padded shoulders.'] },
-  { id: 'j2', cat: 'Weddings', date: 'Nov 2026', readTime: '5 min read', title: 'Choosing the Right Suit Color for Highland Weddings', excerpt: 'From jungle green to midnight navy, colors that photograph beautifully outdoors.', img: img('1507679799987-c73779587ccf'), body: ['Outdoor Nyandarua landscapes pair effortlessly with deep jungle green, warm ivory, and charcoal tones.', 'Always swatch fabrics in natural daylight before finalizing your dye lot.'] },
-  { id: 'j3', cat: 'Wardrobe', date: 'Oct 2026', readTime: '3 min read', title: 'The 3-Suit Executive Starter Rotation', excerpt: 'Cover 95% of business and formal events with just three versatile bespoke pieces.', img: img('1560250097-0b93528c311a'), body: ['Start with Midnight Navy, follow with Charcoal Grey, and finish with a bold Double-Breasted or textured Blazer.'] },
+  { id: 'j1', cat: 'Care Guide', date: 'Dec 2026', readTime: '4 min read', title: '5 Ways to Make Your Bespoke Suit Last a Decade', excerpt: 'Simple brushing, resting, and wooden-hanger habits that preserve wool drape.', img: img('1611937663641-5cef5189d71b'), body: ['Always rest your suit for 24 hours between wears so the wool fibers recover their natural shape.', 'Use a soft horsehair brush rather than frequent dry cleaning, which strips natural oils from fine wool.', 'Hang jackets on wide contoured wooden hangers to protect the hand-padded shoulders.'] },
+  { id: 'j2', cat: 'Weddings', date: 'Nov 2026', readTime: '5 min read', title: 'Choosing the Right Suit Color for Highland Weddings', excerpt: 'From jungle green to midnight navy, colors that photograph beautifully outdoors.', img: img('1600091166971-7f9faad6c1e2'), body: ['Outdoor Nyandarua landscapes pair effortlessly with deep jungle green, warm ivory, and charcoal tones.', 'Always swatch fabrics in natural daylight before finalizing your dye lot.'] },
+  { id: 'j3', cat: 'Wardrobe', date: 'Oct 2026', readTime: '3 min read', title: 'The 3-Suit Executive Starter Rotation', excerpt: 'Cover 95% of business and formal events with just three versatile bespoke pieces.', img: img('1580657018950-c7f7d6a6d990'), body: ['Start with Midnight Navy, follow with Charcoal Grey, and finish with a bold Double-Breasted or textured Blazer.'] },
 ];
 
 export const DEFAULT_TESTIMONIALS: Testimonial[] = [
@@ -59,16 +61,16 @@ export const DEFAULT_FAQS: GuideItem[] = [
 ];
 
 export const DEFAULT_GALLERY: GalleryDesign[] = [
-  { code: 'VD-G01', cat: 'Weddings & Grooms', title: 'Ivory Peak Groom', price: 29500, fabric: 'Super 150s Wool', notes: 'Satin peak lapel, double vent, contrast jetted pockets.', img: img('1507679799987-c73779587ccf') },
-  { code: 'VD-G02', cat: 'Weddings & Grooms', title: 'Forest Emerald Trio', price: 27500, fabric: 'Highland Worsted', notes: 'Jungle green 3-piece with double-breasted waistcoat.', img: img('1594938298603-c8148c4dae35') },
-  { code: 'VD-G03', cat: 'Executive & Boardroom', title: 'Obsidian Director', price: 19500, fabric: 'Super 120s Wool', notes: 'Clean notch lapel with structured shoulder drape.', img: img('1560250097-0b93528c311a') },
-  { code: 'VD-G04', cat: 'Executive & Boardroom', title: 'Charcoal Pinstripe', price: 21000, fabric: 'Chalkstripe Wool', notes: 'Classic banker stripe for boardroom presence.', img: img('1519085360753-af0119f7cbe7') },
-  { code: 'VD-G05', cat: 'Double-Breasted', title: 'Sovereign 6x2 Navy', price: 24500, fabric: 'Mohair Blend', notes: 'Bold 6-button front with sweeping peak lapels.', img: img('1507003211169-0a1dd7228f2d') },
-  { code: 'VD-G06', cat: 'Double-Breasted', title: 'Espresso Heritage DB', price: 25000, fabric: 'Italian Flannel', notes: 'Warm brown flannel ideal for Ol Kalou evenings.', img: img('1506794778202-cad84cf45f1d') },
-  { code: 'VD-G07', cat: 'Tuxedos & Black Tie', title: 'Midnight Shawl Tux', price: 31000, fabric: 'Barathea Wool', notes: 'Silk shawl collar with satin-striped trousers.', img: img('1500648767791-00dcc994a43e') },
-  { code: 'VD-G08', cat: 'Tuxedos & Black Tie', title: 'Ruby Velvet Gala', price: 33500, fabric: 'Cotton Velvet', notes: 'Statement dinner jacket paired with black wool trousers.', img: img('1531384441138-2736e62e0919') },
-  { code: 'VD-G09', cat: 'Modern Casual & Linen', title: 'Savannah Sand Linen', price: 17500, fabric: 'Pure Irish Linen', notes: 'Unstructured half-lined blazer for garden events.', img: img('1522529599102-193c0d76b5b6') },
-  { code: 'VD-G10', cat: 'Modern Casual & Linen', title: 'Olive Weekend Blazer', price: 16500, fabric: 'Cotton-Linen', notes: 'Patch pockets and horn buttons for smart casual wear.', img: img('1504257432389-52343af06ae3') },
-  { code: 'VD-G11', cat: 'African Fusion / Nehru', title: 'Mandarin Heritage', price: 22500, fabric: 'Wool & Ankara Trim', notes: 'Stand-up Nehru collar with subtle inner kitenge lining.', img: img('1501196354995-cbb51c65aaea') },
-  { code: 'VD-G12', cat: 'African Fusion / Nehru', title: 'Rift Valley Kaunda', price: 20500, fabric: 'Premium Gabardine', notes: 'Modern tailored East African ceremonial silhouette.', img: img('1539571696357-5a69c17a67c6') },
+  { code: 'VD-G01', cat: 'Weddings & Grooms', title: 'Ivory Peak Groom', price: 29500, fabric: 'Super 150s Wool', notes: 'Satin peak lapel, double vent, contrast jetted pockets.', img: dummy('vd-g01') },
+  { code: 'VD-G02', cat: 'Weddings & Grooms', title: 'Forest Emerald Trio', price: 27500, fabric: 'Highland Worsted', notes: 'Jungle green 3-piece with double-breasted waistcoat.', img: dummy('vd-g02') },
+  { code: 'VD-G03', cat: 'Executive & Boardroom', title: 'Obsidian Director', price: 19500, fabric: 'Super 120s Wool', notes: 'Clean notch lapel with structured shoulder drape.', img: dummy('vd-g03') },
+  { code: 'VD-G04', cat: 'Executive & Boardroom', title: 'Charcoal Pinstripe', price: 21000, fabric: 'Chalkstripe Wool', notes: 'Classic banker stripe for boardroom presence.', img: dummy('vd-g04') },
+  { code: 'VD-G05', cat: 'Double-Breasted', title: 'Sovereign 6x2 Navy', price: 24500, fabric: 'Mohair Blend', notes: 'Bold 6-button front with sweeping peak lapels.', img: dummy('vd-g05') },
+  { code: 'VD-G06', cat: 'Double-Breasted', title: 'Espresso Heritage DB', price: 25000, fabric: 'Italian Flannel', notes: 'Warm brown flannel ideal for Ol Kalou evenings.', img: dummy('vd-g06') },
+  { code: 'VD-G07', cat: 'Tuxedos & Black Tie', title: 'Midnight Shawl Tux', price: 31000, fabric: 'Barathea Wool', notes: 'Silk shawl collar with satin-striped trousers.', img: dummy('vd-g07') },
+  { code: 'VD-G08', cat: 'Tuxedos & Black Tie', title: 'Ruby Velvet Gala', price: 33500, fabric: 'Cotton Velvet', notes: 'Statement dinner jacket paired with black wool trousers.', img: dummy('vd-g08') },
+  { code: 'VD-G09', cat: 'Modern Casual & Linen', title: 'Savannah Sand Linen', price: 17500, fabric: 'Pure Irish Linen', notes: 'Unstructured half-lined blazer for garden events.', img: dummy('vd-g09') },
+  { code: 'VD-G10', cat: 'Modern Casual & Linen', title: 'Olive Weekend Blazer', price: 16500, fabric: 'Cotton-Linen', notes: 'Patch pockets and horn buttons for smart casual wear.', img: dummy('vd-g10') },
+  { code: 'VD-G11', cat: 'African Fusion / Nehru', title: 'Mandarin Heritage', price: 22500, fabric: 'Wool & Ankara Trim', notes: 'Stand-up Nehru collar with subtle inner kitenge lining.', img: dummy('vd-g11') },
+  { code: 'VD-G12', cat: 'African Fusion / Nehru', title: 'Rift Valley Kaunda', price: 20500, fabric: 'Premium Gabardine', notes: 'Modern tailored East African ceremonial silhouette.', img: dummy('vd-g12') },
 ];

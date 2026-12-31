@@ -52,8 +52,8 @@ export function HomePage({ content }: { content: SiteContent }) {
         <div className="lg:col-span-6">
           <div data-shop-photo="hero-main" className="relative rounded-3xl overflow-hidden shadow-2xl border-4 border-white bg-jungle aspect-[4/5] max-h-[560px] w-full">
             <SafeImage
-              src="https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=900&q=80"
-              alt="African gentleman in bespoke tailored suit"
+              src="https://images.unsplash.com/photo-1598808503746-f34c53b9323e?auto=format&fit=crop&w=900&q=80"
+              alt="Bespoke black suit on a tailor's dummy"
               fallbackLabel="Signature Bespoke"
               priority
               sizes="(min-width: 1024px) 560px, 100vw"

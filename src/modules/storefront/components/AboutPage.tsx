@@ -7,8 +7,8 @@ export function AboutPage() {
       <div className="grid lg:grid-cols-2 gap-10 items-center">
         <div data-shop-photo="about-atelier" className="relative rounded-3xl overflow-hidden shadow-xl border-4 border-white bg-jungle aspect-[4/3]">
           <SafeImage
-            src="https://images.unsplash.com/photo-1594938298603-c8148c4dae35?auto=format&fit=crop&w=900&q=80"
-            alt="Vision Designers tailoring craft"
+            src="https://images.unsplash.com/photo-1580657018950-c7f7d6a6d990?auto=format&fit=crop&w=900&q=80"
+            alt="Tailored jackets on dummies in the shop"
             fallbackLabel="Ol Kalou Atelier"
             sizes="(min-width: 1024px) 50vw, 100vw"
             priority
