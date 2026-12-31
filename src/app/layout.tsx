@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from 'next';
 import type { ReactNode } from 'react';
-import { Josefin_Sans } from 'next/font/google';
+import { Poppins } from 'next/font/google';
 import { ContactProvider } from '@/modules/content';
 import { getSiteContent } from '@/modules/content/server';
 import { SyncStatus } from '@/modules/sync';
@@ -10,12 +10,13 @@ import { PwaInstallPrompt } from '@/shared/components/PwaInstallPrompt';
 import { Toaster } from '@/shared/components/ui/Toaster';
 import './globals.css';
 
-const josefin = Josefin_Sans({
+// Poppins comes in separate files per weight, so load only the four the site uses.
+const poppins = Poppins({
   subsets: ['latin'],
-  weight: ['300', '400', '500', '600', '700'],
+  weight: ['400', '500', '600', '700'],
   // Italic is used in one place; the browser slants the regular face there (saves a font download).
   style: ['normal'],
-  variable: '--font-josefin',
+  variable: '--font-poppins',
   display: 'swap',
 });
 
@@ -53,7 +54,7 @@ export const viewport: Viewport = {
 export default async function RootLayout({ children }: { children: ReactNode }) {
   const { contact } = await getSiteContent();
   return (
-    <html lang="en" className={`scroll-smooth ${josefin.variable}`}>
+    <html lang="en" className={`scroll-smooth ${poppins.variable}`}>
       <body className="bg-alabaster text-ink antialiased min-h-screen flex flex-col font-sans">
         <ContactProvider contact={contact}>{children}</ContactProvider>
         {/* Non-essential widgets: if they ever crash they disappear instead of taking the page down. */}
